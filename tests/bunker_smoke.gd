@@ -1,0 +1,129 @@
+extends SceneTree
+
+const Bunker = preload("res://bunker.gd")
+
+var _failures := 0
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var bunker: Bunker = preload("res://bunker.tscn").instantiate()
+	root.add_child(bunker)
+	await _frames(2)
+	_check(not bunker.hatch_open, "Hatch starts closed")
+	var start := bunker.maxim.position
+	await _walk("move_right", 49)
+	_check(bunker.maxim.position.x > start.x + 120, "Keyboard moves Maxim freely")
+	await _walk("move_up", 22)
+	_check(bunker._target == &"map", "Facing the nearby table selects the map")
+	await _interact()
+	_check(bunker._dialogue.visible and bunker._line.text.contains("аптеку"), "Interaction opens map observation")
+	var paused_at := bunker.maxim.position
+	await _walk("move_right", 12)
+	_check(bunker.maxim.position.distance_to(paused_at) < 0.1, "Movement pauses during observation")
+	await _interact()
+	_check(not bunker._dialogue.visible, "Same action closes observation")
+
+	if "--touch-ui" in OS.get_cmdline_user_args():
+		await _check_touch(bunker)
+
+	bunker.maxim.position = bunker.iryna.position + Vector2(42, 37)
+	bunker.maxim.facing = Vector2(-1, -1).normalized()
+	await _frames(2)
+	_check(bunker._target == &"iryna", "Facing Iryna selects the conversation")
+	await _interact()
+	_check(bunker._line.text.contains("До сумерек"), "Action starts the conversation with Iryna")
+	await _interact()
+	await _interact()
+	_check(bunker._line.text.contains("Вместе"), "Action can advance to the last line")
+	await _interact()
+	_check(not bunker._dialogue.visible, "Conversation closes after the last line")
+
+	# Check the door barrier and the finale from the stairs using actual movement.
+	bunker.maxim.position = Vector2(640, 231)
+	await _walk("move_up", 38)
+	_check(bunker.maxim.position.y > 163.0, "Closed hatch blocks the stairs")
+	_check(bunker._target == &"hatch", "The stairs offer the hatch action")
+	await _interact()
+	_check(bunker.hatch_open and bunker.art.hatch_open, "Interaction opens hatch and changes lighting")
+	await _walk("move_up", 63)
+	_check(bunker.reached_surface, "Maxim can walk through the open hatch to the surface")
+	await _frames(240)
+	_check(bunker.iryna.position.y < 100.0, "Iryna follows without blocking Maxim")
+
+	if _failures == 0:
+		print("Bunker smoke tests passed.")
+	quit(_failures)
+
+
+func _check_touch(bunker: Bunker) -> void:
+	var action_position: Vector2 = bunker._touch.ACTION_CENTER
+	var origin: Vector2 = bunker._touch.STICK_CENTER
+	bunker.maxim.position = Vector2(597, 430)
+	bunker.maxim.facing = Vector2.UP
+	await _frames(2)
+	_finger(0, origin, true)
+	var drag := InputEventScreenDrag.new()
+	drag.index = 0
+	drag.position = origin + Vector2(0, -36)
+	root.push_input(drag, true)
+	_finger(1, action_position, true)
+	await _frames(2)
+	_check(bunker._dialogue.visible and bunker._line.text.contains("аптеку"), "Action responds to a second touch while stick is held")
+	_finger(1, action_position, false)
+	_finger(0, drag.position, false)
+	await _frames(2)
+	_check(bunker._touch.movement == Vector2.ZERO, "Releasing the joystick clears movement")
+	_finger(1, action_position, true)
+	_finger(1, action_position, false)
+	await _frames(2)
+	_check(not bunker._dialogue.visible, "Touch action can close an observation")
+	_finger(0, origin, true)
+	root.push_input(drag, true)
+	var before := bunker.maxim.position
+	await _frames(8)
+	_check(bunker.maxim.position.y < before.y - 8, "Touch joystick drives movement in the scene")
+	_finger(0, drag.position, false)
+
+
+func _finger(index: int, point: Vector2, pressed: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = index
+	event.position = point
+	event.pressed = pressed
+	root.push_input(event, true)
+
+
+func _interact() -> void:
+	var event := InputEventAction.new()
+	event.action = &"interact"
+	event.pressed = true
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+	await _frames(1)
+	event = InputEventAction.new()
+	event.action = &"interact"
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+	await _frames(2)
+
+
+func _walk(action: StringName, frames: int) -> void:
+	Input.action_press(action)
+	await _frames(frames)
+	Input.action_release(action)
+	await _frames(2)
+
+
+func _frames(count: int) -> void:
+	for frame in range(count):
+		await physics_frame
+
+
+func _check(condition: bool, description: String) -> void:
+	if not condition:
+		_failures += 1
+		push_error(description)

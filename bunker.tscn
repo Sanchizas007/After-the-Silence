@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://bunker.gd" id="1_bunker"]
+[ext_resource type="Script" path="res://bunker_art.gd" id="2_art"]
+
+[node name="Bunker" type="Node2D"]
+script = ExtResource("1_bunker")
+
+[node name="Art" type="Node2D" parent="."]
+script = ExtResource("2_art")
