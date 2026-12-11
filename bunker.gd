@@ -3,6 +3,9 @@ extends Node2D
 const Art = preload("res://bunker_art.gd")
 const Person = preload("res://person.gd")
 const TouchControls = preload("res://touch_controls.gd")
+const Backpack = preload("res://backpack.gd")
+const ItemCatalog = preload("res://item_catalog.gd")
+const QUICK_ITEMS := [&"lantern", &"bandage", &"thermos", &"map"]
 const TARGET_DISTANCE := 71.0
 const WALK_SPEED := 168.0
 const PAPER := Color("#eee5d5")
@@ -18,6 +21,11 @@ var reached_surface := false
 
 var _hatch_body: StaticBody2D
 var _touch: TouchControls
+var _touch_mode := false
+var _backpack: Backpack
+var _backpack_button: Button
+var _quick_slots: Array[Button] = []
+var _lantern: PointLight2D
 var _objective: Label
 var _prompt_panel: PanelContainer
 var _prompt: Label
@@ -32,20 +40,20 @@ var _iryna_waypoint := 0
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_build_room()
-	maxim = _spawn_person(Vector2(452, 447))
-	iryna = _spawn_person(Vector2(719, 402))
-	iryna.hat = Color("#ad854c")
-	iryna.coat = Color("#394958")
-	iryna.backpack = Color("#34383b")
+	maxim = _spawn_person(Vector2(452, 500))
+	iryna = _spawn_person(Vector2(723, 464))
+	iryna.iryna = true
 	iryna.facing = Vector2.UP
+	_add_lantern()
 	_create_hud()
 	_update_prompt()
 
 
 func _physics_process(delta: float) -> void:
 	var direction := Vector2.ZERO
-	if not _dialogue.visible:
+	if not _dialogue.visible and not _backpack.visible:
 		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		if _touch.movement != Vector2.ZERO:
 			direction = _touch.movement
@@ -58,6 +66,15 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("backpack") or (_backpack.visible and event.is_action_pressed("ui_cancel")):
+		_toggle_backpack()
+		get_viewport().set_input_as_handled()
+		return
+	var key := event as InputEventKey
+	if key and key.pressed and not key.echo and key.physical_keycode >= KEY_1 and key.physical_keycode <= KEY_4:
+		_open_quick_slot(QUICK_ITEMS[key.physical_keycode - KEY_1])
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("interact"):
 		_interact()
 		get_viewport().set_input_as_handled()
@@ -66,7 +83,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _walk_iryna(delta: float) -> void:
 	var direction := Vector2.ZERO
 	var available_points := IRYNA_PATH.size() if reached_surface else IRYNA_PATH.size() - 1
-	if hatch_open and not _dialogue.visible and _iryna_waypoint < available_points:
+	if hatch_open and not _dialogue.visible and not _backpack.visible and _iryna_waypoint < available_points:
 		var destination: Vector2 = IRYNA_PATH[_iryna_waypoint]
 		if iryna.position.distance_to(destination) < 8.0:
 			_iryna_waypoint += 1
@@ -77,13 +94,12 @@ func _walk_iryna(delta: float) -> void:
 
 func _build_room() -> void:
 	for wall in [
-		Rect2(166, 134, 428, 23), Rect2(686, 134, 428, 23),
-		Rect2(166, 153, 18, 480), Rect2(1096, 153, 18, 480),
-		Rect2(166, 625, 948, 23), Rect2(393, 156, 13, 93),
-		Rect2(852, 155, 13, 166), Rect2(580, 38, 14, 116),
-		Rect2(686, 38, 14, 116), Rect2(580, 19, 120, 19),
-		Art.TABLE, Art.SHELF, Art.COT, Art.CHEST, Rect2(917, 214, 37, 46),
-		Rect2(264, 506, 124, 54)
+		Rect2(115, 142, 468, 82), Rect2(700, 142, 463, 82),
+		Rect2(115, 174, 42, 475), Rect2(1125, 174, 38, 475),
+		Rect2(115, 636, 1048, 42), Rect2(568, 0, 15, 142),
+		Rect2(700, 0, 15, 142), Rect2(568, -4, 148, 20),
+		Art.TABLE, Art.SHELF, Art.COT, Art.CHEST, Art.NIGHTSTAND,
+		Rect2(266, 530, 118, 65), Rect2(163, 220, 73, 42)
 	]:
 		_add_wall(wall)
 	_hatch_body = _add_wall(Art.HATCH)
@@ -114,13 +130,13 @@ func _spawn_person(location: Vector2) -> Person:
 
 func _targets() -> Dictionary:
 	var targets := {
-		&"map": [Vector2(596, 366), "Осмотреть карту"],
-		&"shelf": [Vector2(293, 222), "Проверить припасы"],
-		&"phone": [Vector2(932, 248), "Осмотреть телефон"],
+		&"map": [Vector2(596, 424), "Осмотреть карту"],
+		&"shelf": [Vector2(351, 291), "Взять консервы" if art.cans_remaining == 3 else "Осмотреть полку"],
+		&"phone": [Vector2(900, 351), "Осмотреть телефон"],
 		&"iryna": [iryna.position, "Поговорить с Ириной"],
 	}
 	if not hatch_open:
-		targets[&"hatch"] = [Vector2(640, 150), "Открыть люк"]
+		targets[&"hatch"] = [Vector2(640, 163), "Открыть люк"]
 	return targets
 
 
@@ -129,7 +145,7 @@ func _update_prompt() -> void:
 	var previous := _target
 	var best := -INF
 	_target = &""
-	if not _dialogue.visible:
+	if not _dialogue.visible and not _backpack.visible:
 		for id in targets:
 			var offset: Vector2 = targets[id][0] - maxim.position
 			var distance := offset.length()
@@ -156,14 +172,23 @@ func _update_prompt() -> void:
 
 
 func _interact() -> void:
+	if _backpack.visible:
+		return
 	if _dialogue.visible:
 		_advance_dialogue()
 		return
 	match _target:
 		&"map":
+			if not _backpack.contains(&"map"):
+				_backpack.grant(&"map")
 			_show_lines("Карта", ["На бумажной схеме эвакуации Ирина обвела аптеку. До неё один двор."])
 		&"shelf":
-			_show_lines("Ирина", ["Одну банку возьмём. Две оставим здесь."])
+			if art.cans_remaining == 3:
+				art.cans_remaining = 2
+				_backpack.grant(&"food")
+				_show_lines("Ирина", ["Одну банку возьмём. Две оставим здесь."])
+			else:
+				_show_lines("Полка", ["Две банки. Ирина оставила их на случай возвращения."])
 		&"phone":
 			_show_lines("Телефон Ирины", ["Экран так и не загорелся. На чехле остался пропуск в больницу."])
 		&"iryna":
@@ -187,12 +212,14 @@ func _show_lines(speaker: String, lines: Array[String]) -> void:
 	_line.text = _lines[_line_index]
 	_continue.text = "Закрыть" if _lines.size() == 1 else "Далее"
 	_dialogue.show()
+	_backpack_button.disabled = true
 
 
 func _advance_dialogue() -> void:
 	_line_index += 1
 	if _line_index >= _lines.size():
 		_dialogue.hide()
+		_backpack_button.disabled = false
 	else:
 		_line.text = _lines[_line_index]
 		_continue.text = "Закрыть" if _line_index == _lines.size() - 1 else "Далее"
@@ -215,15 +242,26 @@ func _create_hud() -> void:
 	layer.add_child(_prompt_panel)
 
 	_touch = TouchControls.new()
-	_touch.visible = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available() or "--touch-ui" in OS.get_cmdline_user_args()
+	_touch_mode = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available() or "--touch-ui" in OS.get_cmdline_user_args()
+	_touch.visible = _touch_mode
 	_touch.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_touch.action_pressed.connect(_interact)
 	layer.add_child(_touch)
 
-	if not _touch.visible:
+	if not _touch_mode:
 		var hint := _new_label("WASD / стрелки   Движение     E   Действие", 17, Color("#aaa5a0"))
-		hint.position = Vector2(33, 670)
+		hint.position = Vector2(33, 684)
 		layer.add_child(hint)
+
+	_backpack_button = Button.new()
+	_backpack_button.text = "Рюкзак" if _touch_mode else "I   Рюкзак"
+	_backpack_button.position = Vector2(1088, 17)
+	_backpack_button.size = Vector2(165, 57)
+	_backpack_button.focus_mode = Control.FOCUS_NONE
+	Backpack.style_button(_backpack_button)
+	_backpack_button.pressed.connect(_toggle_backpack)
+	layer.add_child(_backpack_button)
+	_create_quick_slots(layer)
 
 	_dialogue = PanelContainer.new()
 	_dialogue.position = Vector2(218, 520)
@@ -246,6 +284,75 @@ func _create_hud() -> void:
 	_dialogue.add_child(rows)
 	layer.add_child(_dialogue)
 	_dialogue.hide()
+
+	_backpack = Backpack.new()
+	_backpack.close_requested.connect(_toggle_backpack)
+	_backpack.lantern_toggled.connect(func(enabled: bool): _lantern.enabled = enabled)
+	_backpack.changed.connect(_refresh_quick_slots)
+	layer.add_child(_backpack)
+	_refresh_quick_slots()
+
+
+func _create_quick_slots(layer: CanvasLayer) -> void:
+	var bar := HBoxContainer.new()
+	bar.position = Vector2(505, 654)
+	bar.add_theme_constant_override("separation", 5)
+	for index in QUICK_ITEMS.size():
+		var slot := Button.new()
+		slot.text = str(index + 1)
+		slot.custom_minimum_size = Vector2(64, 59)
+		slot.focus_mode = Control.FOCUS_NONE
+		slot.expand_icon = true
+		slot.add_theme_constant_override("icon_max_width", 36)
+		Backpack.style_button(slot)
+		slot.pressed.connect(_open_quick_slot.bind(QUICK_ITEMS[index]))
+		_quick_slots.append(slot)
+		bar.add_child(slot)
+	layer.add_child(bar)
+
+
+func _refresh_quick_slots() -> void:
+	for index in QUICK_ITEMS.size():
+		var id: StringName = QUICK_ITEMS[index]
+		var slot := _quick_slots[index]
+		slot.disabled = not _backpack.contains(id)
+		slot.icon = ItemCatalog.icon(id) if not slot.disabled else null
+		slot.tooltip_text = ItemCatalog.title(id) if not slot.disabled else ""
+
+
+func _toggle_backpack() -> void:
+	if _dialogue.visible:
+		return
+	_backpack.visible = not _backpack.visible
+	_touch.visible = _touch_mode and not _backpack.visible
+	_update_prompt()
+
+
+func _open_quick_slot(id: StringName) -> void:
+	if _dialogue.visible or not _backpack.contains(id):
+		return
+	_backpack.select(id)
+	if not _backpack.visible:
+		_toggle_backpack()
+
+
+func _add_lantern() -> void:
+	var fade := Gradient.new()
+	fade.set_color(0, Color("#fed493"))
+	fade.set_color(1, Color("#fff0ba00"))
+	var glow := GradientTexture2D.new()
+	glow.gradient = fade
+	glow.width = 240
+	glow.height = 240
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(0.5, 0.5)
+	glow.fill_to = Vector2(1.0, 0.5)
+	_lantern = PointLight2D.new()
+	_lantern.texture = glow
+	_lantern.energy = 0.65
+	_lantern.position = Vector2(6, -8)
+	_lantern.enabled = false
+	maxim.add_child(_lantern)
 
 
 func _new_label(value: String, font_size: int, color: Color = PAPER) -> Label:

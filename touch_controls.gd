@@ -16,6 +16,10 @@ var _stick_finger := -1
 var _stick_origin := STICK_CENTER
 
 
+func _ready() -> void:
+	visibility_changed.connect(_reset_stick)
+
+
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return

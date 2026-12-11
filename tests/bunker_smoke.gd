@@ -27,6 +27,7 @@ func _run() -> void:
 	_check(bunker.maxim.position.distance_to(paused_at) < 0.1, "Movement pauses during observation")
 	await _interact()
 	_check(not bunker._dialogue.visible, "Same action closes observation")
+	await _check_backpack(bunker)
 
 	if "--touch-ui" in OS.get_cmdline_user_args():
 		await _check_touch(bunker)
@@ -63,7 +64,7 @@ func _run() -> void:
 func _check_touch(bunker: Bunker) -> void:
 	var action_position: Vector2 = bunker._touch.ACTION_CENTER
 	var origin: Vector2 = bunker._touch.STICK_CENTER
-	bunker.maxim.position = Vector2(597, 430)
+	bunker.maxim.position = Vector2(597, 475)
 	bunker.maxim.facing = Vector2.UP
 	await _frames(2)
 	_finger(0, origin, true)
@@ -90,6 +91,33 @@ func _check_touch(bunker: Bunker) -> void:
 	_finger(0, drag.position, false)
 
 
+func _check_backpack(bunker: Bunker) -> void:
+	_check(bunker._backpack.contents.get(&"map", 0) == 1, "Inspecting the map adds it to the backpack")
+	await _fire_action(&"backpack")
+	_check(bunker._backpack.visible, "Backpack opens separately")
+	_check(not bunker._touch.visible, "World touch controls are hidden while browsing items")
+	var before := bunker.maxim.position
+	await _walk("move_right", 10)
+	_check(bunker.maxim.position.distance_to(before) < 0.1, "Backpack pauses movement")
+	bunker._backpack.select(&"lantern")
+	bunker._backpack._use.pressed.emit()
+	_check(bunker._lantern.enabled, "Lighting the lantern enables light in the scene")
+	bunker._backpack.close_requested.emit()
+	await _frames(2)
+	_check(not bunker._backpack.visible, "Backpack closes without changing the scene")
+
+	bunker.maxim.position = Vector2(351, 340)
+	bunker.maxim.facing = Vector2.UP
+	await _frames(2)
+	await _interact()
+	_check(bunker._backpack.contents.get(&"food", 0) == 1, "Taking a can adds it to the backpack")
+	_check(bunker.art.cans_remaining == 2, "Taking a can updates the visible shelf")
+	await _interact()
+	await _interact()
+	_check(bunker._backpack.contents.get(&"food", 0) == 1, "Repeated inspection does not duplicate the can")
+	await _interact()
+
+
 func _check_arrow_keys() -> void:
 	var expected := {KEY_LEFT: &"move_left", KEY_RIGHT: &"move_right", KEY_UP: &"move_up", KEY_DOWN: &"move_down"}
 	for key in expected:
@@ -107,14 +135,18 @@ func _finger(index: int, point: Vector2, pressed: bool) -> void:
 
 
 func _interact() -> void:
+	await _fire_action(&"interact")
+
+
+func _fire_action(action: StringName) -> void:
 	var event := InputEventAction.new()
-	event.action = &"interact"
+	event.action = action
 	event.pressed = true
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
 	await _frames(1)
 	event = InputEventAction.new()
-	event.action = &"interact"
+	event.action = action
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
 	await _frames(2)
