@@ -14,6 +14,7 @@ func _run() -> void:
 	root.add_child(bunker)
 	await _frames(2)
 	_check(not bunker.hatch_open, "Hatch starts closed")
+	_check_arrow_keys()
 	var start := bunker.maxim.position
 	await _walk("move_right", 49)
 	_check(bunker.maxim.position.x > start.x + 120, "Keyboard moves Maxim freely")
@@ -87,6 +88,14 @@ func _check_touch(bunker: Bunker) -> void:
 	await _frames(8)
 	_check(bunker.maxim.position.y < before.y - 8, "Touch joystick drives movement in the scene")
 	_finger(0, drag.position, false)
+
+
+func _check_arrow_keys() -> void:
+	var expected := {KEY_LEFT: &"move_left", KEY_RIGHT: &"move_right", KEY_UP: &"move_up", KEY_DOWN: &"move_down"}
+	for key in expected:
+		var event := InputEventKey.new()
+		event.physical_keycode = key
+		_check(InputMap.event_is_action(event, expected[key]), "Arrow maps to " + String(expected[key]))
 
 
 func _finger(index: int, point: Vector2, pressed: bool) -> void:

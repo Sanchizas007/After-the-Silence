@@ -215,7 +215,7 @@ func _create_hud() -> void:
 	layer.add_child(_prompt_panel)
 
 	_touch = TouchControls.new()
-	_touch.visible = OS.has_feature("mobile") or "--touch-ui" in OS.get_cmdline_user_args()
+	_touch.visible = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available() or "--touch-ui" in OS.get_cmdline_user_args()
 	_touch.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_touch.action_pressed.connect(_interact)
 	layer.add_child(_touch)
