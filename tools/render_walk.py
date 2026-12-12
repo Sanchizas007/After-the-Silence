@@ -22,6 +22,9 @@ PITCH = math.radians(39)
 SCALE = 2.28
 CENTER_Z = 0.86
 STRIDE = 1.43
+PELVIS_HEIGHT = .865
+THIGH_LENGTH = .405
+SHIN_LENGTH = .384
 # Reserve time on both sides of contact where both boots touch the floor.
 STANCE = 0.62
 
@@ -283,7 +286,11 @@ class Walker:
         if iryna:
             self.root.scale = (0.91, 0.92, 0.94)
         self.upper = empty("Coat and gear", self.root)
+        # This is the clothing silhouette in the approved top-down artwork.
+        # Keep the boots in root space so this fit does not scale their stride.
+        self.upper.scale = (1.27 if iryna else 1.23, 1.12, 1.24)
         self.head = empty("Head", self.upper)
+        self.head.scale = (1.05, 1.12, 1.03)
         coat = material("Weathered winter canvas", "344054" if iryna else "414431",
                         "62728a" if iryna else "7a7758", 7,
                         swatch=(.54, .54) if iryna else (.04, .54), cloth=True,
@@ -370,7 +377,7 @@ class Walker:
                   (side * .117, -.328, .199), (side * .116, -.351, .134),
                   (side * .115, -.339, .063)], .012 if iryna else .014, webbing, self.upper)
             ball("Strap buckle", (side * .116, -.356, .145), (.014, .008, .015), fasteners, self.upper)
-        self.head.location = (0, .012, .562)
+        self.head.location = (0, .022, .548)
         ball("Neck scarf", (0,.003,-.094), (.082,.075,.072), seam, self.head)
         ball("Head", (0,.006,.032), (.091,.087,.114), skin, self.head)
         ball("Jaw", (0,.032,-.031), (.073,.075,.066), skin, self.head)
@@ -419,14 +426,15 @@ class Walker:
         self.pants = []
         self.sleeves = []
         self.hands = []
-        self.leg_profile = [(-1,.108,.120),(-.78,.106,.114),(-.51,.099,.106),(-.28,.087,.085),
-                            (-.13,.080,.081),(0,.078,.079),(.17,.073,.072),(.39,.069,.077),
-                            (.63,.061,.064),(.87,.056,.058),(1,.052,.052)]
-        self.arm_profile = [(-1,.080,.093),(-.82,.087,.095),(-.56,.081,.086),(-.3,.074,.074),
+        self.leg_profile = [(-1,.120,.128),(-.78,.123,.123),(-.51,.115,.115),(-.28,.100,.091),
+                            (-.13,.092,.088),(0,.089,.087),(.17,.085,.080),(.39,.080,.084),
+                            (.63,.071,.070),(.87,.063,.062),(1,.056,.056)]
+        self.arm_profile = [(-1,.066,.079),(-.82,.086,.093),(-.56,.081,.086),(-.3,.074,.074),
                             (-.12,.063,.067),(0,.060,.063),(.2,.063,.068),(.47,.061,.061),
                             (.73,.055,.052),(.86,.048,.048),(1,.046,.047)]
         for side in (-1, 1):
             boot = empty("Boot pivot", self.root)
+            boot.scale.x = 1.14
             # Flatten the sole and toe profile by lofting around the long axis.
             sole_profile = [(.012,.051,.139,.016),(.023,.061,.153,.012),(.038,.062,.152,.013),(.047,.056,.144,.016)]
             rings_mesh("Layered rubber sole", coat_rings(sole_profile), rubber, boot)
@@ -455,13 +463,15 @@ class Walker:
         traveling = phase is not None
         twice = phase * TAU * 2 if traveling else 0
         # Drop into the loaded leg just after heel strike, rise over it at mid-stance.
-        height = .947 - strength * (.036 + .036 * math.cos(twice - .68)) if traveling else .947
+        height = PELVIS_HEIGHT
+        if traveling:
+            height -= strength * (.036 + .036 * math.cos(twice - .68))
         sway = -.026 * strength * math.sin(phase * TAU + .27) if traveling else 0
         yaw = .058 * strength * math.cos(phase * TAU) if traveling else 0
         self.upper.location = (sway, .0, height)
         self.upper.rotation_euler = (-.013 - .037 * strength if traveling else -.013,
                                      .021 * strength * math.sin(phase * TAU) if traveling else 0, -yaw)
-        self.head.rotation_euler = (.048, 0, yaw * .72)
+        self.head.rotation_euler = (-.115, 0, yaw * .72)
 
         for index, side in enumerate((-1, 1)):
             offset = (phase + index * .5) % 1 if traveling else None
@@ -476,15 +486,15 @@ class Walker:
             ankle.rotate(boot.rotation_euler)
             ankle += floor
             hip = Vector((sway + side * .103, side * yaw * .8, height - .015))
-            knee = knee_between(hip, ankle, .427, .414)
+            knee = knee_between(hip, ankle, THIGH_LENGTH, SHIN_LENGTH)
             remake(self.pants[index], limb_rings(hip, knee, ankle, self.leg_profile))
             arm = strength * math.cos(TAU * offset - .16) if traveling else 0
             shoulder = Vector((side * .199, -.002, .382))
             swing = .32 * arm
             elbow_bend = .13 + .12 * strength + .12 * arm if traveling else .13
-            elbow = shoulder + Vector((side * .075, -.31 * math.sin(swing), -.31 * math.cos(swing)))
-            wrist = elbow + Vector((-side * .017, .263 * math.sin(elbow_bend - swing),
-                                    -.263 * math.cos(elbow_bend - swing)))
+            elbow = shoulder + Vector((side * .063, -.259 * math.sin(swing), -.259 * math.cos(swing)))
+            wrist = elbow + Vector((-side * .014, .220 * math.sin(elbow_bend - swing),
+                                    -.220 * math.cos(elbow_bend - swing)))
             remake(self.sleeves[index], limb_rings(shoulder, elbow, wrist, self.arm_profile))
             self.hands[index].location = wrist.lerp(elbow, -.14)
             self.hands[index].rotation_euler.x = elbow_bend - swing
