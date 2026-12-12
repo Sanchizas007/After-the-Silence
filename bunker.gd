@@ -46,6 +46,7 @@ func _ready() -> void:
 	iryna = _spawn_person(Vector2(723, 464))
 	iryna.iryna = true
 	iryna.facing = Vector2.UP
+	_grade_characters()
 	_add_lantern()
 	_create_hud()
 	_update_prompt()
@@ -59,6 +60,7 @@ func _physics_process(delta: float) -> void:
 			direction = _touch.movement
 	maxim.walk(direction, WALK_SPEED, delta)
 	_walk_iryna(delta)
+	_grade_characters()
 	if hatch_open and maxim.position.y <= 60.0 and not reached_surface:
 		reached_surface = true
 		_objective.text = "Вы вышли из укрытия"
@@ -90,6 +92,11 @@ func _walk_iryna(delta: float) -> void:
 		else:
 			direction = iryna.position.direction_to(destination)
 	iryna.walk(direction, 116.0, delta)
+
+
+func _grade_characters() -> void:
+	maxim.ambient_grade = art.character_grade(maxim.position)
+	iryna.ambient_grade = art.character_grade(iryna.position)
 
 
 func _build_room() -> void:

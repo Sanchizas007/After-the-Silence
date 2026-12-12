@@ -15,6 +15,7 @@ func _run() -> void:
 	await _frames(2)
 	_check(not bunker.hatch_open, "Hatch starts closed")
 	_check_arrow_keys()
+	_check_walk_directions(bunker)
 	var start := bunker.maxim.position
 	var poses := {}
 	Input.action_press(&"move_right")
@@ -25,7 +26,7 @@ func _run() -> void:
 	Input.action_release(&"move_right")
 	await _frames(2)
 	_check(bunker.maxim.position.x > start.x + 120, "Keyboard moves Maxim freely")
-	_check(poses.size() == 4, "Moving through the room plays all four walk poses")
+	_check(poses.size() == 8, "Moving through the room reaches all eight walk poses")
 	_check(bunker.maxim.walk_frame == -1, "Releasing movement returns to idle")
 	await _walk("move_up", 22)
 	_check(bunker._target == &"map", "Facing the nearby table selects the map")
@@ -62,8 +63,12 @@ func _run() -> void:
 	Input.action_release(&"move_up")
 	await _frames(2)
 	_check(bunker._target == &"hatch", "The stairs offer the hatch action")
+	var stair := Vector2(640, 52)
+	var closed_grade := bunker.art.character_grade(stair)
 	await _interact()
 	_check(bunker.hatch_open and bunker.art.hatch_open, "Interaction opens hatch and changes lighting")
+	var open_grade := bunker.art.character_grade(stair)
+	_check(open_grade.b > closed_grade.b, "The open hatch gives character sprites a cooler light")
 	await _frames(16)
 	_check(bunker.iryna.walk_frame >= 0, "Iryna uses her walk animation when following")
 	await _walk("move_up", 63)
@@ -74,6 +79,21 @@ func _run() -> void:
 	if _failures == 0:
 		print("Bunker smoke tests passed.")
 	quit(_failures)
+
+
+func _check_walk_directions(bunker: Bunker) -> void:
+	var headings := [
+		Vector2.UP, Vector2(1, -1), Vector2(1, 1),
+		Vector2.DOWN, Vector2(-1, 1), Vector2(-1, -1)
+	]
+	for index in headings.size():
+		var heading: Vector2 = headings[index]
+		bunker.maxim._select_direction(heading.normalized())
+		_check(bunker.maxim.walk_direction == index, "Each of the six headings selects a distinct pose set")
+	bunker.maxim._select_direction(Vector2.UP)
+	var shadow := bunker.art.character_grade(Vector2(453, 500))
+	var lamp := bunker.art.character_grade(Vector2(284, 221))
+	_check(lamp.r > shadow.r and lamp.b < shadow.b, "Painted lamps warm the character grade as they approach")
 
 
 func _check_touch(bunker: Bunker) -> void:

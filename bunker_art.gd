@@ -9,6 +9,13 @@ const CHEST := Rect2(794, 516, 107, 75)
 const HATCH := Rect2(580, 140, 121, 29)
 const CAN_POSITIONS := [Vector2(315, 262), Vector2(348, 262), Vector2(381, 262)]
 const ItemCatalog = preload("res://item_catalog.gd")
+const LAMPS := [
+	Vector2(284, 221), Vector2(901, 220), Vector2(664, 396),
+	Vector2(178, 552), Vector2(1101, 552)
+]
+const FLOOR_GRADE := Color("#a29d94")
+const LAMP_GRADE := Color("#c2ab8d")
+const STAIR_GRADE := Color("#adb7c2")
 
 var hatch_open := false:
 	set(value):
@@ -18,6 +25,17 @@ var cans_remaining := 3:
 	set(value):
 		cans_remaining = value
 		queue_redraw()
+
+
+func character_grade(foot: Vector2) -> Color:
+	var amber := 0.0
+	for lamp: Vector2 in LAMPS:
+		amber = maxf(amber, 1.0 - smoothstep(16.0, 166.0, foot.distance_to(lamp)))
+	var grade := FLOOR_GRADE.lerp(LAMP_GRADE, amber)
+	if hatch_open:
+		var stair_light := (1.0 - smoothstep(0.0, 305.0, foot.y)) * (1.0 - smoothstep(47.0, 114.0, absf(foot.x - 640.0)))
+		grade = grade.lerp(STAIR_GRADE, stair_light)
+	return grade
 
 
 func _draw() -> void:
