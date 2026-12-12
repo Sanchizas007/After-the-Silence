@@ -7,7 +7,7 @@ const Backpack = preload("res://backpack.gd")
 const ItemCatalog = preload("res://item_catalog.gd")
 const QUICK_ITEMS := [&"lantern", &"bandage", &"thermos", &"map"]
 const TARGET_DISTANCE := 71.0
-const WALK_SPEED := 168.0
+const WALK_SPEED := 110.0
 const PAPER := Color("#eee5d5")
 const AMBER := Color("#e4bb85")
 const IRYNA_PATH := [Vector2(737, 268), Vector2(653, 231), Vector2(653, 86)]
@@ -91,7 +91,7 @@ func _walk_iryna(delta: float) -> void:
 			_iryna_waypoint += 1
 		else:
 			direction = iryna.position.direction_to(destination)
-	iryna.walk(direction, 116.0, delta)
+	iryna.walk(direction, 92.0, delta)
 
 
 func _grade_characters() -> void:

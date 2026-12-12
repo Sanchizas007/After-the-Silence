@@ -18,16 +18,31 @@ func _run() -> void:
 	_check_walk_directions(bunker)
 	var start := bunker.maxim.position
 	var poses := {}
+	var grounded := true
+	var last_swing := -1
+	var last_contact := Vector2.ZERO
+	var support_sides := {}
 	Input.action_press(&"move_right")
-	for frame in 49:
+	for frame in 75:
 		await physics_frame
 		if bunker.maxim.walk_frame >= 0:
 			poses[bunker.maxim.walk_frame] = true
+		var rig := bunker.maxim.step
+		if rig.swing >= 0 and not rig.recovery:
+			var support := 1 - rig.swing
+			if last_swing == rig.swing:
+				grounded = grounded and rig.feet[support].is_equal_approx(last_contact)
+			last_swing = rig.swing
+			last_contact = rig.feet[support]
+			support_sides[support] = true
 	Input.action_release(&"move_right")
 	await _frames(2)
 	_check(bunker.maxim.position.x > start.x + 120, "Keyboard moves Maxim freely")
-	_check(poses.size() == 8, "Moving through the room reaches all eight walk poses")
-	_check(bunker.maxim.walk_frame == -1, "Releasing movement returns to idle")
+	_check(poses.size() == 8, "The torso follows all walk phases as weight transfers")
+	_check(grounded and support_sides.size() == 2, "Each alternating support foot stays fixed in world coordinates")
+	_check(bunker.maxim.step.recovery, "Releasing movement completes the airborne step")
+	await _frames(21)
+	_check(bunker.maxim.step.swing == -1 and bunker.maxim.step.lift == [0.0, 0.0], "Both boots settle on the ground")
 	await _walk("move_up", 22)
 	_check(bunker._target == &"map", "Facing the nearby table selects the map")
 	await _interact()
@@ -71,9 +86,9 @@ func _run() -> void:
 	_check(open_grade.b > closed_grade.b, "The open hatch gives character sprites a cooler light")
 	await _frames(16)
 	_check(bunker.iryna.walk_frame >= 0, "Iryna uses her walk animation when following")
-	await _walk("move_up", 63)
+	await _walk("move_up", 92)
 	_check(bunker.reached_surface, "Maxim can walk through the open hatch to the surface")
-	await _frames(240)
+	await _frames(320)
 	_check(bunker.iryna.position.y < 100.0, "Iryna follows without blocking Maxim")
 
 	if _failures == 0:
