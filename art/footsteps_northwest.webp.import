@@ -2,22 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cypaq3v4aeri1"
-path="res://.godot/imported/gait_northeast.png-87f1d12c005318a6eae8b2ee35557db1.ctex"
+uid="uid://dv0rwotf342ma"
+path="res://.godot/imported/footsteps_northwest.webp-badf161dd272a99ab51f1176c4fca56c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/gait_northeast.png"
-dest_files=["res://.godot/imported/gait_northeast.png-87f1d12c005318a6eae8b2ee35557db1.ctex"]
+source_file="res://art/footsteps_northwest.webp"
+dest_files=["res://.godot/imported/footsteps_northwest.webp-badf161dd272a99ab51f1176c4fca56c.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
-compress/lossy_quality=0.82
+compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

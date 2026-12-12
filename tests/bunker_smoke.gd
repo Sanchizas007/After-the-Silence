@@ -19,16 +19,16 @@ func _run() -> void:
 	var start := bunker.maxim.position
 	var poses := {}
 	Input.action_press(&"move_right")
-	for frame in 49:
+	for frame in 123:
 		await physics_frame
-		if bunker.maxim.walk_frame >= 0:
+		if bunker.maxim.walk_frame >= 0 and bunker.maxim.walk_frame < 32:
 			poses[bunker.maxim.walk_frame] = true
 	Input.action_release(&"move_right")
-	await _frames(2)
+	await _frames(16)
 	_check(bunker.maxim.position.x > start.x + 120, "Keyboard moves Maxim freely")
-	_check(poses.size() == 8, "Moving through the room reaches all eight walk poses")
+	_check(poses.size() == 32, "A complete stride uses all thirty-two full-paced poses")
 	_check(bunker.maxim.walk_frame == -1, "Releasing movement returns to idle")
-	await _walk("move_up", 22)
+	await _walk("move_up", 89)
 	_check(bunker._target == &"map", "Facing the nearby table selects the map")
 	await _interact()
 	_check(bunker._dialogue.visible and bunker._line.text.contains("аптеку"), "Interaction opens map observation")
@@ -57,7 +57,7 @@ func _run() -> void:
 	# Check the door barrier and the finale from the stairs using actual movement.
 	bunker.maxim.position = Vector2(640, 231)
 	Input.action_press(&"move_up")
-	await _frames(38)
+	await _frames(118)
 	_check(bunker.maxim.position.y > 163.0, "Closed hatch blocks the stairs")
 	_check(bunker.maxim.walk_frame == -1, "Holding movement into the hatch does not play footsteps")
 	Input.action_release(&"move_up")
@@ -71,9 +71,9 @@ func _run() -> void:
 	_check(open_grade.b > closed_grade.b, "The open hatch gives character sprites a cooler light")
 	await _frames(16)
 	_check(bunker.iryna.walk_frame >= 0, "Iryna uses her walk animation when following")
-	await _walk("move_up", 63)
+	await _walk("move_up", 210)
 	_check(bunker.reached_surface, "Maxim can walk through the open hatch to the surface")
-	await _frames(240)
+	await _frames(590)
 	_check(bunker.iryna.position.y < 100.0, "Iryna follows without blocking Maxim")
 
 	if _failures == 0:
@@ -121,11 +121,11 @@ func _check_touch(bunker: Bunker) -> void:
 	_finger(0, origin, true)
 	root.push_input(drag, true)
 	var before := bunker.maxim.position
-	await _frames(8)
+	await _frames(24)
 	_check(bunker.maxim.position.y < before.y - 8, "Touch joystick drives movement in the scene")
 	_check(bunker.maxim.walk_frame >= 0, "Touch movement plays the same walk animation")
 	_finger(0, drag.position, false)
-	await _frames(2)
+	await _frames(16)
 	_check(bunker.maxim.walk_frame == -1, "Releasing the touch joystick returns to idle")
 
 
@@ -194,7 +194,7 @@ func _walk(action: StringName, frames: int) -> void:
 	Input.action_press(action)
 	await _frames(frames)
 	Input.action_release(action)
-	await _frames(2)
+	await _frames(16)
 
 
 func _frames(count: int) -> void:

@@ -26,6 +26,15 @@ godot --headless --path . --export-release Web build/web/index.html
 
 Для предпросмотра раздавать каталог `build/web` по HTTP. На сенсорном устройстве открыть в горизонтальной ориентации.
 
+## Кадры ходьбы
+
+Игровые спрайты Максима и Ирины уже лежат в `art/footsteps_*.webp`. Чтобы пересчитать их после правок походки, используйте Blender 4.3 и Python с Pillow. Рендерите в новый промежуточный каталог, поскольку Blender пропускает уже готовые кадры.
+
+```sh
+blender -b --python-exit-code 1 --python tools/render_walk.py -- /tmp/after-the-silence-walk
+python3 tools/pack_walk.py /tmp/after-the-silence-walk art
+```
+
 ## Проверка
 
 ```sh

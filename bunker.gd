@@ -7,7 +7,8 @@ const Backpack = preload("res://backpack.gd")
 const ItemCatalog = preload("res://item_catalog.gd")
 const QUICK_ITEMS := [&"lantern", &"bandage", &"thermos", &"map"]
 const TARGET_DISTANCE := 71.0
-const WALK_SPEED := 168.0
+const WALK_SPEED := 1.46
+const IRYNA_WALK_SPEED := 1.32
 const PAPER := Color("#eee5d5")
 const AMBER := Color("#e4bb85")
 const IRYNA_PATH := [Vector2(737, 268), Vector2(653, 231), Vector2(653, 86)]
@@ -54,12 +55,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var direction := Vector2.ZERO
-	if not _dialogue.visible and not _backpack.visible:
+	var paused := _dialogue.visible or _backpack.visible
+	if not paused:
 		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		if _touch.movement != Vector2.ZERO:
 			direction = _touch.movement
-	maxim.walk(direction, WALK_SPEED, delta)
-	_walk_iryna(delta)
+	maxim.walk(direction, WALK_SPEED, delta, paused)
+	_walk_iryna(delta, paused)
 	_grade_characters()
 	if hatch_open and maxim.position.y <= 60.0 and not reached_surface:
 		reached_surface = true
@@ -82,16 +84,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func _walk_iryna(delta: float) -> void:
+func _walk_iryna(delta: float, paused: bool) -> void:
 	var direction := Vector2.ZERO
 	var available_points := IRYNA_PATH.size() if reached_surface else IRYNA_PATH.size() - 1
-	if hatch_open and not _dialogue.visible and not _backpack.visible and _iryna_waypoint < available_points:
+	if hatch_open and not paused and _iryna_waypoint < available_points:
 		var destination: Vector2 = IRYNA_PATH[_iryna_waypoint]
 		if iryna.position.distance_to(destination) < 8.0:
 			_iryna_waypoint += 1
 		else:
 			direction = iryna.position.direction_to(destination)
-	iryna.walk(direction, 116.0, delta)
+	iryna.walk(direction, IRYNA_WALK_SPEED, delta, paused)
 
 
 func _grade_characters() -> void:

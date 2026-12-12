@@ -2,22 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://khyjsht3xr6p"
-path="res://.godot/imported/gait_idle.png-14db171fe87e37f6e7c8190aa7e489c4.ctex"
+uid="uid://dpecyqd0vpj81"
+path="res://.godot/imported/footsteps_southeast.webp-1ffdf6e8b0f1d8a3d7ca2011fa666c3e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/gait_idle.png"
-dest_files=["res://.godot/imported/gait_idle.png-14db171fe87e37f6e7c8190aa7e489c4.ctex"]
+source_file="res://art/footsteps_southeast.webp"
+dest_files=["res://.godot/imported/footsteps_southeast.webp-1ffdf6e8b0f1d8a3d7ca2011fa666c3e.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
-compress/lossy_quality=0.82
+compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
