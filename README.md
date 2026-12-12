@@ -28,7 +28,7 @@ godot --headless --path . --export-release Web build/web/index.html
 
 ## Кадры ходьбы
 
-Игровые спрайты Максима и Ирины уже лежат в `art/footsteps_*.webp`. Чтобы пересчитать их после правок походки, используйте Blender 4.3 и Python с Pillow. Рендерите в новый промежуточный каталог, поскольку Blender пропускает уже готовые кадры.
+Игровые спрайты Максима и Ирины уже лежат в `art/footsteps_*.webp`. Чтобы пересчитать их после правок походки, используйте Blender 4.3 и Python с Pillow. Для фактуры зимней одежды и рюкзаков Blender использует материалы из `tools/character_art`. Рендерите в новый промежуточный каталог, поскольку Blender пропускает уже готовые кадры.
 
 ```sh
 blender -b --python-exit-code 1 --python tools/render_walk.py -- /tmp/after-the-silence-walk

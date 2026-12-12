@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 RENDER_SIZE = (144, 144)
 CROP = (32, 20, 112, 140)
@@ -11,6 +11,18 @@ CELL_HEIGHT = CROP[3] - CROP[1]
 COLUMNS = 10
 POSES = (32, 16, 16)
 NAMES = ("maxim", "iryna")
+
+
+def retain_cloth_detail(pose):
+    # Bring out the painted creases after scaling to game size. Skip the edge
+    # pixels so contrast across the transparent border does not form a halo.
+    alpha = pose.getchannel("A")
+    interior = alpha.filter(ImageFilter.MinFilter(3))
+    pigment = pose.convert("RGB")
+    detail = pigment.filter(ImageFilter.UnsharpMask(radius=1.15, percent=65, threshold=4))
+    result = Image.composite(detail, pigment, interior)
+    result.putalpha(alpha)
+    return result
 
 
 def pack(source: Path, art: Path):
@@ -30,7 +42,7 @@ def pack(source: Path, art: Path):
                 if left < CROP[0] or top < CROP[1] or right > CROP[2] or bottom > CROP[3]:
                     raise ValueError(f"Character extends beyond the atlas cell: {frame}")
                 location = ((index % COLUMNS) * CELL_WIDTH, (index // COLUMNS) * CELL_HEIGHT)
-                sheet.paste(pose.crop(CROP), location)
+                sheet.paste(retain_cloth_detail(pose.crop(CROP)), location)
         sheet.save(art / f"footsteps_{direction.name}.webp", lossless=True, method=6)
 
 
