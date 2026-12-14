@@ -4,7 +4,6 @@ signal journal_toggled
 signal choice_selected(id: StringName)
 
 const Backpack = preload("res://backpack.gd")
-const NINA := preload("res://art/nina.png")
 const PAPER := Color("#eee5d5")
 const AMBER := Color("#e4bb85")
 var journal: Panel
@@ -15,6 +14,8 @@ var _choices: HBoxContainer
 var _portrait: TextureRect
 var _fade: ColorRect
 var _title: Label
+var _progress: Label
+var _retry := Button.new()
 var _touch_mode: bool
 var _ids: Array = []
 var _selected := 0
@@ -35,7 +36,6 @@ func setup(hud: CanvasLayer, dialogue: PanelContainer, touch_mode: bool) -> void
 
 	_portrait = TextureRect.new()
 	_portrait.size = Vector2(1280,720)
-	_portrait.texture = NINA
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_portrait.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -95,6 +95,17 @@ func setup(hud: CanvasLayer, dialogue: PanelContainer, touch_mode: bool) -> void
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_fade.add_child(_title)
 	add_child(_fade)
+	_progress = _label("", 22, AMBER)
+	_progress.size = Vector2(1280, 48)
+	_progress.position.y = 390
+	_progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fade.add_child(_progress)
+	_retry.text = "Повторить"
+	_retry.position = Vector2(535,470)
+	_retry.size = Vector2(210,64)
+	Backpack.style_button(_retry, true)
+	_retry.hide()
+	_fade.add_child(_retry)
 	_fade.hide()
 
 
@@ -111,7 +122,12 @@ func open_journal(notes: Dictionary, objective: String) -> void:
 	for item in _list.get_children():
 		_list.remove_child(item)
 		item.queue_free()
-	_list.add_child(_label("ХАРЬКОВ    /    ЗИМА 2030", 17, AMBER))
+	var day := 2 if notes.has(&"morning") else 1
+	_list.add_child(_label("ХАРЬКОВ    /    ЗИМА 2030    /    ДЕНЬ %d" % day, 17, AMBER))
+	if notes.has(&"home"):
+		_list.add_child(_label("✓   Первая вылазка", 19, AMBER))
+	if notes.has(&"sheltered"):
+		_list.add_child(_label("✓   Вагон 3072", 19, AMBER))
 	_list.add_child(_label(objective, 24, PAPER))
 	var keys := notes.keys()
 	keys.reverse()
@@ -125,7 +141,8 @@ func open_journal(notes: Dictionary, objective: String) -> void:
 	journal.show()
 
 
-func set_portrait(on: bool) -> void:
+func set_portrait(on: bool, booth := false) -> void:
+	_portrait.texture = load("res://art/booth.png" if booth else "res://art/nina.png") if on else null
 	_portrait.visible = on
 
 
@@ -168,14 +185,58 @@ func select_choice(index: int) -> void:
 		choice_selected.emit(_ids[index])
 
 
-func transition(caption: String, change: Callable, done: Callable) -> void:
+func load_status(message: String) -> void:
+	_progress.text = message
+
+
+func retry_download() -> void:
+	load_status("Не удалось загрузить локацию. Проверьте соединение.")
+	_retry.show()
+	_retry.grab_focus()
+	await _retry.pressed
+	_retry.hide()
+
+
+func transition(caption: String, change: Callable, done: Callable, prepare := Callable(), overnight := false) -> void:
 	_title.text = caption
 	_fade.modulate.a = 0
 	_fade.show()
+	await create_tween().tween_property(_fade, "modulate:a", 1.0, 0.33).finished
+	if prepare.is_valid():
+		await prepare.call()
+	if overnight:
+		await _sleep_scene()
+	change.call()
 	var tween := create_tween()
-	tween.tween_property(_fade, "modulate:a", 1.0, 0.33)
-	tween.tween_callback(change)
 	tween.tween_interval(0.65)
 	tween.tween_property(_fade, "modulate:a", 0.0, 0.40)
 	tween.tween_callback(_fade.hide)
 	tween.tween_callback(done)
+
+
+func _sleep_scene() -> void:
+	var still := TextureRect.new()
+	still.size = Vector2(1280,720)
+	still.texture = load("res://art/night.png")
+	still.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	still.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	still.modulate.a = 0
+	_fade.add_child(still)
+	var subtitle := _label("К утру ветер стих. Впервые за год им обоим снилась улица.", 24, PAPER)
+	subtitle.position = Vector2(0,607)
+	subtitle.size = Vector2(1280,80)
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var edge := ColorRect.new()
+	edge.position.y = 603
+	edge.size = Vector2(1280,117)
+	edge.color = Color("#090e14cf")
+	still.add_child(edge)
+	still.add_child(subtitle)
+	var fade := create_tween()
+	fade.tween_property(still, "modulate:a", 1.0, 0.65)
+	fade.tween_interval(3.7)
+	fade.tween_callback(func(): _title.text = "День 2   ·   Трамвайные пути")
+	fade.tween_property(still, "modulate:a", 0.0, 0.85)
+	await fade.finished
+	still.queue_free()

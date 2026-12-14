@@ -2,10 +2,6 @@ extends Node2D
 
 const Trip = preload("res://expedition.gd")
 const Person = preload("res://person.gd")
-const STREET := preload("res://art/courtyard.png")
-const SHOP := preload("res://art/pharmacy.png")
-const CRUNCH := preload("res://sound/snow.wav")
-const STEP := preload("res://sound/step.wav")
 # Bounds and occlusion contours are measured on the two source paintings.
 const COURT_SOLIDS := [
 	Rect2(0, 0, 1672, 333), Rect2(0, 310, 270, 45),
@@ -17,6 +13,13 @@ const SHOP_SOLIDS := [
 	Rect2(0, 0, 1672, 347), Rect2(482, 463, 495, 80),
 	Rect2(58, 461, 200, 104)
 ]
+const TRACKS_SOLIDS := [
+	Rect2(0, 0, 1672, 389), Rect2(1275, 375, 345, 243),
+	Rect2(194, 670, 25, 25), Rect2(1058, 782, 143, 46),
+	Rect2(0, 805, 457, 112), Rect2(1277, 805, 395, 112),
+]
+var _trip: Trip
+var _storm := 0.0
 var outside := false
 var factor := 1.0
 var extent := Vector2.ZERO
@@ -31,21 +34,33 @@ var _steps: Array[AudioStreamPlayer] = []
 
 
 func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
-	outside = trip.place == Trip.Place.COURT
+	_trip = trip
+	var tracks := trip.place == Trip.Place.TRACKS
+	outside = trip.place != Trip.Place.SHOP
 	factor = trip.scale_factor()
-	_painting = STREET if outside else SHOP
+	var image := "res://art/courtyard.png" if outside else "res://art/pharmacy.png"
+	_painting = load("res://art/tracks.png" if tracks else image)
 	extent = _painting.get_size() * factor
 	lamp = (Vector2(1050, 317) if outside else Vector2(910, 363)) * factor
+	if tracks:
+		lamp = Vector2(1446,485) * factor
 	z_index = -2
 	room.add_child(self)
 	var left := 32 if outside else 60
 	var bottom := 892 if outside else 821
 	var right := 1624 if outside else 1600
 	var solids: Array = (COURT_SOLIDS if outside else SHOP_SOLIDS).duplicate()
+	if tracks:
+		solids = TRACKS_SOLIDS.duplicate()
 	solids.append_array([Rect2(0, 0, left, 941), Rect2(right, 0, 90, 941), Rect2(0, bottom, 1672, 125)])
 	for rect: Rect2 in solids:
 		add_wall.call(Rect2(rect.position * factor, rect.size * factor), room)
-	if outside:
+	if tracks:
+		_layer(room, 696, [[171,386],[246,386],[246,490],[212,494],[212,539],[243,540],[243,605],[212,611],[211,694],[200,694],[200,494],[169,493]])
+		_layer(room, 829, [[1058,782],[1068,764],[1157,746],[1201,766],[1198,807],[1106,832],[1056,811]])
+		_layer(room, 860, [[0,746],[426,775],[470,815],[450,863],[0,889]])
+		_layer(room, 860, [[1260,809],[1311,778],[1671,751],[1671,898],[1229,884]])
+	elif outside:
 		_layer(room, 549, [[263,442],[437,426],[446,430],[441,475],[461,493],
 			[455,544],[447,544],[445,512],[303,531],[303,557],[291,557],[271,515]])
 		_layer(room, 880, [[1441,698],[1459,647],[1501,625],[1573,625],[1607,643],
@@ -73,7 +88,7 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	room.add_child(_wind_layer)
 	for i in 2:
 		var step := AudioStreamPlayer.new()
-		step.stream = CRUNCH if outside else STEP
+		step.stream = load("res://sound/snow.wav" if outside else "res://sound/step.wav")
 		step.volume_db = (-14 if outside else -17) - i * 5
 		add_child(step)
 		_steps.append(step)
@@ -96,6 +111,8 @@ func _layer(room: Node2D, y: int, outline: Array) -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
+	var squall := _trip.place == Trip.Place.TRACKS and _trip.blizzard()
+	_storm = move_toward(_storm, 1.0 if squall else 0.0, delta * 0.48)
 	_wind_layer.queue_redraw()
 	if outside and not _prints.is_empty():
 		while not _prints.is_empty() and _clock - _prints.front()[2] > 38:
@@ -145,6 +162,9 @@ func _draw_weather() -> void:
 	if not outside:
 		return
 	var gust := 0.5 + 0.5 * sin(0.56*t)
+	if _storm > 0:
+		_wind_layer.draw_rect(Rect2(Vector2.ZERO,extent), Color(.72,.8,.88, _storm * (.18 + .12 * gust)))
+		gust += 1.75 * _storm
 	for i in 5:
 		var x := fposmod(i*733.0 - t*138.0, extent.x + 990) - 495
 		var y := 140 + i*231 + sin(t*.63+i)*60
@@ -152,9 +172,9 @@ func _draw_weather() -> void:
 	# Three depths move at different speeds. Integrated drift avoids
 	# jumps in particle positions when the strength of the gust changes.
 	var drift := t * 245.0 - cos(.56*t) * 225.0
-	for i in 510:
+	for i in 510 + int(385 * _storm):
 		var depth := .45 + (i % 11) * .113
-		var x := fposmod(173.71*i - drift*depth + sin(i*.9 + t)*28, extent.x + 38)
+		var x := fposmod(173.71*i - drift*depth*(2.1 if i >= 510 else 1.0) + sin(i*.9 + t)*28, extent.x + 38)
 		var y := fposmod(357.13*i + t*(145.0*depth + i%33), extent.y + 30)
 		var length := depth * depth
 		_wind_layer.draw_line(Vector2(x,y), Vector2(x + (2.4 + 4.0 * gust)*length, y-3.3*length),

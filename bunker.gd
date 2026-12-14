@@ -1,5 +1,7 @@
 extends Node2D
 
+const Checkpoint = preload("res://checkpoint.gd")
+const LevelStream = preload("res://level_stream.gd")
 const Trip = preload("res://expedition.gd")
 const TripArt = preload("res://expedition_art.gd")
 const JourneyUI = preload("res://journey_ui.gd")
@@ -32,6 +34,8 @@ var hatch_open := false
 var reached_surface := false
 
 var trip: Trip
+var _save := Checkpoint.new()
+var _levels := LevelStream.new()
 var _journey := JourneyUI.new()
 var _hud := CanvasLayer.new()
 var _shelter := Node2D.new()
@@ -81,6 +85,7 @@ func _ready() -> void:
 	_add_lantern()
 	_create_hud()
 	trip = Trip.new(_backpack)
+	add_child(_levels)
 	add_child(_journey)
 	_journey.setup(_hud, _dialogue, _touch_mode)
 	_journey.journal_toggled.connect(_toggle_journal)
@@ -88,10 +93,12 @@ func _ready() -> void:
 	_camera.position = Vector2(640, 360)
 	add_child(_camera)
 	_wind.stream = preload("res://sound/wind.wav")
-	_knock.stream = preload("res://sound/knock.wav")
 	_knock.volume_db = -10
 	add_child(_wind)
 	add_child(_knock)
+	if OS.has_feature("web") and _save.available():
+		var name_day := "Утро второго дня" if _save.morning() else "Вечер первого дня"
+		_show_lines("После тишины", [name_day + ". Продолжить с последней ночёвки в бункере?" if _save.morning() else name_day + ". Продолжить с возвращения из аптеки?"], {"Продолжить": &"resume", "С начала": &"restart"})
 	_update_prompt()
 
 
@@ -228,6 +235,11 @@ func _targets() -> Dictionary:
 		&"phone": [Vector2(900, 315), "Осмотреть телефон"],
 		&"iryna": [iryna.position, "Поговорить с Ириной"],
 	}
+	if trip.can_sleep():
+		targets[&"bed"] = [Vector2(1012,443), "Лечь спать"]
+		targets[&"other_bed"] = [Vector2(1116,443), "Лечь спать"]
+	if trip.day == 2:
+		targets[&"map"][1] = "Сверить маршрут"
 	if iryna.modulate.a < 0.5:
 		targets.erase(&"iryna")
 	if not hatch_open:
@@ -291,10 +303,19 @@ func _interact() -> void:
 		_trip_action(_target)
 		return
 	match _target:
+		&"bed", &"other_bed":
+			if trip.can_sleep():
+				_show_lines("Первая вылазка завершена", ["Ирина: Я проверю засов. Ложимся? Утром надо выйти, пока не поднялся ветер."], {"Спать до утра": &"sleep", "Ещё нет": &"cancel"})
 		&"map":
 			if not _backpack.contains(&"map"):
 				_backpack.grant(&"map")
-			_show_lines("Карта", ["На бумажной схеме эвакуации Ирина обвела аптеку. До неё один двор."])
+			if trip.day == 2:
+				trip.notes[&"route"] = "От перехода справа за аптекой выходим к трамвайной остановке. Здесь собирали пациентов перед рейсом на запад."
+				var clue := "Ирина: Нина говорила про трамвайные пути. Вот они. На этой остановке мы собирали больных." if trip.notes.has(&"food") else "Ирина: Я вспомнила. Первую машину отправили от трамвайной остановки. Вот, смотри."
+				_objective.text = trip.objective()
+				_show_lines("Карта", [clue, "Максим: Перейдём дорогу справа от аптеки. Если задует, держимся вместе."])
+			else:
+				_show_lines("Карта", ["На бумажной схеме эвакуации Ирина обвела аптеку. До неё один двор."])
 		&"shelf":
 			if art.cans_remaining == 3:
 				art.cans_remaining = 2
@@ -305,13 +326,19 @@ func _interact() -> void:
 		&"phone":
 			_show_lines("Телефон Ирины", ["Экран так и не загорелся. На чехле остался пропуск в больницу."])
 		&"iryna":
-			if trip.finished:
+			if trip.day == 2:
+				_show_lines("Ирина", [trip._hint() if trip.notes.has(&"route") else "На столе осталась схема. Вчера я не могла вспомнить, откуда отправились машины. Пойдём покажу."])
+			elif trip.finished:
 				_show_lines("Ирина", ["С утра проверим трамвайные пути. А пока дай мне немного посидеть у лампы."] if trip.notes.has(&"food") else ["Можно я ещё немного посижу у лампы? Хочу вспомнить имена тех, кто уехал в последней машине."])
 			elif hatch_open:
 				_show_lines("Ирина", ["Я рядом. Пойдём."])
 			else:
 				_show_lines("", ["Ирина: До сумерек вернёмся.", "Максим: Если дорогу заметёт?", "Ирина: Тогда переждём. Вместе."])
 		&"hatch":
+			if trip.day == 2 and not trip.notes.has(&"route"):
+				_show_lines("Ирина", ["Погоди. Сначала сверим дорогу по карте на столе."])
+				_update_prompt()
+				return
 			hatch_open = true
 			art.hatch_open = true
 			_wind.volume_db = -26
@@ -324,7 +351,7 @@ func _interact() -> void:
 func _show_lines(speaker: String, lines: Array, options := {}, portrait := false) -> void:
 	_lines.assign(lines)
 	_options = options
-	_journey.set_portrait(portrait)
+	_journey.set_portrait(portrait, trip.place == Trip.Place.TRACKS)
 	_journey.journal_button.disabled = true
 	_line_index = 0
 	_scene_title = speaker
@@ -353,10 +380,27 @@ func _refresh_dialogue() -> void:
 
 func _choose(id: StringName) -> void:
 	_close_dialogue()
-	_trip_action(id)
+	match id:
+		&"sleep":
+			if trip.can_sleep():
+				_passing = true
+				_touch.hide()
+				_prompt_panel.hide()
+				_wind.volume_db = -37
+				_journey.transition("Бункер   ·   Ночь", _wake_up, _morning_dialogue, _levels.ensure.bind("night", _journey), true)
+		&"resume":
+			_restore_checkpoint()
+		&"restart":
+			_show_lines("Начать сначала?", ["Новая игра заменит сохранение, когда вы впервые вернётесь с водой."], {"Продолжить": &"resume", "Начать игру заново": &"fresh"})
+		&"fresh":
+			_update_prompt()
+		_:
+			_trip_action(id)
 
 
 func _close_dialogue() -> void:
+	if trip.place == Trip.Place.TRACKS:
+		_wind.volume_db = -8 if trip.blizzard() else -15
 	_dialogue.hide()
 	_quick_bar.show()
 	_touch.visible = _touch_mode
@@ -555,10 +599,13 @@ func _toggle_journal() -> void:
 
 
 func _trip_action(id: StringName) -> void:
-	if id in [&"knock", &"stock"]:
-		_knock.play()
-		get_tree().create_timer(.27).timeout.connect(_knock.play.bind(0.0))
+	if id == &"stock":
+		_play_knock()
 	var result := trip.interact(id)
+	if trip.place == Trip.Place.TRACKS:
+		_wind.volume_db = -8 if trip.blizzard() else -15
+		if id == &"booth":
+			_wind.volume_db = -28
 	if result.has("travel"):
 		_travel(result.travel, result.via)
 		return
@@ -566,6 +613,13 @@ func _trip_action(id: StringName) -> void:
 	if result.has("lines"):
 		_show_lines(result.who, result.lines, result.choices, result.portrait)
 	_update_prompt()
+
+
+func _play_knock() -> void:
+	if not _knock.stream:
+		_knock.stream = load("res://sound/knock.wav")
+	_knock.play()
+	get_tree().create_timer(.27).timeout.connect(_knock.play.bind(0.0))
 
 
 func _follow(delta: float, paused: bool) -> void:
@@ -585,7 +639,11 @@ func _follow(delta: float, paused: bool) -> void:
 
 func _track_camera() -> void:
 	var half := Vector2(640,360) / _camera.zoom
-	var offset := 341 if trip.place == Trip.Place.COURT and not trip.entered else 137
+	var offset := 137
+	if trip.place == Trip.Place.COURT and (not trip.entered or trip.day == 2):
+		offset = 341
+	elif trip.place == Trip.Place.TRACKS:
+		offset = 306
 	_camera.position = (maxim.position - Vector2(0,offset)).clamp(half, _trip_art.extent - half)
 	_camera.force_update_scroll()
 
@@ -598,16 +656,23 @@ func _travel(destination: Trip.Place, via: StringName) -> void:
 	if destination == Trip.Place.SHOP:
 		caption = "Аптека   ·   Служебный вход" if via == &"side" else "Аптека   ·   Главный вход"
 	elif destination == Trip.Place.BUNKER:
-		caption = "Бункер   ·   До сумерек"
+		caption = "Бункер   ·   До сумерек" if trip.day == 1 else "Бункер   ·   День 2"
+	elif destination == Trip.Place.TRACKS:
+		caption = "День 2   ·   Вагон 3072"
+	elif trip.day == 2:
+		caption = "Харьков   ·   Утро"
 	elif trip.travelled:
 		caption = "Двор   ·   Метель"
-	_journey.transition(caption, _enter_area.bind(destination, via), _finish_travel)
+	var pack: String = ["", "court", "shop", "tracks"][destination]
+	_journey.transition(caption, _enter_area.bind(destination, via), _finish_travel, _levels.ensure.bind(pack, _journey))
 
 
 func _enter_area(destination: Trip.Place, via: StringName) -> void:
 	if _street:
 		_street.queue_free()
 		_street = null
+	if destination == Trip.Place.SHOP and trip.signalled and not _knock.stream:
+		_play_knock()
 	trip.place = destination
 	trip.travelled = true
 	reached_surface = false
@@ -635,20 +700,28 @@ func _enter_area(destination: Trip.Place, via: StringName) -> void:
 		if destination == Trip.Place.COURT:
 			_camera.zoom = Vector2.ONE * 0.78
 			_wind.volume_db = -13
-			if via == &"home":
+			if via == &"return":
+				start = Vector2(1540, 475)
+				face = Vector2.DOWN
+			elif via == &"home":
 				start = Vector2(364, 643)
 			else:
 				start = Vector2(1360 if via == &"out_side" else 995, 470)
 				face = Vector2.DOWN
 			if trip.notes.is_empty():
 				trip.notes[&"first"] = "Первый раз на улице за год. На крыльце аптеки горит фонарь. Вернуться надо до сумерек."
+		elif destination == Trip.Place.TRACKS:
+			_camera.zoom = Vector2.ONE * 0.81
+			_wind.volume_db = -15
+			start = Vector2(300,709)
+			face = Vector2.LEFT
 		else:
 			_camera.zoom = Vector2.ONE * 0.91
 			_wind.volume_db = -22
 			start = Vector2(1410 if via == &"side" else 808, 698)
 		var origin := start * trip.scale_factor()
 		maxim.place(origin, face)
-		iryna.place(origin + Vector2(-112,0), face)
+		iryna.place(origin + Vector2(112 if destination == Trip.Place.TRACKS else -112,0), face)
 		_trail.assign([origin])
 		_trip_art.update_actor(maxim, 0)
 		_trip_art.update_actor(iryna, 1)
@@ -666,6 +739,56 @@ func _finish_travel() -> void:
 		if trip.notes.has(&"message"):
 			ending = "Ирина рисует в тетради мост и выводит рядом два имени. Нина Коваль. Соня Коваль."
 		trip.notes[&"home"] = ending
+		_save_checkpoint()
 		_objective.text = trip.objective()
 		_show_lines("До сумерек", ["Максим ставит бутылку между двумя кружками. Лёд внутри тихо трескается.", ending, "Ирина: Завтра пойдём на запад. Я хочу знать, доехала ли хоть одна машина."])
+	_update_prompt()
+
+func _wake_up() -> void:
+	trip.day = 2
+	trip.notes[&"morning"] = "День 2. Разделили воду. Ирина достала схему эвакуации и попросила сверить маршрут перед выходом."
+	if _backpack.lantern_lit:
+		_backpack._toggle_lantern()
+	_position_morning()
+	_save_checkpoint()
+
+
+func _position_morning() -> void:
+	hatch_open = false
+	art.hatch_open = false
+	if not is_instance_valid(_hatch_body):
+		_hatch_body = _add_wall(Art.HATCH, _shelter)
+	_iryna_waypoint = 0
+	_wind.stop()
+	maxim.place(Vector2(1010,503), Vector2.LEFT)
+	iryna.place(IRYNA_START, Vector2.LEFT)
+	_grade_characters()
+	_objective.text = trip.objective()
+
+
+func _morning_dialogue() -> void:
+	_passing = false
+	_touch.visible = _touch_mode
+	_show_lines("День 2", ["В кружках ещё осталась вода. У двери стоят две пары сухих ботинок.", "Ирина: Мне всю ночь снился звонок трамвая. Я вспомнила, где была первая остановка. Давай посмотрим на карту."])
+	_update_prompt()
+
+
+func _save_checkpoint() -> void:
+	if OS.has_feature("web") and not _save.write(trip, art.cans_remaining):
+		trip.notes[&"storage"] = "Браузер не сохранил контрольную точку. До закрытия игры можно продолжать."
+
+
+func _restore_checkpoint() -> void:
+	art.cans_remaining = _save.restore(trip)
+	_journey.journal_button.show()
+	if trip.day == 2:
+		_position_morning()
+		_morning_dialogue()
+	else:
+		hatch_open = true
+		art.hatch_open = true
+		_hatch_body.queue_free()
+		_wind.play()
+		_enter_area(Trip.Place.BUNKER, &"home")
+		_finish_travel()
 	_update_prompt()

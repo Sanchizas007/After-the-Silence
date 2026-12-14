@@ -18,6 +18,7 @@ func _run() -> void:
 		# bunker_smoke exercises the stairs. Start here at the same landing.
 		game.hatch_open = true
 		game.art.hatch_open = true
+		_check(not game._targets().has(&"bed"), "Cannot skip the first outing")
 		game._hatch_body.queue_free()
 		if not quiet:
 			game._backpack.grant(&"food")
@@ -85,12 +86,14 @@ func _run() -> void:
 		_check(not game._dialogue.visible, "The ending leaves the player in control")
 		if quiet:
 			await _revisit()
+		else:
+			await _second_day()
 		game.queue_free()
 		await process_frame
 		OS.delay_msec(120)  # Let the audio thread retire the active playbacks.
 		await _wait(4)
 	if failures == 0:
-		print("Both pharmacy routes passed.")
+		print("Both pharmacy routes, checkpoints and day two passed.")
 	quit(failures)
 
 
@@ -183,3 +186,96 @@ func _check(ok: bool, label: String) -> void:
 	if not ok:
 		failures += 1
 		push_error("%s. Maxim %s, Iryna %s, trail %d" % [label, game.maxim.position / game.trip.scale_factor(), game.iryna.position / game.trip.scale_factor(), game._trail.size()])
+
+
+func _second_day() -> void:
+	_check(game.trip.can_sleep(), "A complete trip unlocks the cots")
+	await _checkpoint(1)
+	await _go(&"move_right", 818)
+	await _go(&"move_down", 495)
+	await _go(&"move_right", 1008)
+	_check(game._target == &"bed", "Walk to the foot of the cot")
+	game._interact()
+	await _wait(5)
+	if not game._journey.choosing():
+		_check(false, "Sleep must be a choice")
+		return
+	await _click(game._journey._choices.get_child(1))
+	_check(game.trip.day == 1 and not game._passing, "Declining sleep preserves the evening")
+	await _inspect(&"bed")
+	await _wait(416)
+	_check(game.trip.day == 2 and not game.trip.can_sleep(), "One night advances exactly one day")
+	_check(not game.hatch_open and game._dialogue.visible, "The hatch was shut for the night")
+	_check(game.trip.notes.has(&"food") and game._backpack.contains(&"water"), "Preserve decisions and supplies")
+	await _checkpoint(2)
+	game._interact()
+	game._interact()
+	await _wait(5)
+	await _go(&"move_left", 811)
+	await _go(&"move_up", 362)
+	await _go(&"move_left", 641)
+	await _go(&"move_up", 280)
+	await _inspect(&"hatch")
+	_check(not game.hatch_open, "Do not leave without checking the evacuation map")
+	await _go(&"move_right", 803)
+	await _go(&"move_down", 552)
+	await _go(&"move_left", 578)
+	await _go(&"move_up", 531)
+	await _inspect(&"map")
+	_check(game.trip.notes.has(&"route"), "The morning map is a new interaction")
+	await _go(&"move_right", 808)
+	await _go(&"move_up", 360)
+	await _go(&"move_left", 641)
+	await _go(&"move_up", 280)
+	await _inspect(&"hatch")
+	Input.action_press(&"move_up")
+	for frame in 300:
+		if game._passing:
+			break
+		await physics_frame
+	Input.action_release(&"move_up")
+	await _wait(94)
+	_check(game.trip.place == Trip.Place.COURT, "Both spouses emerge on day 2")
+	if game.trip.place != Trip.Place.COURT:
+		return
+	await _go(&"move_right", 1552)
+	await _go(&"move_up", 379)
+	await _inspect(&"crossing")
+	await _wait(94)
+	_check(game.trip.place == Trip.Place.TRACKS, "The crossing leads to the tram")
+	if game.trip.place != Trip.Place.TRACKS:
+		return
+	await _go(&"move_left", 263)
+	await _inspect(&"stop")
+	await _go(&"move_right", 580)
+	await _go(&"move_up", 409)
+	await _inspect(&"tram")
+	_check(game.trip.blizzard(), "The whiteout begins at the carriage")
+	await _go(&"move_down", 705)
+	await _go(&"move_right", 1120)
+	await _go(&"move_down", 765)
+	await _inspect(&"case")
+	await _go(&"move_up", 702)
+	await _go(&"move_right", 1505)
+	await _go(&"move_up", 639)
+	await _inspect(&"booth")
+	_check(not game.trip.blizzard() and game.trip.notes.has(&"sheltered"), "Shelter closes the tram objective")
+	_check(game.iryna.position.distance_to(game.maxim.position) < 310, "Iryna arrives with Maxim")
+
+
+func _checkpoint(day: int) -> void:
+	var file := "user://test-checkpoint.cfg"
+	var save := Bunker.Checkpoint.new(file)
+	_check(save.write(game.trip, game.art.cans_remaining), "Save at home")
+	var restored := Bunker.Checkpoint.new(file)
+	_check(restored.available() and restored.morning() == (day == 2), "Load the right checkpoint")
+	var other: Bunker = preload("res://bunker.tscn").instantiate()
+	root.add_child(other)
+	other._save = restored
+	other._restore_checkpoint()
+	await _wait(4)
+	_check(other.trip.notes == game.trip.notes and other.trip.day == day, "Journal survives a reload")
+	_check(other._backpack.contents == game._backpack.contents and other.trip.signalled, "The knock and inventory survive a reload")
+	_check(other.hatch_open == (day == 1), "The hatch matches the time of day")
+	other.queue_free()
+	await _wait(5)

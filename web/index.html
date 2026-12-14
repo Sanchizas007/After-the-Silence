@@ -86,7 +86,7 @@
 		<section id="launch" aria-labelledby="title">
 			<div id="intro">
 				<h1 id="title">После тишины</h1>
-				<p id="subtitle">Глава I · Первая вылазка</p>
+				<p id="subtitle">Глава I · Люк</p>
 				<button id="play" type="button">Играть</button>
 				<div id="loading" role="status" hidden>Загрузка игры
 					<progress id="progress" aria-label="Загрузка игры"></progress>
@@ -109,6 +109,9 @@
 		const canvas = document.querySelector("#canvas");
 		const launch = document.querySelector("#launch");
 		const play = document.querySelector("#play");
+		window.levelHashes = __LEVEL_MANIFEST__;
+		window.levelURL = key => new URL(key + ".pck?v=" + window.levelHashes[key], location.href).href;
+
 		const loading = document.querySelector("#loading");
 		const progress = document.querySelector("#progress");
 		const failure = document.querySelector("#failure");

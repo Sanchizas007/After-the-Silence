@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/hatch.png-1627080ffeb7dc08030f7f6f9d4d0c9b.ct
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.95
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
