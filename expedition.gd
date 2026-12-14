@@ -1,11 +1,15 @@
 extends RefCounted
 
 # Story choices and observations persist across doors and overnight stops.
-enum Place { BUNKER, COURT, SHOP, TRACKS }
+# Location IDs are persisted. Only append new values.
+enum Place { BUNKER, COURT, SHOP, TRACKS, DISTRICT, FLAT }
+const PACK_KEYS := ["", "court", "shop", "tracks", "district", "flat"]
+const DayThree = preload("res://day_three.gd")
 const COURT_SCALE := 1.32
 const SHOP_SCALE := 1.04
 const TRACKS_SCALE := 1.25
 const LEGEND := {
+	&"homes": [Vector2(72, 510), "В жилой квартал"],
 	&"crossing": [Vector2(1572, 374), "К трамвайным путям"],
 	&"return": [Vector2(54, 638), "Вернуться во двор"],
 	&"stop": [Vector2(210, 655), "Прочесть листок"],
@@ -39,6 +43,10 @@ var day := 1
 func scale_factor() -> float:
 	if place == Place.BUNKER:
 		return 1.0
+	if place == Place.DISTRICT:
+		return DayThree.DISTRICT_SCALE
+	if place == Place.FLAT:
+		return DayThree.FLAT_SCALE
 	if place == Place.TRACKS:
 		return TRACKS_SCALE
 	return COURT_SCALE if place == Place.COURT else SHOP_SCALE
@@ -61,8 +69,10 @@ func blizzard() -> bool:
 
 
 func objective() -> String:
-	if day == 3:
-		return "Утро третьего дня · Конец демоверсии"
+	if day >= 3:
+		if place == Place.TRACKS:
+			return "Идите за остановку влево, к домам"
+		return DayThree.objective(notes, place == Place.FLAT)
 	if day == 2:
 		if notes.has(&"sheltered"):
 			return "Заночуйте в диспетчерской"
@@ -99,6 +109,8 @@ func objective() -> String:
 
 
 func targets(companion: Vector2) -> Dictionary:
+	if place in [Place.DISTRICT, Place.FLAT]:
+		return DayThree.targets(notes, place == Place.FLAT, companion)
 	var names := [&"home", &"stairs", &"bench", &"prints", &"front", &"side", &"car"] if place == Place.COURT else [
 		&"book", &"stock", &"water", &"shelf_fall", &"fridge", &"out", &"out_side"]
 	if place == Place.COURT and day == 2:
@@ -107,6 +119,8 @@ func targets(companion: Vector2) -> Dictionary:
 		names = [&"stop", &"tram", &"case", &"booth"]
 		if day == 2 and not notes.has(&"sheltered"):
 			names.append(&"return")
+		elif day == 3:
+			names.append(&"homes")
 	var targets := {&"iryna": [companion, "Поговорить с Ириной"]}
 	for id: StringName in names:
 		var label: String = LEGEND[id][1]
@@ -147,6 +161,12 @@ func _enter(through: StringName, knock: bool) -> Dictionary:
 
 
 func interact(id: StringName) -> Dictionary:
+	if place == Place.TRACKS and day == 3 and id == &"homes":
+		return {"travel": Place.DISTRICT, "via": id}
+	if place in [Place.DISTRICT, Place.FLAT]:
+		if id == &"upstairs" and place == Place.DISTRICT and notes.has(&"van"):
+			return {"travel": Place.FLAT, "via": id}
+		return DayThree.interact(id, notes, place == Place.FLAT)
 	match id:
 		&"crossing":
 			if day == 2 and notes.has(&"route"):

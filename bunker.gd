@@ -51,6 +51,7 @@ var _scene_title := ""
 var _trail: Array[Vector2] = []
 var _wind := AudioStreamPlayer.new()
 var _knock := AudioStreamPlayer.new()
+var _foley := AudioStreamPlayer.new()
 var _hatch_body: StaticBody2D
 var _touch: TouchControls
 var _touch_mode := false
@@ -102,6 +103,7 @@ func _ready() -> void:
 	_knock.volume_db = -10
 	add_child(_wind)
 	add_child(_knock)
+	add_child(_foley)
 	_update_prompt()
 
 
@@ -454,7 +456,8 @@ func _open_hatch() -> void:
 func _show_lines(speaker: String, lines: Array, options := {}, portrait := false) -> void:
 	_lines.assign(lines)
 	_options = options
-	_journey.set_portrait(portrait, trip.place == Trip.Place.TRACKS)
+	var paintings := {Trip.Place.SHOP: "nina", Trip.Place.TRACKS: "booth", Trip.Place.DISTRICT: "strangers"}
+	_journey.set_portrait(portrait, paintings.get(trip.place, ""))
 	_journey.journal_button.disabled = true
 	_line_index = 0
 	_scene_title = speaker
@@ -495,15 +498,17 @@ func _choose(id: StringName) -> void:
 
 func _sleep() -> void:
 	var booth := trip.day == 2 and trip.place == Trip.Place.TRACKS and trip.notes.has(&"sheltered")
-	if not trip.can_sleep() and not booth:
+	var flat := trip.day == 3 and trip.place == Trip.Place.FLAT and trip.notes.has_all([&"pantry", &"answer"])
+	if not trip.can_sleep() and not booth and not flat:
 		return
 	_pending = {"night": trip.day}
 	_passing = true
 	_touch.hide()
 	_prompt_panel.hide()
 	_wind.volume_db = -37
-	var title := "Диспетчерская   ·   Ночь" if booth else "Бункер   ·   Ночь"
-	_journey.transition(title, _wake_up, _morning_dialogue, _levels.ensure.bind("tracks" if booth else "night", _journey), trip.day)
+	var titles := ["", "Бункер   ·   Ночь", "Диспетчерская   ·   Ночь", "Восьмой подъезд   ·   Ночь"]
+	var packs := ["", "night", "tracks", "flat"]
+	_journey.transition(titles[trip.day], _wake_up, _morning_dialogue, _levels.ensure.bind(packs[trip.day], _journey), trip.day)
 
 
 func _close_dialogue() -> void:
@@ -626,8 +631,14 @@ func _toggle_journal() -> void:
 func _trip_action(id: StringName) -> void:
 	if id == &"stock":
 		_play_knock()
-	var previously_sheltered := trip.notes.has(&"sheltered")
+	var milestones := [&"sheltered", &"van", &"answer"]
+	var reached := milestones.filter(func(key): return trip.notes.has(key))
 	var result := trip.interact(id)
+	if trip.place == Trip.Place.DISTRICT and id in [&"baker", &"van"]:
+		_play_sound("hinge", -16)
+	if trip.place == Trip.Place.FLAT and id in [&"pantry", &"pipe", &"reply", &"silent"] and not trip.notes.has(&"fourth"):
+		if id == &"reply" or id == &"silent" or (trip.notes.has(&"pantry") and not trip.notes.has(&"answer")):
+			_play_sound("radiator", -8 if id == &"reply" else -15)
 	if trip.place == Trip.Place.TRACKS:
 		_wind.volume_db = -8 if trip.blizzard() else -15
 		if id == &"booth":
@@ -638,9 +649,17 @@ func _trip_action(id: StringName) -> void:
 	_objective.text = trip.objective()
 	if result.has("lines"):
 		_show_lines(result.who, result.lines, result.choices, result.portrait)
-	if not previously_sheltered and trip.notes.has(&"sheltered"):
-		autosave.emit()
+	for key in milestones:
+		if trip.notes.has(key) and not reached.has(key):
+			autosave.emit()
+			break
 	_update_prompt()
+
+
+func _play_sound(sound: String, volume: float) -> void:
+	_foley.stream = load("res://sound/" + sound + ".wav")
+	_foley.volume_db = volume
+	_foley.play()
 
 
 func _play_knock() -> void:
@@ -672,6 +691,10 @@ func _track_camera() -> void:
 		offset = 341
 	elif trip.place == Trip.Place.TRACKS:
 		offset = 306
+	elif trip.place == Trip.Place.DISTRICT:
+		offset = 177
+	elif trip.place == Trip.Place.FLAT:
+		offset = 105
 	_camera.position = (maxim.position - Vector2(0,offset)).clamp(half, _trip_art.extent - half)
 	_camera.force_update_scroll()
 
@@ -683,7 +706,11 @@ func _travel(destination: Trip.Place, via: StringName) -> void:
 	_touch.hide()
 	_prompt_panel.hide()
 	var caption := "Харьков   ·   Первый снег"
-	if destination == Trip.Place.SHOP:
+	if destination == Trip.Place.DISTRICT:
+		caption = "День 3   ·   Восьмой подъезд"
+	elif destination == Trip.Place.FLAT:
+		caption = "Третий этаж   ·   В сумерках"
+	elif destination == Trip.Place.SHOP:
 		caption = "Аптека   ·   Служебный вход" if via == &"side" else "Аптека   ·   Главный вход"
 	elif destination == Trip.Place.BUNKER:
 		caption = "Бункер   ·   До сумерек" if trip.day == 1 else "Бункер   ·   День 2"
@@ -693,7 +720,7 @@ func _travel(destination: Trip.Place, via: StringName) -> void:
 		caption = "Харьков   ·   Утро"
 	elif trip.travelled:
 		caption = "Двор   ·   Метель"
-	var pack: String = ["", "court", "shop", "tracks"][destination]
+	var pack: String = Trip.PACK_KEYS[destination]
 	_journey.transition(caption, _enter_area.bind(destination, via), _finish_travel, _levels.ensure.bind(pack, _journey))
 
 
@@ -727,7 +754,18 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 		_trip_art.build(_street, trip, _add_wall)
 		var start: Vector2
 		var face := Vector2.UP
-		if destination == Trip.Place.COURT:
+		if destination == Trip.Place.DISTRICT:
+			_camera.zoom = Vector2.ONE * 0.83
+			_wind.volume_db = -15
+			start = Vector2(309,611)
+			if not restoring:
+				_play_sound("hinge", -18)
+		elif destination == Trip.Place.FLAT:
+			_camera.zoom = Vector2.ONE * 0.98
+			_wind.volume_db = -28
+			start = Vector2(1384,425)
+			face = Vector2.LEFT
+		elif destination == Trip.Place.COURT:
 			_camera.zoom = Vector2.ONE * 0.78
 			_wind.volume_db = -13
 			if via == &"return":
@@ -764,7 +802,11 @@ func _finish_travel() -> void:
 	_pending = {}
 	_passing = false
 	_touch.visible = _touch_mode
-	if trip.place == Trip.Place.BUNKER and trip.ready_to_return() and not trip.finished:
+	if trip.place == Trip.Place.FLAT and not trip.notes.has(&"flat"):
+		trip.notes[&"flat"] = "Поднялись на третий этаж восьмого подъезда. На двери записка для тех, кому негде ночевать."
+		var arrival := "Пока соседи спорят во дворе, Ирина и Максим находят квартиру, которую показала Лида." if trip.notes.has(&"kept") else "На третьем этаже приоткрыта одна дверь. Из щели тянет воском."
+		_show_lines("На двери", [arrival, "«Кому ніде спати, заходьте. Двері на ніч замкніть. Ліда».", "Ирина: На столе две миски. Будто нас ждали."])
+	elif trip.place == Trip.Place.BUNKER and trip.ready_to_return() and not trip.finished:
 		trip.finished = true
 		var ending := "До сумерек успели. Ирина обводит в тетради старую переправу. Под ней пишет первое имя. Соня Коваль."
 		if trip.notes.has(&"message"):
@@ -782,6 +824,16 @@ func _finish_travel() -> void:
 
 
 func _wake_up() -> void:
+	if trip.day == 3:
+		trip.day = 4
+		trip.notes[&"fourth"] = "День 4. В первый раз за год мы спали в обычной квартире. Дальше пойдём к окружной."
+		_wind.volume_db = -25
+		maxim.place(Vector2(1238,705) * trip.scale_factor(), Vector2.LEFT)
+		iryna.place(Vector2(1110,699) * trip.scale_factor(), Vector2.LEFT)
+		_trail.assign([maxim.position])
+		_track_camera()
+		_objective.text = trip.objective()
+		return
 	if trip.day == 2:
 		trip.day = 3
 		trip.notes[&"dawn"] = "День 3. Первая ночь вне бункера. За поворотом путей видны жилые дома. Нужно искать еду."
@@ -810,7 +862,11 @@ func _morning_dialogue() -> void:
 	_passing = false
 	_pending = {}
 	_touch.visible = _touch_mode
-	if trip.day == 3:
+	if trip.day == 4:
+		var wake := "Утром по батарее снова стучат. На этот раз Ирина отвечает первой." if not trip.notes.has(&"silent") else "Утром Максим нащупывает на подоконнике ложку. После долгой паузы кладёт её обратно."
+		var road := "Максим: Пойдём под аркой с фотографии. За ней уже окружная." if trip.notes.has(&"album") else "Максим: Дойдём до края квартала. Оттуда должна быть видна окружная."
+		_show_lines("День 4", [wake, "Максим: Вспомнил. По утрам нас будил фургон. Внизу у магазина разгружали хлеб.", "Ирина: А я всё злилась на них. Хоть бы раз приехали попозже.", road])
+	elif trip.day == 3:
 		_show_lines("День 3", ["Со двора доносится скрип. Где-то за поворотом открывают и закрывают дверь.", "Ирина: Слышал? В тех домах есть люди.", "Максим: Сначала найдём, что поесть. А потом решим, стоит ли к ним идти."])
 	else:
 		_show_lines("День 2", ["В кружках ещё осталась вода. У двери стоят две пары сухих ботинок.", "Ирина: Мне всю ночь снился звонок трамвая. Я вспомнила, где была первая остановка. Давай посмотрим на карту."])
@@ -867,7 +923,7 @@ func restore(data: Dictionary) -> void:
 	else:
 		_passing = true
 		_touch.hide()
-		var pack: String = ["", "court", "shop", "tracks"][data.place]
+		var pack: String = Trip.PACK_KEYS[data.place]
 		_journey.load_location(data.day, _levels.ensure.bind(pack, _journey), _resume.bind(data))
 
 
@@ -882,7 +938,8 @@ func _resume(data: Dictionary) -> void:
 	_iryna_waypoint = data.waypoint
 	_trail.assign(data.trail)
 	reached_surface = data.surface
-	_objective.text = data.objective
+	# v15 stopped at the tram. Preserve that exact save, with the new way out.
+	_objective.text = trip.objective() if trip.day >= 3 else data.objective
 	_wind.volume_db = data.wind
 	if trip.place == Trip.Place.BUNKER:
 		_grade_characters()

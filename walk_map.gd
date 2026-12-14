@@ -3,6 +3,7 @@ extends RefCounted
 # Walking surfaces are the same rectangles used by the collision solver.
 # Coordinates below are in the original, unscaled paintings.
 const Person = preload("res://person.gd")
+const DayThree = preload("res://day_three.gd")
 const CELL := Vector2(16, 16 * Person.DIAGONAL_SLOPE)
 const AREAS := {
 	&"photos": Rect2(414, 91, 113, 136),
@@ -36,7 +37,8 @@ static func pick(point: Vector2, targets: Dictionary, scale_factor: float) -> St
 	if targets.has(&"iryna") and Rect2(targets[&"iryna"][0] - Vector2(46,198), Vector2(92,204)).has_point(point):
 		return &"iryna"
 	for id in targets:
-		if AREAS.has(id) and AREAS[id].has_point(point / scale_factor):
+		var area: Rect2 = AREAS.get(id, DayThree.AREAS.get(id, Rect2()))
+		if area.has_point(point / scale_factor):
 			return id
 	var best := 55.0 * scale_factor
 	var found := &""

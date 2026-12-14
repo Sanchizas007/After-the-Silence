@@ -123,11 +123,15 @@ func open_journal(notes: Dictionary, objective: String) -> void:
 		_list.remove_child(item)
 		item.queue_free()
 	var day := 3 if notes.has(&"dawn") else (2 if notes.has(&"morning") else 1)
+	if notes.has(&"fourth"):
+		day = 4
 	_list.add_child(_label("ХАРЬКОВ    /    ЗИМА 2030    /    ДЕНЬ %d" % day, 17, AMBER))
 	if notes.has(&"home"):
 		_list.add_child(_label("✓   Первая вылазка", 19, AMBER))
 	if notes.has(&"sheltered"):
 		_list.add_child(_label("✓   Вагон 3072", 19, AMBER))
+	if notes.has(&"fourth"):
+		_list.add_child(_label("✓   Восьмой подъезд", 19, AMBER))
 	_list.add_child(_label(objective, 24, PAPER))
 	var keys := notes.keys()
 	keys.reverse()
@@ -141,8 +145,8 @@ func open_journal(notes: Dictionary, objective: String) -> void:
 	journal.show()
 
 
-func set_portrait(on: bool, booth := false) -> void:
-	_portrait.texture = load("res://art/booth.png" if booth else "res://art/nina.png") if on else null
+func set_portrait(on: bool, painting := "") -> void:
+	_portrait.texture = load("res://art/" + painting + ".png") if on else null
 	_portrait.visible = on
 
 
@@ -228,7 +232,8 @@ func transition(caption: String, change: Callable, done: Callable, prepare := Ca
 func _sleep_scene(night: int) -> void:
 	var still := TextureRect.new()
 	still.size = Vector2(1280,720)
-	still.texture = load("res://art/night.png" if night == 1 else "res://art/night_tracks.png")
+	var scenes := ["", "night", "night_tracks", "third_night"]
+	still.texture = load("res://art/" + scenes[night] + ".png")
 	still.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	still.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	still.modulate.a = 0
@@ -236,6 +241,8 @@ func _sleep_scene(night: int) -> void:
 	var caption := "К утру ветер стих. Впервые за год им обоим снилась улица."
 	if night == 2:
 		caption = "Под утро Ирина уснула. Максим ещё долго считал удары ветки о стекло."
+	elif night == 3:
+		caption = "Перед сном Ирина попросила его вспомнить, какой звук раньше будил их по утрам."
 	var subtitle := _label(caption, 24, PAPER)
 	subtitle.position = Vector2(0,607)
 	subtitle.size = Vector2(1280,80)
@@ -250,7 +257,8 @@ func _sleep_scene(night: int) -> void:
 	var fade := create_tween()
 	fade.tween_property(still, "modulate:a", 1.0, 0.65)
 	fade.tween_interval(3.7)
-	fade.tween_callback(func(): _title.text = "День 2   ·   Трамвайные пути" if night == 1 else "День 3   ·   На рассвете")
+	var mornings := ["", "День 2   ·   Трамвайные пути", "День 3   ·   На рассвете", "День 4   ·   У окна"]
+	fade.tween_callback(func(): _title.text = mornings[night])
 	fade.tween_property(still, "modulate:a", 0.0, 0.85)
 	await fade.finished
 	still.queue_free()

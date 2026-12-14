@@ -7,6 +7,8 @@ const PACKS := {
 	"shop": ["art/pharmacy.png", "art/nina.png", "sound/step.wav", "sound/knock.wav"],
 	"night": ["art/night.png"],
 	"tracks": ["art/tracks.png", "art/booth.png", "art/night_tracks.png"],
+	"district": ["art/district.png", "art/strangers.png", "sound/hinge.wav"],
+	"flat": ["art/flat.png", "art/third_night.png", "sound/parquet.wav", "sound/radiator.wav"],
 }
 var _mounted := {}
 
