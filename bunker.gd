@@ -1,5 +1,8 @@
 extends Node2D
 
+const Trip = preload("res://expedition.gd")
+const TripArt = preload("res://expedition_art.gd")
+const JourneyUI = preload("res://journey_ui.gd")
 const Art = preload("res://bunker_art.gd")
 const Person = preload("res://person.gd")
 const TouchControls = preload("res://touch_controls.gd")
@@ -28,12 +31,26 @@ var iryna: Person
 var hatch_open := false
 var reached_surface := false
 
+var trip: Trip
+var _journey := JourneyUI.new()
+var _hud := CanvasLayer.new()
+var _shelter := Node2D.new()
+var _street: Node2D
+var _trip_art: TripArt
+var _camera := Camera2D.new()
+var _passing := false
+var _options := {}
+var _scene_title := ""
+var _trail: Array[Vector2] = []
+var _wind := AudioStreamPlayer.new()
+var _knock := AudioStreamPlayer.new()
 var _hatch_body: StaticBody2D
 var _touch: TouchControls
 var _touch_mode := false
 var _backpack: Backpack
 var _backpack_button: Button
 var _quick_slots: Array[Button] = []
+var _quick_bar := HBoxContainer.new()
 var _lantern: PointLight2D
 var _objective: Label
 var _prompt_panel: PanelContainer
@@ -50,8 +67,11 @@ var _iryna_waypoint := 0
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_shelter.y_sort_enabled = true
+	add_child(_shelter)
+	art.reparent(_shelter)
 	_build_room()
-	art.add_furniture_layers(self)
+	art.add_furniture_layers(_shelter)
 	maxim = _spawn_person(MAXIM_START)
 	iryna = _spawn_person(IRYNA_START)
 	iryna.iryna = true
@@ -60,27 +80,69 @@ func _ready() -> void:
 	_grade_characters()
 	_add_lantern()
 	_create_hud()
+	trip = Trip.new(_backpack)
+	add_child(_journey)
+	_journey.setup(_hud, _dialogue, _touch_mode)
+	_journey.journal_toggled.connect(_toggle_journal)
+	_journey.choice_selected.connect(_choose)
+	_camera.position = Vector2(640, 360)
+	add_child(_camera)
+	_wind.stream = preload("res://sound/wind.wav")
+	_knock.stream = preload("res://sound/knock.wav")
+	_knock.volume_db = -10
+	add_child(_wind)
+	add_child(_knock)
 	_update_prompt()
 
 
 func _physics_process(delta: float) -> void:
+	if _passing:
+		return
 	var direction := Vector2.ZERO
-	var paused := _dialogue.visible or _backpack.visible
+	var paused := _dialogue.visible or _backpack.visible or _journey.journal.visible or reached_surface
 	if not paused:
 		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		if _touch.movement != Vector2.ZERO:
 			direction = _touch.movement
 	maxim.walk(direction, WALK_SPEED, delta, paused)
 	_touch.sector = maxim.walk_direction if _touch.movement != Vector2.ZERO else -1
-	_walk_iryna(delta, paused)
-	_grade_characters()
-	if hatch_open and maxim.position.y <= 60.0 and not reached_surface:
-		reached_surface = true
-		_objective.text = "Вы вышли из укрытия"
+	if trip.place == Trip.Place.BUNKER:
+		_walk_iryna(delta, paused and not reached_surface)
+		_grade_characters()
+		if hatch_open and maxim.position.y <= 60.0:
+			reached_surface = true
+		if reached_surface and (iryna.position.y < 100 or _iryna_waypoint == IRYNA_PATH.size()):
+			_travel(Trip.Place.COURT, &"home")
+	else:
+		_follow(delta, paused)
+		_trip_art.update_actor(maxim, 0)
+		_trip_art.update_actor(iryna, 1)
+		_track_camera()
 	_update_prompt()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _passing or reached_surface:
+		return
+	var pressed := event as InputEventKey
+	if pressed and pressed.pressed and not pressed.echo:
+		if pressed.physical_keycode == KEY_J:
+			_toggle_journal()
+			return
+		if _journey.choosing() and pressed.physical_keycode >= KEY_1 and pressed.physical_keycode <= KEY_3:
+			_journey.select_choice(pressed.physical_keycode - KEY_1)
+			return
+	if _journey.choosing():
+		if event.is_action_pressed("move_left") or event.is_action_pressed("ui_left"):
+			_journey.cycle(-1)
+			return
+		if event.is_action_pressed("move_right") or event.is_action_pressed("ui_right"):
+			_journey.cycle(1)
+			return
+	if _journey.journal.visible:
+		if event.is_action_pressed("ui_cancel"):
+			_toggle_journal()
+		return
 	if event.is_action_pressed("backpack") or (_backpack.visible and event.is_action_pressed("ui_cancel")):
 		_toggle_backpack()
 		get_viewport().set_input_as_handled()
@@ -131,11 +193,11 @@ func _build_room() -> void:
 		Art.TABLE, Art.SHELF, Art.COTS, Art.CHEST, Art.NIGHTSTAND,
 		Art.WATER, Art.WORKBENCH
 	]:
-		_add_wall(wall)
-	_hatch_body = _add_wall(Art.HATCH)
+		_add_wall(wall, _shelter)
+	_hatch_body = _add_wall(Art.HATCH, _shelter)
 
 
-func _add_wall(rect: Rect2) -> StaticBody2D:
+func _add_wall(rect: Rect2, room: Node2D) -> StaticBody2D:
 	var body := StaticBody2D.new()
 	body.position = rect.get_center()
 	var shape := RectangleShape2D.new()
@@ -143,7 +205,7 @@ func _add_wall(rect: Rect2) -> StaticBody2D:
 	var collider := CollisionShape2D.new()
 	collider.shape = shape
 	body.add_child(collider)
-	add_child(body)
+	room.add_child(body)
 	return body
 
 
@@ -158,6 +220,8 @@ func _spawn_person(location: Vector2) -> Person:
 
 
 func _targets() -> Dictionary:
+	if trip.place != Trip.Place.BUNKER:
+		return trip.targets(iryna.position)
 	var targets := {
 		&"map": [Vector2(578, 475), "Осмотреть карту"],
 		&"shelf": [Vector2(325, 328), "Взять консервы" if art.cans_remaining == 3 else "Осмотреть полку"],
@@ -176,16 +240,23 @@ func _update_prompt() -> void:
 	var previous := _target
 	var best := -INF
 	_target = &""
-	if not _dialogue.visible and not _backpack.visible:
+	if not _dialogue.visible and not _backpack.visible and not _journey.journal.visible and not _passing and not reached_surface:
 		for id in targets:
 			var offset: Vector2 = targets[id][0] - maxim.position
 			var distance := offset.length()
-			if distance > TARGET_DISTANCE:
+			var reach := TARGET_DISTANCE
+			if trip.place != Trip.Place.BUNKER:
+				reach = 153 if id == &"iryna" else 142
+			if distance > reach:
 				continue
 			var facing := maxim.facing.dot(offset.normalized())
-			if facing < -0.2 and distance > 24.0:
+			if trip.place != Trip.Place.BUNKER and id == &"iryna" and facing < 0.36 and distance > 50:
+				continue
+			if facing < -0.2 and distance > (24.0 if trip.place == Trip.Place.BUNKER else 62.0):
 				continue
 			var score := facing * 36.0 - distance
+			if id == &"iryna" and trip.place != Trip.Place.BUNKER:
+				score -= 46
 			if id == previous:
 				score += 8.0
 			if score > best:
@@ -202,15 +273,22 @@ func _update_prompt() -> void:
 		var width := _prompt_panel.get_combined_minimum_size().x
 		# Keep the action above both the artwork and the player's head.
 		var lifts := {&"iryna": 222, &"map": 184, &"shelf": 256, &"phone": 130, &"hatch": 226}
-		var y := minf(anchor.y - lifts[_target], maxim.position.y - 238)
-		_prompt_panel.position = Vector2(clampf(anchor.x - width * 0.5, 12, 1268 - width), maxf(12, y))
+		var screen := get_canvas_transform()
+		anchor = screen * anchor
+		var clearance := 238 if trip.place == Trip.Place.BUNKER else 268
+		var y := minf(anchor.y - float(lifts.get(_target, 138)), (screen * maxim.position).y - clearance * _camera.zoom.y)
+		var top := 12 if trip.place == Trip.Place.BUNKER else 88
+		_prompt_panel.position = Vector2(clampf(anchor.x - width * 0.5, 12, 1268 - width), maxf(top, y))
 
 
 func _interact() -> void:
-	if _backpack.visible:
+	if _passing or reached_surface or _journey.journal.visible or _backpack.visible:
 		return
 	if _dialogue.visible:
 		_advance_dialogue()
+		return
+	if trip.place != Trip.Place.BUNKER:
+		_trip_action(_target)
 		return
 	match _target:
 		&"map":
@@ -227,42 +305,81 @@ func _interact() -> void:
 		&"phone":
 			_show_lines("Телефон Ирины", ["Экран так и не загорелся. На чехле остался пропуск в больницу."])
 		&"iryna":
-			if hatch_open:
+			if trip.finished:
+				_show_lines("Ирина", ["С утра проверим трамвайные пути. А пока дай мне немного посидеть у лампы."] if trip.notes.has(&"food") else ["Можно я ещё немного посижу у лампы? Хочу вспомнить имена тех, кто уехал в последней машине."])
+			elif hatch_open:
 				_show_lines("Ирина", ["Я рядом. Пойдём."])
 			else:
 				_show_lines("", ["Ирина: До сумерек вернёмся.", "Максим: Если дорогу заметёт?", "Ирина: Тогда переждём. Вместе."])
 		&"hatch":
 			hatch_open = true
 			art.hatch_open = true
+			_wind.volume_db = -26
+			_wind.play()
 			_hatch_body.queue_free()
 			_objective.text = "Поднимитесь на поверхность"
 	_update_prompt()
 
 
-func _show_lines(speaker: String, lines: Array[String]) -> void:
-	_lines = lines
+func _show_lines(speaker: String, lines: Array, options := {}, portrait := false) -> void:
+	_lines.assign(lines)
+	_options = options
+	_journey.set_portrait(portrait)
+	_journey.journal_button.disabled = true
 	_line_index = 0
-	_speaker.text = speaker
-	_speaker.visible = not speaker.is_empty()
-	_line.text = _lines[_line_index]
-	_continue.text = "Закрыть" if _lines.size() == 1 else "Далее"
+	_scene_title = speaker
+	_quick_bar.hide()
 	_dialogue.show()
+	_refresh_dialogue()
 	_backpack_button.disabled = true
 
 
+func _refresh_dialogue() -> void:
+	_speaker.text = _scene_title
+	_line.text = _lines[_line_index]
+	for name_tag in ["Ирина", "Максим", "Нина"]:
+		if _line.text.begins_with(name_tag + ": "):
+			_speaker.text = name_tag
+			_line.text = _line.text.trim_prefix(name_tag + ": ")
+			break
+	_speaker.visible = not _speaker.text.is_empty()
+	_continue.text = "Закрыть" if _line_index == _lines.size() - 1 else "Далее"
+	_journey.set_choices(_options if _line_index == _lines.size() - 1 else {})
+	_continue.visible = not _journey.choosing()
+	_touch.visible = _touch_mode and not _journey.choosing() and not _journey._portrait.visible
+	_dialogue.reset_size()
+	_dialogue.position.y = minf(520, 673 - _dialogue.get_combined_minimum_size().y)
+
+
+func _choose(id: StringName) -> void:
+	_close_dialogue()
+	_trip_action(id)
+
+
+func _close_dialogue() -> void:
+	_dialogue.hide()
+	_quick_bar.show()
+	_touch.visible = _touch_mode
+	_journey.set_choices({})
+	_journey.set_portrait(false)
+	_journey.journal_button.disabled = false
+	_backpack_button.disabled = false
+
+
 func _advance_dialogue() -> void:
+	if _journey.choosing():
+		_journey.confirm()
+		return
 	_line_index += 1
 	if _line_index >= _lines.size():
-		_dialogue.hide()
-		_backpack_button.disabled = false
+		_close_dialogue()
 	else:
-		_line.text = _lines[_line_index]
-		_continue.text = "Закрыть" if _line_index == _lines.size() - 1 else "Далее"
+		_refresh_dialogue()
 	_update_prompt()
 
 
 func _create_hud() -> void:
-	var layer := CanvasLayer.new()
+	var layer := _hud
 	add_child(layer)
 
 	_objective = _new_label("Выйдите из укрытия", 23)
@@ -322,7 +439,7 @@ func _create_hud() -> void:
 	_continue = Button.new()
 	_continue.focus_mode = Control.FOCUS_NONE
 	_continue.size_flags_horizontal = Control.SIZE_SHRINK_END
-	_continue.custom_minimum_size = Vector2(116, 41)
+	_continue.custom_minimum_size = Vector2(144, 54)
 	_continue.pressed.connect(_advance_dialogue)
 	rows.add_child(_speaker)
 	rows.add_child(_line)
@@ -340,7 +457,7 @@ func _create_hud() -> void:
 
 
 func _create_quick_slots(layer: CanvasLayer) -> void:
-	var bar := HBoxContainer.new()
+	var bar := _quick_bar
 	bar.position = Vector2(505, 654)
 	bar.add_theme_constant_override("separation", 5)
 	for index in QUICK_ITEMS.size():
@@ -367,15 +484,16 @@ func _refresh_quick_slots() -> void:
 
 
 func _toggle_backpack() -> void:
-	if _dialogue.visible:
+	if _dialogue.visible or _passing or reached_surface or _journey.journal.visible:
 		return
 	_backpack.visible = not _backpack.visible
 	_touch.visible = _touch_mode and not _backpack.visible
+	_journey.journal_button.visible = trip.travelled and not _backpack.visible
 	_update_prompt()
 
 
 func _open_quick_slot(id: StringName) -> void:
-	if _dialogue.visible or not _backpack.contains(id):
+	if _passing or _journey.journal.visible or _dialogue.visible or not _backpack.contains(id):
 		return
 	_backpack.select(id)
 	if not _backpack.visible:
@@ -422,3 +540,132 @@ func _panel_style() -> StyleBoxFlat:
 	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
 		panel.set_content_margin(side, 10)
 	return panel
+
+
+func _toggle_journal() -> void:
+	if not trip.travelled or _passing or _backpack.visible or _dialogue.visible or reached_surface:
+		return
+	if _journey.journal.visible:
+		_journey.journal.hide()
+	else:
+		_journey.open_journal(trip.notes, _objective.text)
+	_touch.visible = _touch_mode and not _journey.journal.visible
+	_backpack_button.disabled = _journey.journal.visible
+	_update_prompt()
+
+
+func _trip_action(id: StringName) -> void:
+	if id in [&"knock", &"stock"]:
+		_knock.play()
+		get_tree().create_timer(.27).timeout.connect(_knock.play.bind(0.0))
+	var result := trip.interact(id)
+	if result.has("travel"):
+		_travel(result.travel, result.via)
+		return
+	_objective.text = trip.objective()
+	if result.has("lines"):
+		_show_lines(result.who, result.lines, result.choices, result.portrait)
+	_update_prompt()
+
+
+func _follow(delta: float, paused: bool) -> void:
+	# Follow a delayed copy of the player's path, preserving turn points
+	# around the bench and the counter instead of steering through them.
+	if not paused and maxim.position.distance_to(_trail.back()) > 5:
+		_trail.append(maxim.position)
+	var direction := Vector2.ZERO
+	var remaining := INF
+	while _trail.size() > 1 and iryna.position.distance_to(_trail.front()) < 1.2:
+		_trail.pop_front()
+	if _trail.size() > 20 or iryna.position.distance_to(maxim.position) > 129:
+		direction = iryna.position.direction_to(_trail.front())
+		remaining = iryna.position.distance_to(_trail.front())
+	iryna.walk(direction, IRYNA_WALK_SPEED if _trail.size() < 35 else WALK_SPEED * 1.18, delta, paused, remaining)
+
+
+func _track_camera() -> void:
+	var half := Vector2(640,360) / _camera.zoom
+	var offset := 341 if trip.place == Trip.Place.COURT and not trip.entered else 137
+	_camera.position = (maxim.position - Vector2(0,offset)).clamp(half, _trip_art.extent - half)
+	_camera.force_update_scroll()
+
+
+func _travel(destination: Trip.Place, via: StringName) -> void:
+	_passing = true
+	_touch.hide()
+	_prompt_panel.hide()
+	var caption := "Харьков   ·   Первый снег"
+	if destination == Trip.Place.SHOP:
+		caption = "Аптека   ·   Служебный вход" if via == &"side" else "Аптека   ·   Главный вход"
+	elif destination == Trip.Place.BUNKER:
+		caption = "Бункер   ·   До сумерек"
+	elif trip.travelled:
+		caption = "Двор   ·   Метель"
+	_journey.transition(caption, _enter_area.bind(destination, via), _finish_travel)
+
+
+func _enter_area(destination: Trip.Place, via: StringName) -> void:
+	if _street:
+		_street.queue_free()
+		_street = null
+	trip.place = destination
+	trip.travelled = true
+	reached_surface = false
+	_shelter.visible = destination == Trip.Place.BUNKER
+	for child in _shelter.get_children():
+		if child is StaticBody2D:
+			child.collision_layer = 1 if _shelter.visible else 0
+	if _shelter.visible:
+		_camera.zoom = Vector2.ONE
+		_camera.position = Vector2(640,360)
+		_camera.force_update_scroll()
+		_iryna_waypoint = IRYNA_PATH.size()
+		maxim.place(Vector2(638,317), Vector2.DOWN)
+		iryna.place(Vector2(788,347), Vector2.LEFT)
+		_grade_characters()
+		_wind.volume_db = -26
+	else:
+		_street = Node2D.new()
+		_street.y_sort_enabled = true
+		add_child(_street)
+		_trip_art = TripArt.new()
+		_trip_art.build(_street, trip, _add_wall)
+		var start: Vector2
+		var face := Vector2.UP
+		if destination == Trip.Place.COURT:
+			_camera.zoom = Vector2.ONE * 0.78
+			_wind.volume_db = -13
+			if via == &"home":
+				start = Vector2(364, 643)
+			else:
+				start = Vector2(1360 if via == &"out_side" else 995, 470)
+				face = Vector2.DOWN
+			if trip.notes.is_empty():
+				trip.notes[&"first"] = "Первый раз на улице за год. На крыльце аптеки горит фонарь. Вернуться надо до сумерек."
+		else:
+			_camera.zoom = Vector2.ONE * 0.91
+			_wind.volume_db = -22
+			start = Vector2(1410 if via == &"side" else 808, 698)
+		var origin := start * trip.scale_factor()
+		maxim.place(origin, face)
+		iryna.place(origin + Vector2(-112,0), face)
+		_trail.assign([origin])
+		_trip_art.update_actor(maxim, 0)
+		_trip_art.update_actor(iryna, 1)
+		_track_camera()
+	_objective.text = trip.objective()
+	_journey.journal_button.show()
+
+
+func _finish_travel() -> void:
+	_passing = false
+	_touch.visible = _touch_mode
+	if trip.place == Trip.Place.BUNKER and trip.ready_to_return() and not trip.finished:
+		trip.finished = true
+		var ending := "До сумерек успели. Ирина обводит в тетради старую переправу. Под ней пишет первое имя. Соня Коваль."
+		if trip.notes.has(&"message"):
+			ending = "Ирина рисует в тетради мост и выводит рядом два имени. Нина Коваль. Соня Коваль."
+		trip.notes[&"home"] = ending
+		_objective.text = trip.objective()
+		_show_lines("До сумерек", ["Максим ставит бутылку между двумя кружками. Лёд внутри тихо трескается.", ending, "Ирина: Завтра пойдём на запад. Я хочу знать, доехала ли хоть одна машина."])
+	_update_prompt()

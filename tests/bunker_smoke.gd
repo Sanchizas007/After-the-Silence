@@ -91,9 +91,20 @@ func _run() -> void:
 	_check(bunker.iryna.position.distance_to(bunker.maxim.position) > 70, "Iryna waits behind Maxim at the doorway")
 	await _walk("move_up", 140)
 	_check(bunker.reached_surface, "Maxim can walk through the open hatch to the surface")
-	await _frames(590)
-	_check(bunker.iryna.position.y < 100.0, "Iryna follows without blocking Maxim")
-	_check(bunker.iryna.modulate.a == 0 and bunker.maxim.modulate.a == 0, "No cropped figures remain at the top edge")
+	for frame in 300:
+		if bunker._passing:
+			break
+		await physics_frame
+	_check(bunker._passing and bunker.iryna.position.y < 100, "Both actors climb before the cut")
+	await _frames(95)
+	_check(bunker.trip.place == Bunker.Trip.Place.COURT and not bunker._passing, "The landing opens into the courtyard")
+	_check(bunker.iryna.modulate.a == 1 and bunker.maxim.modulate.a == 1, "Both actors are visible outside")
+	_check(bunker._backpack.contains(&"food") and bunker._backpack.contains(&"map"), "Supplies survive the cut")
+	_check(bunker._lantern.enabled and bunker._backpack.lantern_lit, "The portable lantern survives the cut")
+	bunker.queue_free()
+	await process_frame
+	OS.delay_msec(120)  # Let the audio thread retire the active playbacks.
+	await _frames(5)
 
 	if _failures == 0:
 		print("Bunker smoke tests passed.")

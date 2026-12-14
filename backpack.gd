@@ -95,6 +95,18 @@ func grant(id: StringName) -> void:
 	changed.emit()
 
 
+func take_one(id: StringName) -> void:
+	if not contains(id):
+		return
+	contents[id] -= 1
+	if contents[id] == 0:
+		contents.erase(id)
+		if selected == id:
+			selected = &"lantern"
+	_render()
+	changed.emit()
+
+
 func contains(id: StringName) -> bool:
 	return contents.has(id)
 
@@ -116,7 +128,7 @@ func _render() -> void:
 		row.icon = Catalog.icon(id)
 		row.expand_icon = true
 		row.add_theme_constant_override("icon_max_width", 51)
-		row.custom_minimum_size = Vector2(368, 75)
+		row.custom_minimum_size = Vector2(368, 68)
 		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		row.focus_mode = Control.FOCUS_NONE
 		style_button(row, id == selected)

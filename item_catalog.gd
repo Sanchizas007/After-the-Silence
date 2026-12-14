@@ -1,7 +1,9 @@
 extends RefCounted
 
 const ICONS := preload("res://art/items.png")
+const WATER := preload("res://art/water.png")
 const ITEMS := {
+	&"water": ["Бутылка воды", "Запечатанная бутылка из аптеки. Под крышкой ещё звенят льдинки.", Rect2(0, 0, 0, 0)],
 	&"lantern": ["Керосиновый фонарь", "Даёт тёплый свет рядом с Максимом.", Rect2(33, 280, 240, 465)],
 	&"bandage": ["Бинт", "Рулон чистого бинта из домашней аптечки.", Rect2(305, 368, 301, 339)],
 	&"thermos": ["Термос", "Вода, которую взяли перед выходом из убежища.", Rect2(655, 286, 208, 442)],
@@ -20,7 +22,7 @@ static func description(id: StringName) -> String:
 
 static func icon(id: StringName) -> AtlasTexture:
 	var result := AtlasTexture.new()
-	result.atlas = ICONS
-	result.region = ITEMS[id][2]
+	result.atlas = WATER if id == &"water" else ICONS
+	result.region = Rect2(Vector2.ZERO, WATER.get_size()) if id == &"water" else ITEMS[id][2]
 	result.filter_clip = true
 	return result

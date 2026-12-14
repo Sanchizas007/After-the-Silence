@@ -90,6 +90,21 @@ func _ready() -> void:
 	add_child(collider)
 
 
+# Enter the next painting standing still, even if the preceding step
+# ended mid-stride under the fade.
+func place(at: Vector2, heading: Vector2) -> void:
+	position = at
+	velocity = Vector2.ZERO
+	modulate.a = 1
+	facing = heading
+	_select_direction(heading)
+	_ground_speed = 0.0
+	_walk_strength = 0.0
+	_phase = FIRST_PHASE
+	walk_frame = -1
+	queue_redraw()
+
+
 func walk(direction: Vector2, speed: float, delta: float, paused := false, remaining := INF) -> void:
 	var input_strength := minf(direction.length(), 1.0)
 	if input_strength > 0.0 and not paused:
