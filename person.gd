@@ -1,21 +1,23 @@
 extends CharacterBody2D
 
-enum Compass { NORTH, NORTHEAST, SOUTHEAST, SOUTH, SOUTHWEST, NORTHWEST }
+enum Compass { NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST, NORTHWEST }
 
 const BootContacts = preload("res://art/boot_contacts.gd")
 const GRADE := preload("res://art/character_grade.gdshader")
 const WALK_SHEETS := [
 	preload("res://art/footsteps_north.webp"),
 	preload("res://art/footsteps_northeast.webp"),
+	preload("res://art/footsteps_east.webp"),
 	preload("res://art/footsteps_southeast.webp"),
 	preload("res://art/footsteps_south.webp"),
 	preload("res://art/footsteps_southwest.webp"),
+	preload("res://art/footsteps_west.webp"),
 	preload("res://art/footsteps_northwest.webp"),
 ]
 const DIAGONAL_SLOPE := 0.566388
 const HEADINGS: Array[Vector2] = [
-	Vector2.UP, Vector2(1.0, -DIAGONAL_SLOPE), Vector2(1.0, DIAGONAL_SLOPE),
-	Vector2.DOWN, Vector2(-1.0, DIAGONAL_SLOPE), Vector2(-1.0, -DIAGONAL_SLOPE)
+	Vector2.UP, Vector2(1.0, -DIAGONAL_SLOPE), Vector2.RIGHT, Vector2(1.0, DIAGONAL_SLOPE),
+	Vector2.DOWN, Vector2(-1.0, DIAGONAL_SLOPE), Vector2.LEFT, Vector2(-1.0, -DIAGONAL_SLOPE)
 ]
 const SWITCH_MARGIN := 0.065
 const CONTACT_GAP := 0.20
@@ -129,14 +131,18 @@ func walk(direction: Vector2, speed: float, delta: float, paused := false, remai
 	queue_redraw()
 
 
+# Equal input sectors keep the horizontal directions easy to hold on a
+# stick. Only the actual motion uses the camera-projected diagonals.
+static func stick_direction(index: int) -> Vector2:
+	return Vector2.UP.rotated(TAU * index / HEADINGS.size())
+
+
 func _select_direction(heading: Vector2) -> void:
-	if absf(heading.y) < 0.02:
-		heading.y = signf(HEADINGS[walk_direction].y) * 0.09
 	heading = heading.normalized()
 	var best_match := walk_direction
-	var best_score := heading.dot(HEADINGS[walk_direction].normalized()) + SWITCH_MARGIN
+	var best_score := heading.dot(stick_direction(walk_direction)) + SWITCH_MARGIN
 	for index in HEADINGS.size():
-		var score := heading.dot(HEADINGS[index].normalized())
+		var score := heading.dot(stick_direction(index))
 		if score > best_score:
 			best_match = index as Compass
 			best_score = score

@@ -67,12 +67,12 @@ func _draw() -> void:
 	draw_circle(STICK_CENTER, 47, Color("#15191fe0"), true, -1.0, true)
 	draw_arc(STICK_CENTER, 46, 0.0, TAU, 40, Color("#7c8289"), 1.3, true)
 	for index in Person.HEADINGS.size():
-		var heading: Vector2 = Person.HEADINGS[index].normalized()
+		var heading: Vector2 = Person.stick_direction(index)
 		var mark := Color("#e4bb85") if index == sector else Color("#747d84")
 		draw_line(STICK_CENTER + heading * 35.0, STICK_CENTER + heading * 42.0, mark, 2, true)
 	var offset := Vector2.ZERO
 	if sector >= 0:
-		offset = Person.HEADINGS[sector].normalized() * movement.length() * 24.0
+		offset = Person.stick_direction(sector) * movement.length() * 24.0
 	draw_circle(STICK_CENTER + offset, 17, Color("#90969c"), true, -1.0, true)
 	var action_color := Color("#e4bb85") if action_available else Color("#777b7e")
 	draw_circle(ACTION_CENTER, 42, Color("#15191fe0"), true, -1.0, true)

@@ -19,6 +19,7 @@ func _run() -> void:
 	_check_scale(bunker)
 	await _check_furniture(bunker)
 	await _check_walk_directions(bunker)
+	await _check_horizontal_walk(bunker)
 	bunker.maxim.position = Bunker.MAXIM_START
 	var start := bunker.maxim.position
 	var poses := {}
@@ -128,9 +129,11 @@ func _check_furniture(bunker: Bunker) -> void:
 
 func _check_walk_directions(bunker: Bunker) -> void:
 	var keys := [
-		[&"move_up"], [&"move_up", &"move_right"], [&"move_down", &"move_right"],
-		[&"move_down"], [&"move_down", &"move_left"], [&"move_up", &"move_left"]
+		[&"move_up"], [&"move_up", &"move_right"], [&"move_right"], [&"move_down", &"move_right"],
+		[&"move_down"], [&"move_down", &"move_left"], [&"move_left"], [&"move_up", &"move_left"]
 	]
+	_check(Person.WALK_SHEETS.size() == keys.size() and Person.HEADINGS.size() == keys.size(),
+			"Every input direction has an animation and a movement vector")
 	for index in keys.size():
 		var start := Vector2(842, 512)
 		bunker.maxim.position = start
@@ -138,7 +141,7 @@ func _check_walk_directions(bunker: Bunker) -> void:
 			Input.action_press(key)
 		await _frames(12)
 		var movement := bunker.maxim.position - start
-		_check(movement.length() > 8.0, "Each of the six game inputs moves Maxim")
+		_check(movement.length() > 8.0, "Each of the eight game inputs moves Maxim")
 		_check(movement.normalized().dot(Person.HEADINGS[index].normalized()) > 0.9999,
 			"The displacement follows the selected heading")
 		_check(bunker.maxim.walk_direction == index and bunker.maxim.walk_frame >= 0,
@@ -161,6 +164,50 @@ func _check_walk_directions(bunker: Bunker) -> void:
 	var shadow := bunker.art.character_grade(Vector2(453, 500))
 	var lamp := bunker.art.character_grade(Vector2(248, 234))
 	_check(lamp.r > shadow.r and lamp.b < shadow.b, "Painted lamps warm the character grade as they approach")
+
+
+func _check_horizontal_walk(bunker: Bunker) -> void:
+	# Start below the table, walk past its full width and return. Check the
+	# actual floor coordinates, independently of the game's heading table.
+	bunker.maxim.position = Bunker.MAXIM_START
+	for side in [Person.Compass.EAST, Person.Compass.WEST]:
+		var east: bool = side == Person.Compass.EAST
+		var action := &"move_right" if east else &"move_left"
+		var sign_x := 1.0 if east else -1.0
+		var start := bunker.maxim.position
+		var poses := {}
+		var max_drift := 0.0
+		Input.action_press(action)
+		for frame in 96:
+			await physics_frame
+			max_drift = maxf(max_drift, absf(bunker.maxim.position.y - start.y))
+			if bunker.maxim.walk_frame >= 0 and bunker.maxim.walk_frame < 32:
+				poses[bunker.maxim.walk_frame] = true
+		Input.action_release(action)
+		await _frames(16)
+		var travel := bunker.maxim.position - start
+		_check(travel.x * sign_x > 280 and max_drift < 0.001 and absf(travel.y) < 0.001,
+				"Sideways movement stays level throughout walking and braking")
+		_check(poses.size() == 32, "Both profiles have a full stride")
+		_check(bunker.maxim.walk_direction == side and bunker.maxim.walk_frame == -1,
+				"The idle pose keeps its side view")
+	# Let go of W during a diagonal without releasing D.
+	bunker.maxim.position = Vector2(455, 600)
+	Input.action_press(&"move_right")
+	Input.action_press(&"move_up")
+	await _frames(14)
+	Input.action_release(&"move_up")
+	await _frames(2)
+	var turn := bunker.maxim.position
+	await _frames(26)
+	Input.action_release(&"move_right")
+	await _frames(16)
+	_check(bunker.maxim.position.x > turn.x + 65 and is_equal_approx(bunker.maxim.position.y, turn.y),
+			"Releasing the vertical key immediately straightens a diagonal")
+	bunker.maxim.position = Vector2(449, 469)
+	await _walk("move_right", 32)
+	_check(bunker.maxim.position.x < Bunker.Art.TABLE.position.x and bunker.maxim.position.y == 469,
+			"Horizontal movement stops at the table without sliding")
 
 
 func _check_touch(bunker: Bunker) -> void:
@@ -205,6 +252,19 @@ func _check_touch(bunker: Bunker) -> void:
 	_check(motion.length() > 10 and motion.normalized().dot(Person.HEADINGS[Person.Compass.SOUTHEAST].normalized()) > 0.9999,
 		"The touch stick snaps displacement to a movement heading")
 	_check(bunker._touch.sector == Person.Compass.SOUTHEAST, "The stick highlights the actual heading")
+	# Rotate a held stick out of a diagonal, allowing small finger drift.
+	bunker.maxim.position = Vector2(600, 567)
+	for side in [Person.Compass.EAST, Person.Compass.WEST]:
+		var sign_x := 1.0 if side == Person.Compass.EAST else -1.0
+		drag.position = origin + Vector2(42 * sign_x, 6)
+		root.push_input(drag, true)
+		await _frames(2)
+		before = bunker.maxim.position
+		await _frames(20)
+		motion = bunker.maxim.position - before
+		_check(motion.x * sign_x > 40 and absf(motion.y) < 0.001, "Touch input can move exactly sideways")
+		_check(bunker._touch.sector == side and bunker.maxim.walk_direction == side,
+				"The stick and the character agree on the side view")
 	_finger(0, drag.position, false)
 	await _frames(16)
 
@@ -237,11 +297,14 @@ func _check_backpack(bunker: Bunker) -> void:
 
 
 func _check_arrow_keys() -> void:
-	var expected := {KEY_LEFT: &"move_left", KEY_RIGHT: &"move_right", KEY_UP: &"move_up", KEY_DOWN: &"move_down"}
+	var expected := {
+		KEY_LEFT: &"move_left", KEY_RIGHT: &"move_right", KEY_UP: &"move_up", KEY_DOWN: &"move_down",
+		KEY_A: &"move_left", KEY_D: &"move_right"
+	}
 	for key in expected:
 		var event := InputEventKey.new()
 		event.physical_keycode = key
-		_check(InputMap.event_is_action(event, expected[key]), "Arrow maps to " + String(expected[key]))
+		_check(InputMap.event_is_action(event, expected[key]), "Physical key maps to " + String(expected[key]))
 
 
 func _finger(index: int, point: Vector2, pressed: bool) -> void:

@@ -1,4 +1,4 @@
-"""Pack the rendered RGBA frames into the six runtime atlases (requires Pillow)."""
+"""Pack the rendered RGBA frames into the eight runtime atlases (requires Pillow)."""
 import shutil
 import sys
 from pathlib import Path

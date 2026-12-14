@@ -16,8 +16,8 @@ RENDER_SIZE = 256
 POSE_COUNTS = (32, 16, 16)
 INTENSITIES = (1.0, .64, .31)
 TURNS = {
-    "north": (0, -1), "northeast": (1, -0.9), "southeast": (1, 0.9),
-    "south": (0, 1), "southwest": (-1, 0.9), "northwest": (-1, -0.9),
+    "north": (0, -1), "northeast": (1, -0.9), "east": (1, 0), "southeast": (1, 0.9),
+    "south": (0, 1), "southwest": (-1, 0.9), "west": (-1, 0), "northwest": (-1, -0.9),
 }
 PITCH = math.radians(39)
 SCALE = 2.28
