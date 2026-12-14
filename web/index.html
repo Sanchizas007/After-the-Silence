@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#111417">
+	<title>После тишины · $GODOT_PROJECT_NAME</title>
+	$GODOT_HEAD_INCLUDE
+	<style>
+		:root {
+			color-scheme: dark;
+			font-family: system-ui, sans-serif;
+			background: #111417;
+			color: #f3e9db;
+		}
+		* { box-sizing: border-box; }
+		html, body { margin: 0; overflow: hidden; overscroll-behavior: none; }
+		[hidden] { display: none !important; }
+		#stage { position: fixed; inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+			env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: #111417; }
+		#canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+		#canvas:focus { outline: none; }
+		#launch, #rotate {
+			position: absolute;
+			inset: 0;
+			display: grid;
+			place-items: center;
+			padding: 24px;
+			background: linear-gradient(180deg, #11141721, #111417ad 65%, #111417),
+				center / cover url("bunker-cover.webp") #111417;
+		}
+		#rotate { display: none; }
+		#intro {
+			display: grid;
+			justify-items: start;
+			gap: 15px;
+			width: min(100%, 460px);
+			padding: clamp(18px, 5vw, 38px);
+			border: 1px solid #94816980;
+			background: #191b1eea;
+		}
+		h1 { margin: 0; font: 500 clamp(29px, 6vw, 51px) / 1.04 Georgia, serif; }
+		p { margin: 0; }
+		#subtitle, #input-help { color: #c1b39f; }
+		#input-help { font-size: .88rem; }
+		#touch-help { display: none; }
+		#loading { width: 100%; }
+		progress { display: block; width: 100%; margin-top: 9px; accent-color: #d9a96b; }
+		#failure { color: #f1c2aa; line-height: 1.4; }
+		button {
+			min-height: 44px;
+			border: 1px solid #b18c5c;
+			background: #d7ae79;
+			padding: 8px 20px;
+			color: #181716;
+			font: 600 .95rem system-ui, sans-serif;
+			cursor: pointer;
+		}
+		button:focus-visible { outline: 2px solid #fff2db; outline-offset: 3px; }
+		#fullscreen {
+			position: absolute;
+			right: 10px;
+			bottom: 10px;
+			min-width: 44px;
+			padding: 0 8px;
+			background: #191b1eea;
+			color: #efdbc0;
+			font-size: 19px;
+		}
+		@media (pointer: coarse) {
+			#keys-help { display: none; }
+			#touch-help { display: inline; }
+		}
+		@media (pointer: coarse) and (orientation: portrait) {
+			#rotate { display: grid; z-index: 2; text-align: center; }
+			#rotate p { margin: auto; max-width: 23ch; font-size: 1.15rem; }
+		}
+		@media (max-height: 440px) and (orientation: landscape) {
+			#intro { padding: 17px 23px; gap: 10px; }
+		}
+	</style>
+</head>
+<body>
+	<main id="stage">
+		<canvas id="canvas" tabindex="0" aria-label="Игровой экран">Этому браузеру нужна поддержка Canvas и WebGL 2.</canvas>
+		<section id="launch" aria-labelledby="title">
+			<div id="intro">
+				<h1 id="title">После тишины</h1>
+				<p id="subtitle">Выйдите из укрытия</p>
+				<button id="play" type="button">Играть</button>
+				<div id="loading" role="status" hidden>Загрузка игры
+					<progress id="progress" aria-label="Загрузка игры"></progress>
+				</div>
+				<p id="failure" role="alert" hidden></p>
+				<p id="input-help">
+					<span id="keys-help">WASD или стрелки · E — действие · I — рюкзак</span>
+					<span id="touch-help">Стик слева · кнопка действия справа</span>
+				</p>
+				<noscript>Для запуска игры включите JavaScript в браузере.</noscript>
+			</div>
+		</section>
+		<div id="rotate"><p>Поверните устройство горизонтально</p></div>
+		<button id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>⛶</button>
+	</main>
+	<script src="$GODOT_URL"></script>
+	<script>
+		const config = $GODOT_CONFIG;
+		const stage = document.querySelector("#stage");
+		const canvas = document.querySelector("#canvas");
+		const launch = document.querySelector("#launch");
+		const play = document.querySelector("#play");
+		const loading = document.querySelector("#loading");
+		const progress = document.querySelector("#progress");
+		const failure = document.querySelector("#failure");
+		const fullscreen = document.querySelector("#fullscreen");
+
+		function resizeCanvas() {
+			const density = Math.min(window.devicePixelRatio || 1, 1.5);
+			const width = Math.max(1, Math.round(stage.clientWidth * density));
+			const height = Math.max(1, Math.round(stage.clientHeight * density));
+			if (canvas.width !== width) canvas.width = width;
+			if (canvas.height !== height) canvas.height = height;
+		}
+
+		new ResizeObserver(resizeCanvas).observe(stage);
+		window.addEventListener("resize", resizeCanvas);
+		canvas.addEventListener("contextmenu", event => event.preventDefault());
+		resizeCanvas();
+
+		// Static hosts can serve the compressed engine as an ordinary asset.
+		// A standalone build also contains the uncompressed engine.
+		if (typeof DecompressionStream === "function") {
+			const fetchAsset = window.fetch.bind(window);
+			const wasm = new URL(config.executable + ".wasm", location.href);
+			window.fetch = async (resource, options) => {
+				const address = new URL(resource instanceof Request ? resource.url : resource, location.href);
+				if (address.origin !== wasm.origin || address.pathname !== wasm.pathname) {
+					return fetchAsset(resource, options);
+				}
+				const packed = await fetchAsset(new URL("engine.bin", wasm), options);
+				if (!packed.ok || !packed.body) return fetchAsset(resource, options);
+				return new Response(packed.body.pipeThrough(new DecompressionStream("gzip")), {
+					headers: {
+						"Content-Type": "application/wasm",
+						"Content-Length": String(config.fileSizes[config.executable + ".wasm"]),
+					},
+				});
+			};
+		}
+
+		fullscreen.addEventListener("click", async () => {
+			try {
+				if (document.fullscreenElement) await document.exitFullscreen();
+				else await stage.requestFullscreen();
+			} catch (error) {
+				console.warn("Fullscreen unavailable", error);
+			}
+			canvas.focus();
+		});
+		document.addEventListener("fullscreenchange", () => {
+			const label = document.fullscreenElement ? "Выйти из полноэкранного режима" : "На весь экран";
+			fullscreen.setAttribute("aria-label", label);
+			fullscreen.title = label;
+		});
+
+		async function start() {
+			play.hidden = true;
+			failure.hidden = true;
+			loading.hidden = false;
+			try {
+				const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+				if (missing.length) {
+					failure.textContent = "Для игры нужен браузер с WebGL 2 и WebAssembly.";
+					failure.hidden = false;
+					return;
+				}
+				resizeCanvas();
+				await new Engine(config).startGame({
+					canvas,
+					onProgress(current, total) {
+						if (total > 0) {
+							progress.max = total;
+							progress.value = current;
+						}
+					},
+				});
+				launch.hidden = true;
+				fullscreen.hidden = !document.fullscreenEnabled || !stage.requestFullscreen;
+				canvas.focus();
+			} catch (error) {
+				console.error(error);
+				failure.textContent = "Игра не загрузилась. Проверьте соединение и обновите страницу.";
+				failure.hidden = false;
+				play.textContent = "Обновить";
+				play.onclick = () => location.reload();
+				play.hidden = false;
+				play.focus();
+			} finally {
+				loading.hidden = true;
+			}
+		}
+		play.addEventListener("click", start, { once: true });
+	</script>
+</body>
+</html>

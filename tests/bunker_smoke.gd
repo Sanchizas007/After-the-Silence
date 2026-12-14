@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Bunker = preload("res://bunker.gd")
+const Person = preload("res://person.gd")
 
 var _failures := 0
 
@@ -15,20 +16,22 @@ func _run() -> void:
 	await _frames(2)
 	_check(not bunker.hatch_open, "Hatch starts closed")
 	_check_arrow_keys()
-	_check_walk_directions(bunker)
+	await _check_walk_directions(bunker)
+	bunker.maxim.position = Bunker.MAXIM_START
 	var start := bunker.maxim.position
 	var poses := {}
-	Input.action_press(&"move_right")
-	for frame in 123:
+	Input.action_press(&"move_up")
+	for frame in 96:
 		await physics_frame
 		if bunker.maxim.walk_frame >= 0 and bunker.maxim.walk_frame < 32:
 			poses[bunker.maxim.walk_frame] = true
-	Input.action_release(&"move_right")
+	Input.action_release(&"move_up")
 	await _frames(16)
-	_check(bunker.maxim.position.x > start.x + 120, "Keyboard moves Maxim freely")
+	_check(bunker.maxim.position.y < start.y - 120, "Keyboard moves Maxim up the side of the table")
 	_check(poses.size() == 32, "A complete stride uses all thirty-two full-paced poses")
 	_check(bunker.maxim.walk_frame == -1, "Releasing movement returns to idle")
-	await _walk("move_up", 89)
+	bunker.maxim.position = Bunker.MAXIM_START
+	await _walk_keys([&"move_up", &"move_right"], 70)
 	_check(bunker._target == &"map", "Facing the nearby table selects the map")
 	await _interact()
 	_check(bunker._dialogue.visible and bunker._line.text.contains("аптеку"), "Interaction opens map observation")
@@ -71,7 +74,7 @@ func _run() -> void:
 	_check(open_grade.b > closed_grade.b, "The open hatch gives character sprites a cooler light")
 	await _frames(16)
 	_check(bunker.iryna.walk_frame >= 0, "Iryna uses her walk animation when following")
-	await _walk("move_up", 210)
+	await _walk("move_up", 140)
 	_check(bunker.reached_surface, "Maxim can walk through the open hatch to the surface")
 	await _frames(590)
 	_check(bunker.iryna.position.y < 100.0, "Iryna follows without blocking Maxim")
@@ -82,15 +85,37 @@ func _run() -> void:
 
 
 func _check_walk_directions(bunker: Bunker) -> void:
-	var headings := [
-		Vector2.UP, Vector2(1, -1), Vector2(1, 1),
-		Vector2.DOWN, Vector2(-1, 1), Vector2(-1, -1)
+	var keys := [
+		[&"move_up"], [&"move_up", &"move_right"], [&"move_down", &"move_right"],
+		[&"move_down"], [&"move_down", &"move_left"], [&"move_up", &"move_left"]
 	]
-	for index in headings.size():
-		var heading: Vector2 = headings[index]
-		bunker.maxim._select_direction(heading.normalized())
-		_check(bunker.maxim.walk_direction == index, "Each of the six headings selects a distinct pose set")
-	bunker.maxim._select_direction(Vector2.UP)
+	for index in keys.size():
+		var start := Vector2(1051, 539)
+		bunker.maxim.position = start
+		for key in keys[index]:
+			Input.action_press(key)
+		await _frames(12)
+		var movement := bunker.maxim.position - start
+		_check(movement.length() > 8.0, "Each of the six game inputs moves Maxim")
+		_check(movement.normalized().dot(Person.HEADINGS[index].normalized()) > 0.9999,
+			"The displacement follows the selected heading")
+		_check(bunker.maxim.walk_direction == index and bunker.maxim.walk_frame >= 0,
+			"The matching sprite animates while Maxim moves")
+		for key in keys[index]:
+			Input.action_release(key)
+		await _frames(16)
+	var wall_start := Vector2(570, 493)
+	bunker.maxim.position = wall_start
+	Input.action_press(&"move_up")
+	Input.action_press(&"move_right")
+	await _frames(38)
+	var approach := bunker.maxim.position - wall_start
+	_check(approach.normalized().dot(Person.HEADINGS[Person.Compass.NORTHEAST].normalized()) > 0.9999,
+		"An oblique collision with the table cannot turn the approach into a horizontal slide")
+	_check(bunker.maxim.walk_frame == -1, "Holding against the table settles into the stance")
+	Input.action_release(&"move_up")
+	Input.action_release(&"move_right")
+	await _frames(16)
 	var shadow := bunker.art.character_grade(Vector2(453, 500))
 	var lamp := bunker.art.character_grade(Vector2(284, 221))
 	_check(lamp.r > shadow.r and lamp.b < shadow.b, "Painted lamps warm the character grade as they approach")
@@ -99,7 +124,7 @@ func _check_walk_directions(bunker: Bunker) -> void:
 func _check_touch(bunker: Bunker) -> void:
 	var action_position: Vector2 = bunker._touch.ACTION_CENTER
 	var origin: Vector2 = bunker._touch.STICK_CENTER
-	bunker.maxim.position = Vector2(597, 475)
+	bunker.maxim.position = Vector2(597, 489)
 	bunker.maxim.facing = Vector2.UP
 	await _frames(2)
 	_finger(0, origin, true)
@@ -118,6 +143,7 @@ func _check_touch(bunker: Bunker) -> void:
 	_finger(1, action_position, false)
 	await _frames(2)
 	_check(not bunker._dialogue.visible, "Touch action can close an observation")
+	bunker.maxim.position = Vector2(597, 520)
 	_finger(0, origin, true)
 	root.push_input(drag, true)
 	var before := bunker.maxim.position
@@ -127,6 +153,18 @@ func _check_touch(bunker: Bunker) -> void:
 	_finger(0, drag.position, false)
 	await _frames(16)
 	_check(bunker.maxim.walk_frame == -1, "Releasing the touch joystick returns to idle")
+	bunker.maxim.position = Vector2(1010, 530)
+	_finger(0, origin, true)
+	drag.position = origin + Vector2(37, 26)
+	root.push_input(drag, true)
+	before = bunker.maxim.position
+	await _frames(18)
+	var motion := bunker.maxim.position - before
+	_check(motion.length() > 10 and motion.normalized().dot(Person.HEADINGS[Person.Compass.SOUTHEAST].normalized()) > 0.9999,
+		"The touch stick snaps displacement to a movement heading")
+	_check(bunker._touch.sector == Person.Compass.SOUTHEAST, "The stick highlights the actual heading")
+	_finger(0, drag.position, false)
+	await _frames(16)
 
 
 func _check_backpack(bunker: Bunker) -> void:
@@ -191,9 +229,15 @@ func _fire_action(action: StringName) -> void:
 
 
 func _walk(action: StringName, frames: int) -> void:
-	Input.action_press(action)
+	await _walk_keys([action], frames)
+
+
+func _walk_keys(actions: Array, frames: int) -> void:
+	for action in actions:
+		Input.action_press(action)
 	await _frames(frames)
-	Input.action_release(action)
+	for action in actions:
+		Input.action_release(action)
 	await _frames(16)
 
 

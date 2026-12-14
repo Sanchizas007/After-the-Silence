@@ -4,11 +4,11 @@ from pathlib import Path
 
 from PIL import Image, ImageFilter
 
-RENDER_SIZE = (144, 144)
-CROP = (32, 20, 112, 140)
+RENDER_SIZE = (192, 192)
+CROP = (42, 26, 150, 188)
 CELL_WIDTH = CROP[2] - CROP[0]
 CELL_HEIGHT = CROP[3] - CROP[1]
-COLUMNS = 10
+COLUMNS = 13
 POSES = (32, 16, 16)
 NAMES = ("maxim", "iryna")
 

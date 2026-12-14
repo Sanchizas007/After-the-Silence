@@ -2,11 +2,17 @@ extends Control
 
 signal action_pressed
 
+const Person = preload("res://person.gd")
 const STICK_CENTER := Vector2(92, 607)
 const ACTION_CENTER := Vector2(1188, 607)
 const STICK_RADIUS := 49.0
 
 var movement := Vector2.ZERO
+var sector := -1:
+	set(value):
+		if sector != value:
+			sector = value
+			queue_redraw()
 var action_available := false:
 	set(value):
 		if action_available != value:
@@ -53,13 +59,21 @@ func _notification(what: int) -> void:
 func _reset_stick() -> void:
 	_stick_finger = -1
 	movement = Vector2.ZERO
+	sector = -1
 	queue_redraw()
 
 
 func _draw() -> void:
 	draw_circle(STICK_CENTER, 47, Color("#15191fe0"), true, -1.0, true)
 	draw_arc(STICK_CENTER, 46, 0.0, TAU, 40, Color("#7c8289"), 1.3, true)
-	draw_circle(STICK_CENTER + movement * 30.0, 18, Color("#90969c"), true, -1.0, true)
+	for index in Person.HEADINGS.size():
+		var heading: Vector2 = Person.HEADINGS[index].normalized()
+		var mark := Color("#e4bb85") if index == sector else Color("#747d84")
+		draw_line(STICK_CENTER + heading * 35.0, STICK_CENTER + heading * 42.0, mark, 2, true)
+	var offset := Vector2.ZERO
+	if sector >= 0:
+		offset = Person.HEADINGS[sector].normalized() * movement.length() * 24.0
+	draw_circle(STICK_CENTER + offset, 17, Color("#90969c"), true, -1.0, true)
 	var action_color := Color("#e4bb85") if action_available else Color("#777b7e")
 	draw_circle(ACTION_CENTER, 42, Color("#15191fe0"), true, -1.0, true)
 	draw_arc(ACTION_CENTER, 41, 0.0, TAU, 40, action_color, 1.6, true)

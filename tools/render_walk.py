@@ -12,6 +12,7 @@ import bpy
 from mathutils import Vector
 
 TAU = math.tau
+RENDER_SIZE = 192
 POSE_COUNTS = (32, 16, 16)
 INTENSITIES = (1.0, .64, .31)
 TURNS = {
@@ -544,7 +545,7 @@ def main():
     destination = args[0]
     quick = "--sample" in args
     subset = os.environ.get("WALK_DIRECTION")
-    scene, camera = configure(144 if not quick else 180)
+    scene, camera = configure(RENDER_SIZE if not quick else 240)
     materials = Path(__file__).resolve().parent / "character_art"
     bpy.data.images.load(str(materials / "winter_canvas.webp")).name = "Painted winter cloth"
     bpy.data.images.load(str(materials / "painted_folds.webp")).name = "Painted folds from outfit reference"
