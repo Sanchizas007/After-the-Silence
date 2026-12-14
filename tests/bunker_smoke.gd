@@ -220,6 +220,18 @@ func _check_horizontal_walk(bunker: Bunker) -> void:
 	_check(bunker.maxim.position.x < Bunker.Art.TABLE.position.x and bunker.maxim.position.y == 469,
 			"Horizontal movement stops at the table without sliding")
 
+	# Touch players often hold the stick against the wall, then turn
+	# toward the hatch without first backing away.
+	bunker.maxim.place(Bunker.MAXIM_START, Vector2.UP)
+	await _walk("move_up", 252)
+	var wall := bunker.maxim.position
+	_check(wall.y >= 275 and wall.y < 276, "A prolonged push against the wall stops at its face")
+	await _walk("move_right", 60)
+	_check(bunker.maxim.position.x > 620 and is_equal_approx(bunker.maxim.position.y, wall.y),
+			"Turning along the wall reaches the hatch at walking speed")
+	await _walk("move_left", 60)
+	_check(bunker.maxim.position.distance_to(wall) < 2, "The return along the wall is equally clear")
+
 
 func _check_touch(bunker: Bunker) -> void:
 	var action_position: Vector2 = bunker._touch.ACTION_CENTER

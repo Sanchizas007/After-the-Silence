@@ -121,7 +121,9 @@ func walk(direction: Vector2, speed: float, delta: float, paused := false, remai
 	if not motion.is_zero_approx():
 		# Sweep the body and use only forward travel, including at an oblique contact.
 		# Physics recovery can push sideways along the surface when applied directly.
-		var hit := move_and_collide(motion, true, 0.08, true)
+		# Only a collision along this step should stop the walk. Contact
+		# recovery alone would trap a turn parallel to a wall at slow speeds.
+		var hit := move_and_collide(motion, true)
 		if hit:
 			var heading := motion.normalized()
 			var allowed := clampf(hit.get_travel().dot(heading) - CONTACT_GAP, 0.0, motion.length())
