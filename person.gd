@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 enum Compass { NORTH, NORTHEAST, SOUTHEAST, SOUTH, SOUTHWEST, NORTHWEST }
 
+const BootContacts = preload("res://art/boot_contacts.gd")
 const GRADE := preload("res://art/character_grade.gdshader")
 const WALK_SHEETS := [
 	preload("res://art/footsteps_north.webp"),
@@ -19,9 +20,9 @@ const HEADINGS: Array[Vector2] = [
 const SWITCH_MARGIN := 0.065
 const CONTACT_GAP := 0.20
 
-# The painted tabletop is about 170 px wide and the cot is 86 px wide.
-# At this scale they measure 1.77 m and 0.90 m across, respectively.
-const PIXELS_PER_METER := 96.0
+# The new 242 px table is 1.83 m wide. Its 70 px front edge stands
+# 0.68 m above the floor at 39 degrees. The clear door is 0.83 m wide.
+const PIXELS_PER_METER := 132.0
 # Match the camera and sprite framing in tools/render_walk.py.
 const DRAW_SIZE := 2.28 * PIXELS_PER_METER
 const FLOOR_PROJECTION := Vector2(1.0, 0.62932)
@@ -32,9 +33,9 @@ const ACCELERATION := 8.5
 const BRAKING := 12.5
 const FIRST_PHASE := 0.24
 
-const CELL_SIZE := Vector2(108, 162)
-const CELL_IN_RENDER := Vector2(42, 26)
-const SPRITE_SCALE := DRAW_SIZE / 192.0
+const CELL_SIZE := Vector2(144, 228)
+const CELL_IN_RENDER := Vector2(56, 24)
+const SPRITE_SCALE := DRAW_SIZE / 256.0
 const SHEET_COLUMNS := 13
 const POSE_COUNTS := [32, 16, 16]
 const POSE_OFFSETS := [0, 32, 48]
@@ -45,7 +46,10 @@ var iryna := false
 var facing := Vector2.UP
 var walk_frame := -1
 var walk_direction := Compass.NORTH
-var ambient_grade := Color("#aca49b")
+var ambient_grade := Color.WHITE
+var _shadow: Node2D
+var _soft_spot := GradientTexture2D.new()
+var _away := Vector2.ZERO
 
 var _ground_speed := 0.0
 var _walk_strength := 0.0
@@ -57,11 +61,27 @@ func _ready() -> void:
 	var graded := ShaderMaterial.new()
 	graded.shader = GRADE
 	material = graded
+	_shadow = Node2D.new()
+	_shadow.show_behind_parent = true
+	_shadow.draw.connect(_draw_shadow)
+	add_child(_shadow)
+	_soft_spot.fill = GradientTexture2D.FILL_RADIAL
+	_soft_spot.fill_from = Vector2(0.5, 0.5)
+	_soft_spot.fill_to = Vector2(1, 0.5)
+	_soft_spot.width = 128
+	_soft_spot.height = 128
+	_soft_spot.gradient = Gradient.new()
+	_soft_spot.gradient.offsets = PackedFloat32Array([0.0, 0.38, 0.72, 1.0])
+	_soft_spot.gradient.colors = PackedColorArray([
+		Color(0.03, 0.03, 0.05, 0.85), Color(0.03, 0.03, 0.05, 0.58),
+		Color(0.03, 0.03, 0.05, 0.22), Color(0.03, 0.03, 0.05, 0)
+	])
 
 	var shape := ConvexPolygonShape2D.new()
+	# Project a 38 cm stance onto the same floor as the furniture.
 	shape.points = PackedVector2Array([
-		Vector2(-18, 0), Vector2(-13, -8), Vector2(0, -11), Vector2(13, -8),
-		Vector2(18, 0), Vector2(13, 8), Vector2(0, 11), Vector2(-13, 8)
+		Vector2(-25, 0), Vector2(-18, -11), Vector2(0, -15), Vector2(18, -11),
+		Vector2(25, 0), Vector2(18, 11), Vector2(0, 15), Vector2(-18, 11)
 	])
 	var collider := CollisionShape2D.new()
 	collider.shape = shape
@@ -123,11 +143,35 @@ func _select_direction(heading: Vector2) -> void:
 	walk_direction = best_match
 
 
-func _draw() -> void:
-	draw_set_transform(Vector2(1, 0), 0.0, Vector2(1.6, 0.53))
-	draw_circle(Vector2.ZERO, 22, Color("#14101454"), true, -1.0, true)
-	draw_set_transform(Vector2.ZERO)
+func illuminate(source: Vector2, grade: Color) -> void:
+	ambient_grade = grade
+	var ray := position - source
+	_away = ray / maxf(67.0, ray.length())
+	material.set_shader_parameter("light_side", -_away.x)
+	_shadow.queue_redraw()
 
+
+func _draw_shadow() -> void:
+	# A soft cast shadow points away from the nearest lamp. Contact shadows
+	# move independently under each boot and disperse as the foot lifts.
+	var center := _away * Vector2(37, 27)
+	_shadow.draw_set_transform(center, center.angle())
+	_shadow.draw_texture_rect(_soft_spot, Rect2(-93, -45, 186, 90), false, Color(1, 1, 1, 0.55))
+	_shadow.draw_set_transform(Vector2.ZERO)
+	_shadow.draw_texture_rect(_soft_spot, Rect2(-64, -30, 128, 60), false, Color(1, 1, 1, 0.56))
+	var forward := (HEADINGS[walk_direction] / FLOOR_PROJECTION).normalized()
+	var right := Vector2(-forward.y, forward.x)
+	var frame := walk_frame if walk_frame >= 0 else POSES_PER_PERSON
+	var offset := (frame + int(iryna) * (POSES_PER_PERSON + 1)) * 2
+	for side in 2:
+		var foot: Vector3 = BootContacts.SOLES[offset + side]
+		var at := (right * foot.x + forward * foot.y) * PIXELS_PER_METER * FLOOR_PROJECTION
+		var weight := 1.0 - smoothstep(0.0, 0.17, foot.z)
+		_shadow.draw_set_transform_matrix(Transform2D(forward * FLOOR_PROJECTION, right * FLOOR_PROJECTION, at))
+		_shadow.draw_texture_rect(_soft_spot, Rect2(-28, -16, 56, 32), false, Color(1, 1, 1, weight * 0.89))
+
+
+func _draw() -> void:
 	var pose := FIRST_IDLE + int(iryna) if walk_frame < 0 else walk_frame + POSES_PER_PERSON * int(iryna)
 	@warning_ignore("integer_division")
 	var tile := Vector2(pose % SHEET_COLUMNS, pose / SHEET_COLUMNS)

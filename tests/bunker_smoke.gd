@@ -16,6 +16,8 @@ func _run() -> void:
 	await _frames(2)
 	_check(not bunker.hatch_open, "Hatch starts closed")
 	_check_arrow_keys()
+	_check_scale(bunker)
+	await _check_furniture(bunker)
 	await _check_walk_directions(bunker)
 	bunker.maxim.position = Bunker.MAXIM_START
 	var start := bunker.maxim.position
@@ -57,11 +59,21 @@ func _run() -> void:
 	await _interact()
 	_check(not bunker._dialogue.visible, "Conversation closes after the last line")
 
-	# Check the door barrier and the finale from the stairs using actual movement.
-	bunker.maxim.position = Vector2(640, 231)
+	# Replay the full approach. Only the start is set here. A relocated
+	# obstacle must not invalidate the path from the entrance of the scene.
+	bunker.maxim.position = Bunker.MAXIM_START
+	await _walk_keys([&"move_up", &"move_right"], 43)
+	_check(bunker._target == &"map", "The map is reachable from spawn")
+	await _hold_keys([&"move_down", &"move_left"], 34)
+	await _hold_keys([&"move_up"], 107)
+	_check(bunker.maxim.position.y < Bunker.Art.TABLE.position.y, "Maxim walks through the aisle by the shelf")
+	await _hold_keys([&"move_up", &"move_right"], 41)
+	await _hold_keys([&"move_down", &"move_right"], 40)
+	await _frames(9)
+	_check(absf(bunker.maxim.position.x - 640) < 28, "The route behind the table leads to the hatch")
 	Input.action_press(&"move_up")
 	await _frames(118)
-	_check(bunker.maxim.position.y > 163.0, "Closed hatch blocks the stairs")
+	_check(bunker.maxim.position.y > Bunker.Art.HATCH.end.y, "Closed hatch blocks the stairs")
 	_check(bunker.maxim.walk_frame == -1, "Holding movement into the hatch does not play footsteps")
 	Input.action_release(&"move_up")
 	await _frames(2)
@@ -74,14 +86,44 @@ func _run() -> void:
 	_check(open_grade.b > closed_grade.b, "The open hatch gives character sprites a cooler light")
 	await _frames(16)
 	_check(bunker.iryna.walk_frame >= 0, "Iryna uses her walk animation when following")
+	await _frames(179)
+	_check(bunker.iryna.position.distance_to(bunker.maxim.position) > 70, "Iryna waits behind Maxim at the doorway")
 	await _walk("move_up", 140)
 	_check(bunker.reached_surface, "Maxim can walk through the open hatch to the surface")
 	await _frames(590)
 	_check(bunker.iryna.position.y < 100.0, "Iryna follows without blocking Maxim")
+	_check(bunker.iryna.modulate.a == 0 and bunker.maxim.modulate.a == 0, "No cropped figures remain at the top edge")
 
 	if _failures == 0:
 		print("Bunker smoke tests passed.")
 	quit(_failures)
+
+
+func _check_scale(bunker: Bunker) -> void:
+	var scale := Person.PIXELS_PER_METER
+	_check(Bunker.Art.TABLE.size.x / scale > 1.65 and Bunker.Art.TABLE.size.x / scale < 1.95, "Dining table width in metres")
+	var cot_width := Bunker.Art.COTS.size.x / (2.0 * scale)
+	_check(cot_width > 0.72 and cot_width < 0.94, "Two adult sleeping places fit across the beds")
+	_check(Bunker.Art.HATCH.size.x / scale > 0.78, "Door clears a loaded backpack")
+	_check(Person.BootContacts.SOLES.size() == 4 * (Person.POSES_PER_PERSON + 1), "Each pose has two boot contacts")
+	for sheet: Texture2D in Person.WALK_SHEETS:
+		_check(sheet.get_size() == Person.CELL_SIZE * Vector2(Person.SHEET_COLUMNS, 10), "All poses fit their atlas")
+	_check(bunker.maxim.position.x < Bunker.Art.TABLE.position.x, "Maxim starts in the clear aisle")
+
+
+func _check_furniture(bunker: Bunker) -> void:
+	bunker.maxim.position = Vector2(902, 390)
+	await _walk("move_up", 42)
+	_check(bunker.maxim.position.y > Bunker.Art.NIGHTSTAND.end.y, "The bedside crate blocks movement")
+	_check(bunker._target == &"phone", "The phone is reachable in front of the cots")
+	await _interact()
+	_check(bunker._line.text.contains("пропуск"), "Iryna's phone opens its observation")
+	await _interact()
+	for furnishing: Rect2 in [Bunker.Art.COTS, Bunker.Art.TABLE, Bunker.Art.SHELF]:
+		bunker.maxim.position = Vector2(furnishing.get_center().x, furnishing.end.y + 48)
+		await _walk("move_up", 45)
+		var distance := bunker.maxim.position.y - furnishing.end.y
+		_check(distance > 13 and distance < 17, "Boots stop at the painted furniture base")
 
 
 func _check_walk_directions(bunker: Bunker) -> void:
@@ -90,7 +132,7 @@ func _check_walk_directions(bunker: Bunker) -> void:
 		[&"move_down"], [&"move_down", &"move_left"], [&"move_up", &"move_left"]
 	]
 	for index in keys.size():
-		var start := Vector2(1051, 539)
+		var start := Vector2(842, 512)
 		bunker.maxim.position = start
 		for key in keys[index]:
 			Input.action_press(key)
@@ -104,7 +146,7 @@ func _check_walk_directions(bunker: Bunker) -> void:
 		for key in keys[index]:
 			Input.action_release(key)
 		await _frames(16)
-	var wall_start := Vector2(570, 493)
+	var wall_start := Vector2(570, 559)
 	bunker.maxim.position = wall_start
 	Input.action_press(&"move_up")
 	Input.action_press(&"move_right")
@@ -117,14 +159,14 @@ func _check_walk_directions(bunker: Bunker) -> void:
 	Input.action_release(&"move_right")
 	await _frames(16)
 	var shadow := bunker.art.character_grade(Vector2(453, 500))
-	var lamp := bunker.art.character_grade(Vector2(284, 221))
+	var lamp := bunker.art.character_grade(Vector2(248, 234))
 	_check(lamp.r > shadow.r and lamp.b < shadow.b, "Painted lamps warm the character grade as they approach")
 
 
 func _check_touch(bunker: Bunker) -> void:
 	var action_position: Vector2 = bunker._touch.ACTION_CENTER
 	var origin: Vector2 = bunker._touch.STICK_CENTER
-	bunker.maxim.position = Vector2(597, 489)
+	bunker.maxim.position = Vector2(597, 555)
 	bunker.maxim.facing = Vector2.UP
 	await _frames(2)
 	_finger(0, origin, true)
@@ -143,7 +185,7 @@ func _check_touch(bunker: Bunker) -> void:
 	_finger(1, action_position, false)
 	await _frames(2)
 	_check(not bunker._dialogue.visible, "Touch action can close an observation")
-	bunker.maxim.position = Vector2(597, 520)
+	bunker.maxim.position = Vector2(597, 572)
 	_finger(0, origin, true)
 	root.push_input(drag, true)
 	var before := bunker.maxim.position
@@ -153,7 +195,7 @@ func _check_touch(bunker: Bunker) -> void:
 	_finger(0, drag.position, false)
 	await _frames(16)
 	_check(bunker.maxim.walk_frame == -1, "Releasing the touch joystick returns to idle")
-	bunker.maxim.position = Vector2(1010, 530)
+	bunker.maxim.position = Vector2(844, 509)
 	_finger(0, origin, true)
 	drag.position = origin + Vector2(37, 26)
 	root.push_input(drag, true)
@@ -182,7 +224,7 @@ func _check_backpack(bunker: Bunker) -> void:
 	await _frames(2)
 	_check(not bunker._backpack.visible, "Backpack closes without changing the scene")
 
-	bunker.maxim.position = Vector2(351, 340)
+	bunker.maxim.position = Vector2(325, 370)
 	bunker.maxim.facing = Vector2.UP
 	await _frames(2)
 	await _interact()
@@ -233,12 +275,16 @@ func _walk(action: StringName, frames: int) -> void:
 
 
 func _walk_keys(actions: Array, frames: int) -> void:
+	await _hold_keys(actions, frames)
+	await _frames(16)
+
+
+func _hold_keys(actions: Array, frames: int) -> void:
 	for action in actions:
 		Input.action_press(action)
 	await _frames(frames)
 	for action in actions:
 		Input.action_release(action)
-	await _frames(16)
 
 
 func _frames(count: int) -> void:

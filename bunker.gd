@@ -6,14 +6,14 @@ const TouchControls = preload("res://touch_controls.gd")
 const Backpack = preload("res://backpack.gd")
 const ItemCatalog = preload("res://item_catalog.gd")
 const QUICK_ITEMS := [&"lantern", &"bandage", &"thermos", &"map"]
-const TARGET_DISTANCE := 84.0
+const TARGET_DISTANCE := 112.0
 const WALK_SPEED := 1.46
 const IRYNA_WALK_SPEED := 1.32
 const PAPER := Color("#eee5d5")
 const AMBER := Color("#e4bb85")
-const MAXIM_START := Vector2(452, 547)
-const IRYNA_START := Vector2(754, 477)
-const IRYNA_TURN := Vector2(IRYNA_START.x, 301)
+const MAXIM_START := Vector2(448, 568)
+const IRYNA_START := Vector2(822, 460)
+const IRYNA_TURN := Vector2(IRYNA_START.x, 370)
 const STAIR_X := 650.0
 const IRYNA_PATH := [
 	IRYNA_TURN,
@@ -55,7 +55,8 @@ func _ready() -> void:
 	maxim = _spawn_person(MAXIM_START)
 	iryna = _spawn_person(IRYNA_START)
 	iryna.iryna = true
-	iryna.facing = Vector2.UP
+	maxim.facing = Person.HEADINGS[Person.Compass.NORTHEAST].normalized()
+	iryna.facing = Person.HEADINGS[Person.Compass.SOUTHWEST].normalized()
 	_grade_characters()
 	_add_lantern()
 	_create_hud()
@@ -107,22 +108,28 @@ func _walk_iryna(delta: float, paused: bool) -> void:
 			return
 		else:
 			direction = iryna.position.direction_to(destination)
+			var to_maxim := maxim.position - iryna.position
+			if not reached_surface and to_maxim.dot(direction) > 0.0 and to_maxim.length() < 88:
+				direction = Vector2.ZERO
 	iryna.walk(direction, IRYNA_WALK_SPEED, delta, paused, remaining)
 
 
 func _grade_characters() -> void:
-	maxim.ambient_grade = art.character_grade(maxim.position)
-	iryna.ambient_grade = art.character_grade(iryna.position)
+	for actor: Person in [maxim, iryna]:
+		actor.illuminate(art.nearest_light(actor.position), art.character_grade(actor.position))
+		# The landing is outside the painted cutaway. Let the light swallow
+		# both silhouettes before only their boots are left on screen.
+		actor.modulate.a = smoothstep(90, 212, actor.position.y)
 
 
 func _build_room() -> void:
 	for wall in [
-		Rect2(115, 142, 468, 82), Rect2(700, 142, 463, 82),
-		Rect2(115, 174, 42, 475), Rect2(1125, 174, 38, 475),
-		Rect2(115, 636, 1048, 42), Rect2(568, 0, 15, 142),
-		Rect2(700, 0, 15, 142), Rect2(568, -4, 148, 20),
-		Art.TABLE, Art.SHELF, Art.COT, Art.CHEST, Art.NIGHTSTAND,
-		Art.WATER, Rect2(163, 220, 73, 42)
+		Rect2(52, 224, 534, 36), Rect2(696, 224, 515, 36),
+		Rect2(32, 220, 32, 442), Rect2(1205, 220, 35, 442),
+		Rect2(48, 646, 1176, 30), Rect2(550, 0, 36, 232),
+		Rect2(696, 0, 36, 232), Rect2(555, -6, 168, 17),
+		Art.TABLE, Art.SHELF, Art.COTS, Art.CHEST, Art.NIGHTSTAND,
+		Art.WATER, Art.WORKBENCH
 	]:
 		_add_wall(wall)
 	_hatch_body = _add_wall(Art.HATCH)
@@ -152,13 +159,15 @@ func _spawn_person(location: Vector2) -> Person:
 
 func _targets() -> Dictionary:
 	var targets := {
-		&"map": [Vector2(596, 424), "Осмотреть карту"],
-		&"shelf": [Vector2(351, 291), "Взять консервы" if art.cans_remaining == 3 else "Осмотреть полку"],
-		&"phone": [Vector2(900, 351), "Осмотреть телефон"],
+		&"map": [Vector2(578, 475), "Осмотреть карту"],
+		&"shelf": [Vector2(325, 328), "Взять консервы" if art.cans_remaining == 3 else "Осмотреть полку"],
+		&"phone": [Vector2(900, 315), "Осмотреть телефон"],
 		&"iryna": [iryna.position, "Поговорить с Ириной"],
 	}
+	if iryna.modulate.a < 0.5:
+		targets.erase(&"iryna")
 	if not hatch_open:
-		targets[&"hatch"] = [Vector2(640, 163), "Открыть люк"]
+		targets[&"hatch"] = [Vector2(640, 251), "Открыть люк"]
 	return targets
 
 
@@ -191,8 +200,10 @@ func _update_prompt() -> void:
 			_prompt_panel.reset_size()
 		var anchor: Vector2 = targets[_target][0]
 		var width := _prompt_panel.get_combined_minimum_size().x
-		var lift := 0.72 * Person.DRAW_SIZE if _target == &"iryna" else 52.0
-		_prompt_panel.position = Vector2(clampf(anchor.x - width * 0.5, 12, 1268 - width), maxf(14, anchor.y - lift))
+		# Keep the action above both the artwork and the player's head.
+		var lifts := {&"iryna": 222, &"map": 184, &"shelf": 256, &"phone": 130, &"hatch": 226}
+		var y := minf(anchor.y - lifts[_target], maxim.position.y - 238)
+		_prompt_panel.position = Vector2(clampf(anchor.x - width * 0.5, 12, 1268 - width), maxf(12, y))
 
 
 func _interact() -> void:
@@ -255,8 +266,19 @@ func _create_hud() -> void:
 	add_child(layer)
 
 	_objective = _new_label("Выйдите из укрытия", 23)
-	_objective.position = Vector2(33, 27)
-	layer.add_child(_objective)
+	var objective_panel := PanelContainer.new()
+	objective_panel.position = Vector2(23, 17)
+	objective_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := _panel_style()
+	style.set_border_width_all(0)
+	style.border_width_left = 3
+	style.border_color = AMBER
+	style.bg_color = Color("#10151bc9")
+	style.content_margin_left = 16
+	style.content_margin_right = 19
+	objective_panel.add_theme_stylebox_override("panel", style)
+	objective_panel.add_child(_objective)
+	layer.add_child(objective_panel)
 
 	_prompt_panel = PanelContainer.new()
 	_prompt_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -374,7 +396,8 @@ func _add_lantern() -> void:
 	_lantern = PointLight2D.new()
 	_lantern.texture = glow
 	_lantern.energy = 0.65
-	_lantern.position = Vector2(6, -8)
+	_lantern.position = Vector2(10, -61)
+	_lantern.texture_scale = 1.5
 	_lantern.enabled = false
 	maxim.add_child(_lantern)
 
@@ -385,6 +408,8 @@ func _new_label(value: String, font_size: int, color: Color = PAPER) -> Label:
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_shadow_color", Color("#060a0ee6"))
+	label.add_theme_constant_override("shadow_outline_size", 3)
 	return label
 
 

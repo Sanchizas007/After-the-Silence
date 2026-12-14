@@ -12,7 +12,7 @@ import bpy
 from mathutils import Vector
 
 TAU = math.tau
-RENDER_SIZE = 192
+RENDER_SIZE = 256
 POSE_COUNTS = (32, 16, 16)
 INTENSITIES = (1.0, .64, .31)
 TURNS = {
@@ -68,60 +68,41 @@ def mix_paint(nodes, links, substrate, paint, amount):
     return mix.outputs[0]
 
 
-def material(name, dark, light=None, detail=8, swatch=None, cloth=False, fold=None):
+def material(name, dark, light=None, detail=8, panel=None, coverage=.88):
+    """Sample the painted textile grid in cloth coordinates, not camera space."""
     mat = bpy.data.materials.new(name)
     mat.diffuse_color = color(dark)
     mat.use_nodes = True
-    shader = mat.node_tree.nodes.get("Principled BSDF")
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    shader = nodes.get("Principled BSDF")
     shader.inputs["Base Color"].default_value = color(dark)
-    shader.inputs["Roughness"].default_value = 0.92
-    shader.inputs["Specular IOR Level"].default_value = 0.21
+    shader.inputs["Roughness"].default_value = .93
+    shader.inputs["Specular IOR Level"].default_value = .15
     if not light:
         return mat
-    nodes = mat.node_tree.nodes
-    links = mat.node_tree.links
     coordinates = nodes.new("ShaderNodeTexCoord")
-    uv = coordinates.outputs["UV" if cloth or swatch is not None else "Generated"]
+    uv = coordinates.outputs["UV" if panel is not None else "Generated"]
     noise = nodes.new("ShaderNodeTexNoise")
     noise.inputs["Scale"].default_value = detail
     noise.inputs["Detail"].default_value = 3.0
     links.new(uv, noise.inputs["Vector"])
     palette = nodes.new("ShaderNodeValToRGB")
-    palette.color_ramp.elements[0].position = 0.16
+    palette.color_ramp.elements[0].position = .22
     palette.color_ramp.elements[0].color = color(dark)
-    palette.color_ramp.elements[1].position = 0.86
+    palette.color_ramp.elements[1].position = .78
     palette.color_ramp.elements[1].color = color(light)
     links.new(noise.outputs["Fac"], palette.inputs[0])
     pigment = palette.outputs[0]
-    folds = None
-    if swatch is not None:
-        # UVs are stored on the cloth, so the paint travels with bending sleeves.
-        canvas = texture_sample(nodes, links, "Painted winter cloth", uv, (.42, .42), swatch)
-        pigment = mix_paint(nodes, links, pigment, canvas, .62)
-    if fold is not None:
-        column, row, opacity = fold
-        fold_uv = uv
-        if row == 0:
-            panel = nodes.new("ShaderNodeUVMap")
-            panel.uv_map = "Rucksack panel"
-            fold_uv = panel.outputs["UV"]
-        folds = texture_sample(nodes, links, "Painted folds from outfit reference", fold_uv,
-                               (.308, .47), (column / 3 + .012, row / 2 + .015))
-        pigment = mix_paint(nodes, links, pigment, folds, opacity)
+    if panel is not None:
+        row, column = divmod(panel, 3)
+        paint = texture_sample(nodes, links, "Shelter textiles", uv, (.318, .318),
+                               (column / 3 + .008, (2 - row) / 3 + .008))
+        pigment = mix_paint(nodes, links, pigment, paint, coverage)
     links.new(pigment, shader.inputs["Base Color"])
-    weave = nodes.new("ShaderNodeTexNoise")
-    weave.inputs["Scale"].default_value = 54 if cloth else 94
-    links.new(uv, weave.inputs["Vector"])
     bump = nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.36 if cloth else 0.22
-    bump.inputs["Distance"].default_value = 0.013
-    links.new(weave.outputs["Fac"], bump.inputs["Height"])
-    if folds is not None:
-        relief = nodes.new("ShaderNodeBump")
-        relief.inputs["Strength"].default_value = .31
-        relief.inputs["Distance"].default_value = .024
-        links.new(folds, relief.inputs["Height"])
-        links.new(relief.outputs["Normal"], bump.inputs["Normal"])
+    bump.inputs["Strength"].default_value = .40
+    bump.inputs["Distance"].default_value = .017
+    links.new(pigment if panel is not None else noise.outputs["Fac"], bump.inputs["Height"])
     links.new(bump.outputs[0], shader.inputs["Normal"])
     return mat
 
@@ -176,7 +157,7 @@ def lines(name, points, width, mat, parent):
     return obj
 
 
-def rings_mesh(name, rings, mat, parent, count=24, inward=False, pack_panel=False):
+def rings_mesh(name, rings, mat, parent, count=24, inward=False, panel_bounds=None):
     faces = []
     for row in range(len(rings) - 1):
         for i in range(count):
@@ -188,19 +169,20 @@ def rings_mesh(name, rings, mat, parent, count=24, inward=False, pack_panel=Fals
         faces = [tuple(reversed(face)) for face in faces]
     obj = mesh(name, [point for ring in rings for point in ring], faces, mat, parent)
     uv_map = obj.data.uv_layers.new(name="Cloth surface")
-    panel_map = obj.data.uv_layers.new(name="Rucksack panel") if pack_panel else None
-    obj.data.uv_layers.active = uv_map
     for face in obj.data.polygons:
-        columns = [index % count for index in face.vertices]
-        wraps = len(columns) == 4 and 0 in columns and count - 1 in columns
         for loop in face.loop_indices:
             row, column = divmod(obj.data.loops[loop].vertex_index, count)
-            u = 1.0 if wraps and column == 0 else column / count
-            uv_map.data[loop].uv = (u, row / (len(rings) - 1))
-            if panel_map:
-                x, _, z = rings[row][column]
-                panel_map.data[loop].uv = (max(0, min(1, .5 + x / .32)),
-                                           max(0, min(1, (z + .013) / .396)))
+            x, _, z = rings[row][column]
+            if panel_bounds:
+                width, low, high = panel_bounds
+                u, v = .5 + x / width, (z - low) / (high - low)
+            else:
+                # Two continuous sides of the garment meet at the underarm.
+                u = abs(1 - 2 * column / count)
+                v = row / (len(rings) - 1)
+                if inward:
+                    v = 1 - v
+            uv_map.data[loop].uv = (max(0, min(1, u)), max(0, min(1, v)))
     return obj
 
 
@@ -287,142 +269,152 @@ class Walker:
         if iryna:
             self.root.scale = (0.91, 0.92, 0.94)
         self.upper = empty("Coat and gear", self.root)
-        # This is the clothing silhouette in the approved top-down artwork.
-        # Keep the boots in root space so this fit does not scale their stride.
-        self.upper.scale = (1.27 if iryna else 1.23, 1.12, 1.24)
+        # The gait is in metres. Only the cuts of the clothes change between
+        # actors. The boot pivots stay on the original heel/toe trajectories.
+        self.upper.scale = (.99 if iryna else 1.01, 1.02, 1.24)
         self.head = empty("Head", self.upper)
-        self.head.scale = (1.05, 1.12, 1.03)
-        coat = material("Weathered winter canvas", "344054" if iryna else "414431",
-                        "62728a" if iryna else "7a7758", 7,
-                        swatch=(.54, .54) if iryna else (.04, .54), cloth=True,
-                        fold=(int(iryna), 1, .55))
-        seam = material("Weathered bindings", "283140" if iryna else "343729", "535867" if iryna else "625b42", 6)
-        trousers = material("Faded canvas", "343538", "74706a", 7, cloth=True, fold=(2, 1, .73))
-        backpack = material("Rucksack canvas", "414144" if iryna else "5b3625",
-                            "79776f" if iryna else "a4694c", 8,
-                            swatch=(.54, .04) if iryna else (.04, .04), cloth=True,
-                            fold=(int(iryna), 0, .59))
-        webbing = material("Rucksack webbing", "3e3c3a" if iryna else "52382c",
-                           "7a7569" if iryna else "856755")
-        fasteners = material("Oxidized fasteners", "4f4841", "92836c", 10)
-        leather = material("Winter boot leather", "433228", "826752", 8)
-        rubber = material("Rubber soles", "282525", "4a4340", 6)
-        skin = material("Complexion", "91624f", "bd967a", 7)
-        hair = material("Hair", "80603a" if iryna else "2e2722", "cb9e62" if iryna else "665344", 15)
+        self.head.scale = (1.0, 1.0, .83)
+        self.head.location = (0, .048, .608)
+        column = int(iryna)
+        base = ("202b40", "56677f") if iryna else ("242a1d", "606247")
+        coat = material("Parka front", *base, panel=column)
+        sleeve = material("Waxed sleeve", *base, panel=3 + column)
+        seam = material("Cord binding", "1b2029" if iryna else "23241f", "48453e")
+        lining = material("Heavy lining", "1a1c22", "37373a")
+        trousers = material("Canvas trousers", "292728", "67635c", panel=2)
+        backpack = material("Day pack", "343541" if iryna else "632d21",
+                            "777980" if iryna else "ad533b", panel=6 + column, coverage=.95)
+        webbing = material("Woven binding", "252126" if iryna else "3b2319",
+                           "595659" if iryna else "774e39", 12)
+        fasteners = material("Burnished brass", "544435", "b79a6f", 7)
+        leather = material("Scuffed leather", "34251f", "776049", panel=8, coverage=.75)
+        rubber = material("Sole", "1a1b1c", "383332", 5)
+        skin = material("Wind chapped skin", "916352" if iryna else "784939",
+                        "dab29a" if iryna else "c69570", 6)
+        hair = material("Wheat" if iryna else "Walnut", "684a32" if iryna else "191613",
+                        "cd9c5f" if iryna else "48362d", 16)
+        width = .93 if iryna else 1
+        torso = [(-.157 if iryna else -.13, .209, .14, .0), (-.10, .22, .149, .005),
+                 (-.041, .218, .150, .01), (.042, .207, .144, .005),
+                 (.111, .19 if iryna else .205, .143, .006), (.137, .198, .138, .008),
+                 (.19, .214, .145, .01), (.27, .23, .156, .014),
+                 (.357, .229, .146, .004), (.394, .222, .127, .002),
+                 (.442, .17, .106, -.01), (.471, .111, .081, .0)]
+        torso = [(z, w * width, d, y) for z, w, d, y in torso]
+        rings_mesh("Weathered shell", coat_rings(torso, .84), coat, self.upper,
+                   panel_bounds=(.435 * width, -.13, .445))
+        rings_mesh("Ribbed bottom", coat_rings([(torso[0][0] - .008, .209 * width, .141, .0),
+                                                (torso[0][0] + .011, .216 * width, .144, .002)]),
+                   seam, self.upper)
+        for side in (-1, 1):
+            def cord(name, points, size, mat):
+                lines(name, [(side*x, y, z) for x, y, z in points], size, mat, self.upper)
+            cord("Leather shoulder pad", [(.14, -.19, .28), (.146, -.116, .404), (.14, -.01, .459),
+                                        (.14, .086, .427), (.153, .133, .35),
+                                        (.151, .149, .284), (.15, .137, .219)], .022, webbing)
+            cord("Adjuster", [(.151, .157, .274), (.15, .147, .209), (.162, .124, .168),
+                              (.202, .071, .106), (.214, .006, .071), (.186, -.126, .052)], .012, seam)
+            cord("Edge of collar", [(.146, .041, .461), (.101, .151, .418), (.012, .175, .327)], .019, sleeve)
+            cord("Hip pocket", [(.059, .154, .027), (.125, .14, .011), (.186, .094, -.009)], .009, seam)
+            cord("Buckle", [(.129, .169, .264), (.172, .169, .264)], .006, fasteners)
+        ball("Scarf", (0, .022, .478), (.139, .138, .082), lining, self.upper)
+        rings_mesh("Slouched hood", coat_rings([(.335, .073, .062, -.145),
+                   (.366, .118, .1, -.14), (.407, .17, .138, -.103),
+                   (.454, .184, .15, -.064), (.486, .166, .13, -.045),
+                   (.508, .142, .104, -.035)]), sleeve, self.upper)
+        for level in range(2):
+            z = .416 + level * .045
+            lines("Rolled hood lining", [(-.162, -.108, z+.027), (-.118, -.19, z),
+                  (-.04, -.235, z-.035), (.026, -.233, z-.043), (.122, -.196, z), (.164, -.102, z+.032)],
+                  .011, seam if level == 0 else sleeve, self.upper)
 
-        torso = [(-.136, .176, .121, .012), (-.104, .204, .131, .006),
-                 (-.06, .213, .136, .009), (.02, .215, .147, .005),
-                 (.104, .207, .141, .007), (.158, .212, .146, .006),
-                 (.24, .221, .153, .006), (.31, .234, .151, .003),
-                 (.382, .231, .142, .0), (.432, .193, .118, -.007),
-                 (.47, .096, .089, -.006)]
-        width = .92 if iryna else 1.0
-        depth = .94 if iryna else 1.0
-        torso = [(z, w * width, d * depth, y) for z, w, d, y in torso]
-        rings_mesh("Continuous winter coat", coat_rings(torso), coat, self.upper)
-        rings_mesh("Stitched jacket hem", coat_rings([(-.118, .192 * width, .129 * depth, .008),
-                                                      (-.101, .207 * width, .135 * depth, .008)]), seam, self.upper)
-        lines("Recessed zipper", [(0, .134 * depth, -.108), (0, .153 * depth, .012),
-                                  (0, .154 * depth, .163), (0, .162 * depth, .259),
-                                  (0, .158 * depth, .339), (0, .137 * depth, .421)], .008, seam, self.upper)
-        lines("Metal zip pull", [(.004, .15 * depth, .360), (.006, .157 * depth, .332)], .005, fasteners, self.upper)
-        rings_mesh("Waist webbing", coat_rings([(.069, .214 * width, .151 * depth, .005),
-                                                (.093, .216 * width, .153 * depth, .005)]), webbing, self.upper)
-        ball("Waist buckle", (.006, .158 * depth, .081), (.023, .008, .014), fasteners, self.upper)
+        gear = empty("Pack", self.upper)
+        gear.scale = (.92, .93, .91) if iryna else (1, 1, 1)
+        gear.location = (0, -.018, .028 if iryna else 0)
+        panel = (.356, -.042, .348)
+        pack = [(-.045, .128, .057, -.179), (-.028, .161, .089, -.186),
+                (.031, .177, .106, -.199), (.125, .18, .112, -.208),
+                (.196, .174, .111, -.206), (.264, .177, .111, -.202),
+                (.313, .168, .098, -.193), (.35, .145, .082, -.185),
+                (.367, .116, .062, -.17)]
+        rings_mesh("Canvas pack", coat_rings(pack, .48), backpack, gear, panel_bounds=panel)
+        pouch = [(-.027, .072, .019, -.298), (-.014, .099, .039, -.311),
+                 (.057, .098, .047, -.315), (.106, .089, .042, -.314), (.141, .067, .023, -.308)]
+        rings_mesh("External pouch", coat_rings(pouch, .55), backpack, gear, panel_bounds=panel)
+        lines("Pocket piping", [(-.09, -.344, .069), (-.058, -.358, .077),
+              (.028, -.361, .074), (.088, -.343, .068)], .005, seam, gear)
+        lines("Flap", [(-.162, -.285, .26), (-.08, -.313, .244),
+              (.021, -.321, .232), (.093, -.317, .24), (.159, -.28, .257)], .007, webbing, gear)
         for side in (-1, 1):
-            pocket = [(-.101, .053, .019, .128 * depth), (-.079, .067, .036, .130 * depth),
-                      (-.036, .068, .034, .133 * depth), (.021, .061, .027, .131 * depth)]
-            rings_mesh("Pleated lower coat pocket", coat_rings(pocket, roundness=.64), coat,
-                       self.upper).location.x = side * .114 * width
-            lines("Chest pocket flap", [(side * .044, .156 * depth, .293),
-                                        (side * .102, .158 * depth, .267),
-                                        (side * .172, .119 * depth, .256)], .008, seam, self.upper)
-            lines("Lower pocket flap", [(side * .048, .156 * depth, .019),
-                                        (side * .12, .164 * depth, .020),
-                                        (side * .176, .137 * depth, .006)], .007, seam, self.upper)
-            lines("Shoulder straps", [(side * .144, -.200, .284), (side * .153, -.103, .401),
-                                      (side * .142, .003, .452), (side * .147, .104, .403),
-                                      (side * .145, .134, .295), (side * .148, .130, .174)], .021, webbing, self.upper)
-        hood = [(.333, .091, .087, -.079), (.369, .139, .110, -.083),
-                (.410, .157, .118, -.073), (.450, .148, .112, -.055),
-                (.478, .122, .104, -.026), (.493, .096, .094, -.015)]
-        rings_mesh("Folded lined hood", coat_rings(hood), coat, self.upper)
-        lines("Hood fold", [(-.137, -.126, .440), (-.089, -.175, .416),
-                            (0, -.19, .405), (.089, -.175, .416), (.137, -.126, .440)], .008, seam, self.upper)
-        ball("Dark inner collar", (0, .012, .465), (.105, .095, .056), seam, self.upper)
+            lines("Compression strap", [(side*.118, -.288, .318), (side*.121, -.313, .24),
+                  (side*.119, -.326, .181), (side*.121, -.328, .086),
+                  (side*.123, -.309, .019)], .012, webbing, gear)
+            ball("Buckle", (side*.119, -.341, .19), (.016, .006, .012), fasteners, gear)
+            lines("Side webbing", [(side*.146, -.304, .089), (side*.18, -.264, .091),
+                  (side*.185, -.186, .072), (side*.166, -.139, .061)], .012, seam, gear)
+        if iryna:
+            lines("Medical case label", [(-.045, -.33, .194), (.042, -.33, .194)], .016,
+                  material("Faded label", "969184"), gear)
 
-        pack = [(-.027, .110, .062, -.172), (-.003, .145, .091, -.188),
-                (.055, .170, .113, -.196), (.149, .177, .119, -.204),
-                (.247, .175, .119, -.199), (.332, .160, .106, -.187),
-                (.377, .132, .086, -.172), (.391, .092, .057, -.159)]
-        rings_mesh("Rucksack with flat panels", coat_rings(pack, roundness=.57), backpack,
-                   self.upper, pack_panel=True)
-        pouch = [(.027, .096, .022, -.305), (.048, .126, .040, -.311),
-                 (.102, .132, .045, -.313), (.161, .130, .041, -.313),
-                 (.193, .099, .027, -.309)]
-        rings_mesh("Rucksack exterior pouch", coat_rings(pouch, roundness=.62), backpack,
-                   self.upper, pack_panel=True)
-        lines("Pouch zipper", [(-.112, -.339, .155), (-.07, -.353, .175),
-                               (0, -.357, .18), (.07, -.353, .175), (.112, -.339, .155)], .006, webbing, self.upper)
-        lines("Rucksack top flap seam", [(-.152, -.246, .301), (-.100, -.293, .326),
-                                         (0, -.301, .341), (.106, -.294, .329), (.155, -.248, .302)], .008, webbing, self.upper)
-        if iryna:
-            lines("Medical pack side zip", [(.142, -.297, .073), (.157, -.298, .156),
-                                            (.156, -.294, .242), (.134, -.278, .306)], .006, fasteners, self.upper)
-            lines("Worn blank patch", [(-.040, -.327, .234), (.036, -.327, .234)], .011, seam, self.upper)
-        else:
-            lines("Top carrying loop", [(-.041, -.18, .364), (-.029, -.18, .402),
-                                       (.030, -.18, .402), (.042, -.18, .366)], .010, webbing, self.upper)
+        # Jaw, cheekbones and brow are separate sections of the same head.
+        ball("Neck", (0, -.025, -.105), (.065, .062, .082), skin, self.head)
+        rings_mesh("High scarf", coat_rings([(-.151, .118, .112, -.042),
+                   (-.119, .126, .107, -.034), (-.105, .118, .1, -.031),
+                   (-.074, .115, .101, -.031), (-.064, .103, .095, -.03)]), lining, self.head)
+        face = [(-.117, .032, .046, .055), (-.098, .060, .066, .038),
+                (-.067, .073, .092, .017), (-.022, .086, .101, .009),
+                (.01, .086, .097, .005), (.037, .089, .103, .004),
+                (.081, .085, .091, -.006), (.115, .066, .065, -.009), (.124, .042, .04, -.014)]
+        rings_mesh("Face", coat_rings(face, .84), skin, self.head)
+        ball("Nose bridge", (0, .105, .001), (.014, .017, .038), skin, self.head)
+        ball("Nose", (0, .117, -.021), (.018, .017, .016), skin, self.head)
         for side in (-1, 1):
-            lines("Rucksack compression straps", [(side * .120, -.283, .335), (side * .124, -.310, .268),
-                  (side * .117, -.328, .199), (side * .116, -.351, .134),
-                  (side * .115, -.339, .063)], .012 if iryna else .014, webbing, self.upper)
-            ball("Strap buckle", (side * .116, -.356, .145), (.014, .008, .015), fasteners, self.upper)
-        self.head.location = (0, .022, .548)
-        ball("Neck scarf", (0,.003,-.094), (.082,.075,.072), seam, self.head)
-        ball("Head", (0,.006,.032), (.091,.087,.114), skin, self.head)
-        ball("Jaw", (0,.032,-.031), (.073,.075,.066), skin, self.head)
-        ball("Nose", (0, .090, .005), (.020, .028, .028), skin, self.head)
-        for side in (-1, 1):
-            ball("Ear", (side*.084,.006,.013), (.011,.018,.027), skin, self.head)
-            lines("Brow", [(side*.018,.084,.036),(side*.039,.085,.039),(side*.061,.076,.036)], .0055, hair, self.head)
-            lines("Eye crease", [(side * .020, .094, .020), (side * .038, .093, .023),
-                                 (side * .054, .087, .019)], .0035, seam, self.head)
+            ball("Ear", (side*.086, -.005, -.006), (.013, .018, .028), skin, self.head)
+            lines("Brow", [(side*.014,.109,.031), (side*.044,.103,.04), (side*.066,.083,.03)],
+                  .006, hair, self.head)
+            lines("Eyelid", [(side*.02,.104,.013), (side*.039,.102,.017), (side*.055,.094,.013)],
+                  .004, lining, self.head)
+            ball("Temple", (side*.082, -.025, .045), (.015,.062,.052), hair, self.head)
+        lines("Lips", [(-.024,.108,-.056), (0,.113,-.053), (.025,.108,-.056)],
+              .004, material("Lip shadow", "663b32"), self.head)
         if iryna:
-            cap = material("Ochre wool", "865d29", "ba8d46", 13)
-            knit = material("Raised wool knit", "987139", "c29a58", 19)
-            ball("Wool watch cap", (0, -.008, .099), (.108, .105, .083), cap, self.head)
-            rings_mesh("Folded wool brim", coat_rings([(.061, .105, .100, -.004), (.068, .110, .106, -.006),
-                        (.101, .109, .105, -.007), (.112, .104, .103, -.008)]), cap, self.head)
-            for row in range(20):
-                angle = TAU * row / 20
-                points = [(radius * math.cos(angle), -.007 + radius * math.sin(angle) * .96, height)
-                          for radius, height in ((.105, .067), (.110, .084), (.109, .099), (.103, .110))]
-                lines("Wool brim rib", points, .0028, knit, self.head)
+            cap = material("Cable knit", "8f531c", "d1a04b", panel=5)
+            rings_mesh("Knitted cap", coat_rings([(.055,.105,.112,-.006), (.105,.11,.122,-.009),
+                       (.143,.097,.106,-.021), (.178,.057,.07,-.023), (.192,.018,.036,-.034)]),
+                       cap, self.head)
+            rings_mesh("Folded brim", coat_rings([(.049,.107,.119,-.006), (.057,.113,.127,-.006),
+                       (.09,.114,.128,-.01), (.102,.11,.122,-.011)]), cap, self.head)
+            ball("Hair under the cap", (0,-.067,.009), (.095,.061,.086), hair, self.head)
             for strand in range(3):
                 points = []
-                for index in range(25):
-                    t = index / 24
-                    twist = TAU * (3.8 * t + strand / 3)
-                    x = .079 + .055 * math.sin(t * math.pi * .87) + .011 * math.cos(twist)
-                    y = -.036 + .206 * t + .011 * math.sin(twist)
-                    points.append((x, y, -.016 - .306 * t))
-                lines("Interlaced blond braid", points, .012, hair, self.head)
-            ball("Braid tie", (.102, .170, -.324), (.018, .015, .009), seam, self.head)
-            ball("Braid ends", (.103, .175, -.344), (.015, .014, .026), hair, self.head)
+                for index in range(37):
+                    t = index / 36
+                    twist = TAU * (4.5*t + strand/3)
+                    x = .081 + .034*math.sin(1.16*math.pi*t) + .012*math.cos(twist)
+                    y = -.039 + .195*math.sin(1.7*t) + .012*math.sin(twist)
+                    points.append((x, y, -.02 - .392*t))
+                lines("Braid", points, .015, hair, self.head)
+            ball("Braid tie", (.064,.15,-.413), (.019,.018,.011), seam, self.head)
+            ball("Braid end", (.064,.151,-.441), (.016,.015,.026), hair, self.head)
         else:
-            ball("Short dark hair", (0, -.016, .097), (.099, .098, .071), hair, self.head)
-            for row, factor in enumerate((1, .82, .57, .27)):
-                for tuft in range(9):
-                    angle = TAU * tuft / 9 + row * .35
-                    x = .093 * factor * math.cos(angle)
-                    y = -.017 + .092 * factor * math.sin(angle)
-                    z = .099 + .071 * math.sqrt(1 - factor * factor) + .007
-                    lock = ball("Short hair lock", (x, y, z), (.024, .018, .012), hair, self.head)
-                    lock.rotation_euler.z = angle + .50
-            ball("Close-cropped sides", (0, -.033, .054), (.091, .067, .080), hair, self.head)
-            beard = material("Stubble", "48342a", "745542", 20)
-            ball("Beard and chin", (0, .058, -.049), (.066, .048, .038), beard, self.head)
+            ball("Hair", (0,-.018,.085), (.099,.118,.077), hair, self.head)
+            ball("Nape", (0,-.063,.041), (.093,.072,.092), hair, self.head)
+            for row, factor in enumerate((.96,.76,.53,.29,.13)):
+                for lock in range(17):
+                    a = TAU * lock / 17 + row * .37 + .13 * math.sin(lock * 12 + row)
+                    z = .084 + .078 * math.sqrt(1 - factor**2) + .006 * math.cos(3.1*lock + row)
+                    x = .099 * factor * math.cos(a)
+                    y = -.019 + .119 * factor * math.sin(a)
+                    lines("Swept hair", [(x-.015, y-.032, z-.019), (x,y,z+.002),
+                           (x+.013, y+.021, z-.013)], .009, hair, self.head)
+            beard = material("Stubble", "241d18", "563d2d", 22)
+            rings_mesh("Beard", coat_rings([(-.129,.038,.048,.056), (-.11,.063,.077,.035),
+                       (-.084,.076,.087,.024), (-.065,.077,.088,.018)]), beard, self.head)
+            for side in (-1,1):
+                lines("Stubble", [(side*.084,.029,.014), (side*.077,.056,-.042),
+                      (side*.055,.083,-.083)], .012, beard, self.head)
+                lines("Moustache", [(0,.116,-.042), (side*.031,.107,-.048),
+                      (side*.042,.101,-.069)], .007, beard, self.head)
         self.footwear = []
         self.pants = []
         self.sleeves = []
@@ -433,9 +425,12 @@ class Walker:
         self.arm_profile = [(-1,.066,.079),(-.82,.086,.093),(-.56,.081,.086),(-.3,.074,.074),
                             (-.12,.063,.067),(0,.060,.063),(.2,.063,.068),(.47,.061,.061),
                             (.73,.055,.052),(.86,.048,.048),(1,.046,.047)]
+        # Creases at joint and cuff give both sleeves a heavier outline.
+        self.arm_profile = [(t, w * 1.07, d * 1.07) for t, w, d in self.arm_profile]
+        self.leg_profile = [(t, w * .94, d * .96) for t, w, d in self.leg_profile]
         for side in (-1, 1):
             boot = empty("Boot pivot", self.root)
-            boot.scale.x = 1.14
+            boot.scale.x = 1.06
             # Flatten the sole and toe profile by lofting around the long axis.
             sole_profile = [(.012,.051,.139,.016),(.023,.061,.153,.012),(.038,.062,.152,.013),(.047,.056,.144,.016)]
             rings_mesh("Layered rubber sole", coat_rings(sole_profile), rubber, boot)
@@ -453,9 +448,12 @@ class Walker:
             self.pants.append(rings_mesh("Continuous trouser leg", limb_rings(*initial, self.leg_profile),
                                         trousers, self.root, 16, inward=True))
             self.sleeves.append(rings_mesh("Continuous sleeve", limb_rings(*initial, self.arm_profile),
-                                          coat, self.upper, 16, inward=True))
+                                          sleeve, self.upper, 16, inward=True))
             hand = empty("Hand", self.upper)
-            ball("Palm and curled fingers", (0, 0, -.011), (.037, .028, .054), skin, hand)
+            ball("Palm", (0, 0, -.006), (.033, .036, .042), skin, hand)
+            for finger in range(4):
+                ball("Curled fingers", (-side * .012, .026 - .016 * finger, -.046),
+                     (.021, .009, .029 - .003 * finger), skin, hand)
             ball("Thumb", (-side * .025, .017, -.004), (.016, .021, .034), skin, hand)
             self.hands.append(hand)
         self.stride = STRIDE if not iryna else STRIDE * .91
@@ -472,7 +470,7 @@ class Walker:
         self.upper.location = (sway, .0, height)
         self.upper.rotation_euler = (-.013 - .037 * strength if traveling else -.013,
                                      .021 * strength * math.sin(phase * TAU) if traveling else 0, -yaw)
-        self.head.rotation_euler = (-.115, 0, yaw * .72)
+        self.head.rotation_euler = (-.055, 0, yaw * .72)
 
         for index, side in enumerate((-1, 1)):
             offset = (phase + index * .5) % 1 if traveling else None
@@ -506,12 +504,12 @@ def configure(resolution):
     bpy.ops.object.delete(use_global=False)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 32
+    scene.cycles.samples = 24
     scene.cycles.use_denoising = False
     scene.cycles.use_adaptive_sampling = False
-    scene.cycles.max_bounces = 3
+    scene.cycles.max_bounces = 2
     scene.cycles.seed = 17
-    scene.cycles.filter_width = 1.10
+    scene.cycles.filter_width = 1.34
     scene.render.threads_mode = "FIXED"
     scene.render.threads = 3
     scene.render.image_settings.color_mode = "RGBA"
@@ -522,14 +520,19 @@ def configure(resolution):
     scene.view_settings.view_transform = "Standard"
     scene.world.use_nodes = True
     sky = scene.world.node_tree.nodes.get("Background")
-    sky.inputs["Color"].default_value = (.14, .14, .14, 1)
+    sky.inputs["Color"].default_value = (.18, .20, .25, 1)
     sky.inputs["Strength"].default_value = .66
-    for name, position, energy, size in (("Soft key", (-3,-2,5), 680, 4.2),
-                                          ("Soft fill", (2,4,5), 440, 6)):
+    for name, position, energy, size in (("Blue rim", (-1, 3, 3.5), 560, 2.1),
+                                          ("Window", (-3, -2, 5), 630, 4.0),
+                                          ("Bounce", (3, -2, 2.8), 240, 5)):
         bpy.ops.object.light_add(type="AREA", location=position)
         lamp = bpy.context.object
         lamp.name = name
         lamp.data.energy = energy
+        if name == "Blue rim":
+            lamp.data.color = (.68, .81, 1)
+        if name == "Window":
+            lamp.data.color = (1, .84, .68)
         lamp.data.size = size
         lamp.rotation_euler = (Vector((0,0,.9)) - lamp.location).to_track_quat("-Z", "Y").to_euler()
     bpy.ops.object.camera_add()
@@ -540,15 +543,48 @@ def configure(resolution):
     return scene, camera
 
 
+def bake_contacts(destination):
+    """Record both moving soles in actor-local metres for Godot's floor shadows."""
+    rows = []
+    for iryna in (False, True):
+        poses = [(frame / count, strength)
+                 for count, strength in zip(POSE_COUNTS, INTENSITIES)
+                 for frame in range(count)]
+        poses.append((None, 0))
+        stride = STRIDE * (.91 if iryna else 1)
+        for phase, strength in poses:
+            feet = []
+            for index, side in enumerate((-1, 1)):
+                offset = (phase + index * .5) % 1 if phase is not None else None
+                center, pitch, _ = foot(offset, side, stride)
+                rest, _, _ = foot(None, side, stride)
+                center = rest.lerp(center, strength)
+                pitch *= strength
+                if iryna:
+                    center.x *= .91
+                    center.y *= .92
+                # Shift the contact patch towards the load-bearing heel or toe.
+                center.y -= .14 * math.sin(pitch)
+                lift = max(0, center.z - .15 * abs(math.sin(pitch)))
+                feet.append(f"Vector3({center.x:.4f}, {center.y:.4f}, {lift:.4f})")
+            rows.append("\t" + ", ".join(feet) + ",\n")
+    with open(Path(destination) / "boot_contacts.gd", "w") as output:
+        output.write("# Generated by tools/render_walk.py. Two boot positions per pose, then idle.\n")
+        output.write("const SOLES := [\n" + "".join(rows) + "]\n")
+
+
 def main():
     args = sys.argv[sys.argv.index("--") + 1:]
     destination = args[0]
+    Path(destination).mkdir(parents=True, exist_ok=True)
+    bake_contacts(destination)
     quick = "--sample" in args
     subset = os.environ.get("WALK_DIRECTION")
-    scene, camera = configure(RENDER_SIZE if not quick else 240)
+    scene, camera = configure(RENDER_SIZE)
+    # Keep highlights in the same part of the room as the walker turns.
+    lamps = [(lamp, lamp.location.copy()) for lamp in scene.objects if lamp.type == "LIGHT"]
     materials = Path(__file__).resolve().parent / "character_art"
-    bpy.data.images.load(str(materials / "winter_canvas.webp")).name = "Painted winter cloth"
-    bpy.data.images.load(str(materials / "painted_folds.webp")).name = "Painted folds from outfit reference"
+    bpy.data.images.load(str(materials / "shelter.png")).name = "Shelter textiles"
     for iryna in (False, True):
         walker = Walker(iryna)
         name = "iryna" if iryna else "maxim"
@@ -560,6 +596,10 @@ def main():
             camera.location = target + 5 * Vector((direction.x * math.cos(PITCH),
                                                    direction.y * math.cos(PITCH), math.sin(PITCH)))
             camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+            for lamp, local in lamps:
+                right = Vector((-direction.y, direction.x, 0))
+                lamp.location = right * local.x - direction * local.y + Vector((0, 0, local.z))
+                lamp.rotation_euler = (target - lamp.location).to_track_quat("-Z", "Y").to_euler()
             path = os.path.join(destination, label)
             os.makedirs(path, exist_ok=True)
             poses = [(f"{level}-{frame:02}", frame / count, strength)
