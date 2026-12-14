@@ -43,7 +43,7 @@ func _run() -> void:
 	_check(bunker.maxim.position.distance_to(paused_at) < 0.1, "Movement pauses during observation")
 	await _interact()
 	_check(not bunker._dialogue.visible, "Same action closes observation")
-	await _check_backpack(bunker)
+	await _check_shelf(bunker)
 
 	if "--touch-ui" in OS.get_cmdline_user_args():
 		await _check_touch(bunker)
@@ -99,8 +99,7 @@ func _run() -> void:
 	await _frames(95)
 	_check(bunker.trip.place == Bunker.Trip.Place.COURT and not bunker._passing, "The landing opens into the courtyard")
 	_check(bunker.iryna.modulate.a == 1 and bunker.maxim.modulate.a == 1, "Both actors are visible outside")
-	_check(bunker._backpack.contains(&"food") and bunker._backpack.contains(&"map"), "Supplies survive the cut")
-	_check(bunker._lantern.enabled and bunker._backpack.lantern_lit, "The portable lantern survives the cut")
+	_check(bunker.trip.notes.has_all([&"shelf", &"map"]), "Supplies survive the cut")
 	bunker.queue_free()
 	await process_frame
 	OS.delay_msec(120)  # Let the audio thread retire the active playbacks.
@@ -292,30 +291,17 @@ func _check_touch(bunker: Bunker) -> void:
 	await _frames(16)
 
 
-func _check_backpack(bunker: Bunker) -> void:
-	_check(bunker._backpack.contents.get(&"map", 0) == 1, "Inspecting the map adds it to the backpack")
-	await _fire_action(&"backpack")
-	_check(bunker._backpack.visible, "Backpack opens separately")
-	_check(not bunker._touch.visible, "World touch controls are hidden while browsing items")
-	var before := bunker.maxim.position
-	await _walk("move_right", 10)
-	_check(bunker.maxim.position.distance_to(before) < 0.1, "Backpack pauses movement")
-	bunker._backpack.select(&"lantern")
-	bunker._backpack._use.pressed.emit()
-	_check(bunker._lantern.enabled, "Lighting the lantern enables light in the scene")
-	bunker._backpack.close_requested.emit()
-	await _frames(2)
-	_check(not bunker._backpack.visible, "Backpack closes without changing the scene")
-
+func _check_shelf(bunker: Bunker) -> void:
+	_check(bunker.trip.notes.has(&"map"), "Map observation remembered")
 	bunker.maxim.position = Vector2(325, 370)
 	bunker.maxim.facing = Vector2.UP
 	await _frames(2)
 	await _interact()
-	_check(bunker._backpack.contents.get(&"food", 0) == 1, "Taking a can adds it to the backpack")
+	_check(bunker.trip.notes.has(&"shelf"), "Taking a can records the decision")
 	_check(bunker.art.cans_remaining == 2, "Taking a can updates the visible shelf")
 	await _interact()
 	await _interact()
-	_check(bunker._backpack.contents.get(&"food", 0) == 1, "Repeated inspection does not duplicate the can")
+	_check(bunker.trip.notes.has(&"shelf"), "Repeated inspection does not duplicate the can")
 	await _interact()
 
 

@@ -3,7 +3,6 @@ extends Node2D
 const ROOM := preload("res://art/bunker.png")
 const DOOR := preload("res://art/hatch.png")
 const ROOM_SIZE := Vector2(1280, 720)
-const ItemCatalog = preload("res://item_catalog.gd")
 # Floor contacts in game coordinates. Visible edges above them use the
 # original illustration's pixel coordinates in add_furniture_layers().
 const TABLE := Rect2(495, 411, 242, 102)
@@ -158,7 +157,10 @@ func _draw() -> void:
 
 
 func _draw_cans() -> void:
-	var can := ItemCatalog.icon(&"food")
+	var can := AtlasTexture.new()
+	can.atlas = preload("res://art/items.png")
+	can.region = Rect2(1245,389,265,306)
+	can.filter_clip = true
 	for index in cans_remaining:
 		var location: Vector2 = CAN_POSITIONS[index]
 		_shelf_items.draw_circle(location + Vector2(0, 6), 6, Color("#1b151899"))

@@ -1,9 +1,7 @@
 extends RefCounted
 
-# Chapter I, two days. Observations persist across both doors and
-# repeat visits. The backpack remains the sole authority for supplies.
+# Story choices and observations persist across doors and overnight stops.
 enum Place { BUNKER, COURT, SHOP, TRACKS }
-const Backpack = preload("res://backpack.gd")
 const COURT_SCALE := 1.32
 const SHOP_SCALE := 1.04
 const TRACKS_SCALE := 1.25
@@ -36,11 +34,6 @@ var entered := false
 var finished := false
 var travelled := false
 var day := 1
-var bag: Backpack
-
-
-func _init(inventory: Backpack) -> void:
-	bag = inventory
 
 
 func scale_factor() -> float:
@@ -52,7 +45,7 @@ func scale_factor() -> float:
 
 
 func has_water() -> bool:
-	return bag.contains(&"water")
+	return notes.has(&"water")
 
 
 func ready_to_return() -> bool:
@@ -68,11 +61,19 @@ func blizzard() -> bool:
 
 
 func objective() -> String:
+	if day == 3:
+		return "Утро третьего дня · Конец демоверсии"
 	if day == 2:
 		if notes.has(&"sheltered"):
-			return "Маршрут на запад найден"
+			return "Заночуйте в диспетчерской"
 		if place == Place.BUNKER:
-			return "Сверьте маршрут на столе" if not notes.has(&"route") else "Поднимитесь во двор"
+			if not notes.has(&"route"):
+				return "Сверьте маршрут на столе"
+			if not notes.has(&"supplies"):
+				return "Проверьте полку с едой слева"
+			if not notes.has(&"photos"):
+				return "Снимите фотографии слева от люка"
+			return "Поговорите у люка"
 		if place == Place.COURT:
 			return "К переходу справа от аптеки"
 		if place == Place.SHOP:
@@ -103,12 +104,16 @@ func targets(companion: Vector2) -> Dictionary:
 	if place == Place.COURT and day == 2:
 		names.append(&"crossing")
 	if place == Place.TRACKS:
-		names = [&"return", &"stop", &"tram", &"case", &"booth"]
+		names = [&"stop", &"tram", &"case", &"booth"]
+		if day == 2 and not notes.has(&"sheltered"):
+			names.append(&"return")
 	var targets := {&"iryna": [companion, "Поговорить с Ириной"]}
 	for id: StringName in names:
 		var label: String = LEGEND[id][1]
 		if id == &"booth" and not blizzard():
-			label = "Зайти в диспетчерскую"
+			label = "Лечь спать" if day == 2 and notes.has(&"sheltered") else "Зайти в диспетчерскую"
+		if id == &"home" and day == 2:
+			label = "Проверить люк"
 		if id == &"water" and has_water():
 			label = "Осмотреть запас"
 		if id == &"front" and entered:
@@ -148,6 +153,8 @@ func interact(id: StringName) -> Dictionary:
 				return {"travel": Place.TRACKS, "via": id}
 			return {}
 		&"return":
+			if notes.has(&"sheltered"):
+				return _say("Ирина", ["Слишком далеко. Останемся у путей."])
 			if blizzard():
 				return _say("Ирина", ["Заметает. Двор уже не видно. Давай к огоньку у трамвая, пока ещё различаем его."])
 			return {"travel": Place.COURT, "via": id}
@@ -165,16 +172,20 @@ func interact(id: StringName) -> Dictionary:
 			if notes.has(id):
 				return _say("Чемодан", ["Внутри остались одни детские рисунки. Ирина защёлкивает замок."])
 			notes[id] = "В чемодане под рисунками нашли моток бечёвки. Положили в карман."
-			return _say("Под снегом", ["Замок поддался. На верхнем рисунке зелёный автобус. В каждом окне по лицу.", "Максим забирает моток бечёвки из бокового кармана."])
+			return _say("Под снегом", ["Замок поддался. На верхнем рисунке зелёный автобус. В каждом окне по лицу.", "Максим: Бечёвку возьму. Рисунки оставлю здесь, под крышкой."])
 		&"booth":
+			if day == 3:
+				return _say("Диспетчерская", ["Ирина: Две вмятины на одеяле. Как будто нас тут снегом обвело.", "Максим: Оставим его сухим. Вдруг кто-то придёт сегодня."], {}, true)
 			if notes.has(&"sheltered"):
-				return _say("Диспетчерская", ["За стеклом снова видно рельсы. В тетради Ирины уже есть путь к старой переправе."], {}, true)
+				return _say("Диспетчерская", ["Ирина: Я нашла одеяло под столом. Пахнет машинным маслом.", "Максим: Дай сюда край. Я посижу у двери. Разбужу тебя, когда рассветёт."], {"Спать до утра": &"sleep", "Ещё осмотреться": &"cancel"}, true)
 			if not blizzard():
 				return _say("Диспетчерская", ["На стене висят десятки путевых листов. Ирина перелистывает их. Без номера машины или вагона здесь можно просидеть до темноты."], {}, true)
 			var repair := "Максим стягивает ручки двери бечёвкой из чемодана. Наконец можно расслышать друг друга." if notes.has(&"case") else "Ветер толкает дверь. Максим упирается в неё спиной, пока Ирина ищет нужный лист."
 			notes[&"sheltered"] = "Переждали метель. В путевом листе от вагона 3072 есть подпись о приёме двух больных у старой переправы. Дальше идти вдоль путей."
 			return _say("Диспетчерская", [repair, "Ирина: Нашла. Вагон 3072, первый рейс. Двоих приняли на западном берегу. Смотри, здесь расписались.", "Максим: А остальные?", "Ирина: Дальше лист вырван.", "Через час за окном снова проступили рельсы. Ирина перенесла дорогу к переправе в тетрадь."], {}, true)
 		&"home":
+			if day >= 2:
+				return _say("Ирина", ["Люк закрыт. Снег уже забил ручку. Пойдём, Макс."])
 			return {"travel": Place.BUNKER, "via": &"home"}
 		&"out", &"out_side":
 			return {"travel": Place.COURT, "via": id}
@@ -189,7 +200,7 @@ func interact(id: StringName) -> Dictionary:
 			return _say("Следы", ["Цепочка ведёт от подъезда к аптеке. На правом следе видны рубцы каблука. На левом — только носок и край подошвы.", "Максим: Наши следы у спуска уже замело. А тут даже рубец на подошве виден."])
 		&"car":
 			notes[id] = "У машины осталась табличка эвакуационного рейса. На запад везли пациентов больницы."
-			var clue := "Ирина: Смотри, номер совпадает с нашей схемой. Это рейс из моей больницы." if bag.contains(&"map") else "Ирина: Я выписывала эти таблички в больнице. Так отмечали машины с лежачими."
+			var clue := "Ирина: Смотри, номер совпадает с нашей схемой. Это рейс из моей больницы." if notes.has(&"map") else "Ирина: Я выписывала эти таблички в больнице. Так отмечали машины с лежачими."
 			return _say("Под лобовым стеклом", ["На обороте детского рисунка наспех выведено «Пацієнти. Західний маршрут».", clue])
 		&"front":
 			if entered:
@@ -211,9 +222,8 @@ func interact(id: StringName) -> Dictionary:
 		&"shelf_fall":
 			if notes.has(id):
 				return _say("Под стеллажом", ["Под картоном только битое стекло."])
-			bag.grant(&"bandage")
 			notes[id] = "Под стеллажом нашёлся бинт в сухой упаковке."
-			return _say("Бинт", ["Картон размок, а внутри сухо. Ирина проверяет шов на упаковке бинта и кладёт его в рюкзак."])
+			return _say("Бинт", ["Ирина: Бинт сухой. Возьму его. А эти коробки оставь, они насквозь промокли."])
 		&"book":
 			if _can_leave_word():
 				notes[&"message"] = "Переписали Сонину записку в журнал для Нины. Оригинал остался на скамейке."
@@ -227,13 +237,11 @@ func interact(id: StringName) -> Dictionary:
 			return _nina()
 		&"water":
 			if has_water():
-				return _say("У подсобки", ["Свою бутылку мы уже взяли. Остальное оставим тем, кто придёт следом."])
-			bag.grant(&"water")
+				return _say("У подсобки", ["Ирина: Мы уже взяли свою. Оставь другим."])
 			notes[id] = "Нашли запечатанную бутылку воды. На завтра хватит, если растопить лёд."
-			return _say("Вода", ["Под крышкой целое кольцо. Внутри подрагивает тонкая корка льда. Максим прячет бутылку под куртку."])
+			return _say("Вода", ["Максим: Кольцо на крышке целое. Беру одну, как просили. Остальные пусть стоят."])
 		&"give":
-			if bag.contains(&"food") and not notes.has(&"food"):
-				bag.take_one(&"food")
+			if notes.has(&"shelf") and not notes.has(&"food"):
 				notes[&"food"] = "Оставили Нине банку консервов. Она подсказала путь к мосту вдоль трамвайных путей."
 			return _say("Нина", ["Я разделю. Половину ей, когда вернётся.", "Пойдёте к переправе — держитесь трамвайных путей. Там за домами ветер тише."], {}, true)
 		&"iryna":
@@ -259,12 +267,14 @@ func _nina() -> Dictionary:
 	else:
 		lines.append("Я подожду, пока стихнет. Хочу прочитать сама.")
 	var choices := {}
-	if bag.contains(&"food") and not notes.has(&"food"):
+	if notes.has(&"shelf") and not notes.has(&"food"):
 		choices = {"Попрощаться": &"cancel", "Оставить консервы": &"give"}
 	return _say("Нина", lines, choices, true)
 
 
 func _hint() -> String:
+	if day == 3:
+		return "Видишь дома за поворотом? Там был магазин. Если повезёт, в подвале ещё что-то осталось."
 	if day == 2:
 		if notes.has(&"sheltered"):
 			return "Я помню этих двоих. Никто не хотел их везти. Тяжёлые. А кто-то всё-таки взял."

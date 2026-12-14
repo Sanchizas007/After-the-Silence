@@ -109,6 +109,17 @@ func _layer(room: Node2D, y: int, outline: Array) -> void:
 	room.add_child(layer)
 
 
+func weather() -> Dictionary:
+	return {"clock": _clock, "storm": _storm, "prints": _prints.duplicate(true)}
+
+
+func restore_weather(data: Dictionary) -> void:
+	_clock = data.clock
+	_storm = data.storm
+	_prints.assign(data.prints)
+	queue_redraw()
+
+
 func _process(delta: float) -> void:
 	_clock += delta
 	var squall := _trip.place == Trip.Place.TRACKS and _trip.blizzard()

@@ -105,7 +105,7 @@ func place(at: Vector2, heading: Vector2) -> void:
 	queue_redraw()
 
 
-func walk(direction: Vector2, speed: float, delta: float, paused := false, remaining := INF) -> void:
+func walk(direction: Vector2, speed: float, delta: float, paused := false, remaining := INF, guided := false) -> void:
 	var input_strength := minf(direction.length(), 1.0)
 	if input_strength > 0.0 and not paused:
 		_select_direction(direction)
@@ -116,7 +116,8 @@ func walk(direction: Vector2, speed: float, delta: float, paused := false, remai
 	var requested_speed := speed * input_strength
 	var rate := BRAKING if requested_speed < _ground_speed else ACCELERATION
 	_ground_speed = 0.0 if paused else move_toward(_ground_speed, requested_speed, rate * delta)
-	var floor_heading := (HEADINGS[walk_direction] / FLOOR_PROJECTION).normalized()
+	var heading_vector: Vector2 = direction if guided else HEADINGS[walk_direction]
+	var floor_heading := (heading_vector / FLOOR_PROJECTION).normalized()
 	var motion := (floor_heading * FLOOR_PROJECTION * (PIXELS_PER_METER * _ground_speed * delta)).limit_length(remaining)
 	if not motion.is_zero_approx():
 		# Sweep the body and use only forward travel, including at an oblique contact.

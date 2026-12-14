@@ -3,7 +3,7 @@ extends CanvasLayer
 signal journal_toggled
 signal choice_selected(id: StringName)
 
-const Backpack = preload("res://backpack.gd")
+const Palette = preload("res://ui_theme.gd")
 const PAPER := Color("#eee5d5")
 const AMBER := Color("#e4bb85")
 var journal: Panel
@@ -29,7 +29,7 @@ func setup(hud: CanvasLayer, dialogue: PanelContainer, touch_mode: bool) -> void
 	journal_button.size = Vector2(169, 57)
 	journal_button.focus_mode = Control.FOCUS_NONE
 	journal_button.text = "Тетрадь" if touch_mode else "J   Тетрадь"
-	Backpack.style_button(journal_button)
+	Palette.style_button(journal_button)
 	journal_button.pressed.connect(func(): journal_toggled.emit())
 	hud.add_child(journal_button)
 	journal_button.hide()
@@ -62,7 +62,7 @@ func setup(hud: CanvasLayer, dialogue: PanelContainer, touch_mode: bool) -> void
 	journal.visibility_changed.connect(func(): _shade.visible = journal.visible)
 	journal.position = Vector2(210, 53)
 	journal.size = Vector2(860,614)
-	journal.add_theme_stylebox_override("panel", Backpack.plate(Color("#191b1efc"), Color("#aa8d65"), 7))
+	journal.add_theme_stylebox_override("panel", Palette.plate(Color("#191b1efc"), Color("#aa8d65"), 7))
 	add_child(journal)
 	var title := _label("Тетрадь Ирины", 33, PAPER)
 	title.position = Vector2(32,22)
@@ -72,7 +72,7 @@ func setup(hud: CanvasLayer, dialogue: PanelContainer, touch_mode: bool) -> void
 	close.size = Vector2(158,60)
 	close.text = "Закрыть"
 	close.focus_mode = Control.FOCUS_NONE
-	Backpack.style_button(close)
+	Palette.style_button(close)
 	close.pressed.connect(func(): journal_toggled.emit())
 	journal.add_child(close)
 	_scroll = ScrollContainer.new()
@@ -103,7 +103,7 @@ func setup(hud: CanvasLayer, dialogue: PanelContainer, touch_mode: bool) -> void
 	_retry.text = "Повторить"
 	_retry.position = Vector2(535,470)
 	_retry.size = Vector2(210,64)
-	Backpack.style_button(_retry, true)
+	Palette.style_button(_retry, true)
 	_retry.hide()
 	_fade.add_child(_retry)
 	_fade.hide()
@@ -122,7 +122,7 @@ func open_journal(notes: Dictionary, objective: String) -> void:
 	for item in _list.get_children():
 		_list.remove_child(item)
 		item.queue_free()
-	var day := 2 if notes.has(&"morning") else 1
+	var day := 3 if notes.has(&"dawn") else (2 if notes.has(&"morning") else 1)
 	_list.add_child(_label("ХАРЬКОВ    /    ЗИМА 2030    /    ДЕНЬ %d" % day, 17, AMBER))
 	if notes.has(&"home"):
 		_list.add_child(_label("✓   Первая вылазка", 19, AMBER))
@@ -159,7 +159,7 @@ func set_choices(options: Dictionary) -> void:
 		button.text = caption if _touch_mode else "%d   %s" % [index + 1, caption]
 		button.custom_minimum_size.y = 56
 		button.focus_mode = Control.FOCUS_NONE
-		Backpack.style_button(button, index == 0)
+		Palette.style_button(button, index == 0)
 		button.add_theme_font_size_override("font_size", 20)
 		button.pressed.connect(select_choice.bind(index))
 		_choices.add_child(button)
@@ -172,7 +172,7 @@ func choosing() -> bool:
 func cycle(step: int) -> void:
 	_selected = posmod(_selected + step, _ids.size())
 	for button: Button in _choices.get_children():
-		Backpack.style_button(button, button.get_index() == _selected)
+		Palette.style_button(button, button.get_index() == _selected)
 		button.add_theme_font_size_override("font_size", 20)
 
 
@@ -197,7 +197,18 @@ func retry_download() -> void:
 	_retry.hide()
 
 
-func transition(caption: String, change: Callable, done: Callable, prepare := Callable(), overnight := false) -> void:
+# A cold load should reveal the saved positions, never the arrival
+# positions for a different door or the initial bunker.
+func load_location(day: int, prepare: Callable, ready_to_play: Callable) -> void:
+	_title.text = "День %d" % day
+	_fade.modulate.a = 1.0
+	_fade.show()
+	await prepare.call()
+	_fade.hide()
+	ready_to_play.call()
+
+
+func transition(caption: String, change: Callable, done: Callable, prepare := Callable(), overnight := 0) -> void:
 	_title.text = caption
 	_fade.modulate.a = 0
 	_fade.show()
@@ -205,7 +216,7 @@ func transition(caption: String, change: Callable, done: Callable, prepare := Ca
 	if prepare.is_valid():
 		await prepare.call()
 	if overnight:
-		await _sleep_scene()
+		await _sleep_scene(overnight)
 	change.call()
 	var tween := create_tween()
 	tween.tween_interval(0.65)
@@ -214,15 +225,18 @@ func transition(caption: String, change: Callable, done: Callable, prepare := Ca
 	tween.tween_callback(done)
 
 
-func _sleep_scene() -> void:
+func _sleep_scene(night: int) -> void:
 	var still := TextureRect.new()
 	still.size = Vector2(1280,720)
-	still.texture = load("res://art/night.png")
+	still.texture = load("res://art/night.png" if night == 1 else "res://art/night_tracks.png")
 	still.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	still.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	still.modulate.a = 0
 	_fade.add_child(still)
-	var subtitle := _label("К утру ветер стих. Впервые за год им обоим снилась улица.", 24, PAPER)
+	var caption := "К утру ветер стих. Впервые за год им обоим снилась улица."
+	if night == 2:
+		caption = "Под утро Ирина уснула. Максим ещё долго считал удары ветки о стекло."
+	var subtitle := _label(caption, 24, PAPER)
 	subtitle.position = Vector2(0,607)
 	subtitle.size = Vector2(1280,80)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -236,7 +250,7 @@ func _sleep_scene() -> void:
 	var fade := create_tween()
 	fade.tween_property(still, "modulate:a", 1.0, 0.65)
 	fade.tween_interval(3.7)
-	fade.tween_callback(func(): _title.text = "День 2   ·   Трамвайные пути")
+	fade.tween_callback(func(): _title.text = "День 2   ·   Трамвайные пути" if night == 1 else "День 3   ·   На рассвете")
 	fade.tween_property(still, "modulate:a", 0.0, 0.85)
 	await fade.finished
 	still.queue_free()

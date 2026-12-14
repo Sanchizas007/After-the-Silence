@@ -21,7 +21,8 @@ func _run() -> void:
 		_check(not game._targets().has(&"bed"), "Cannot skip the first outing")
 		game._hatch_body.queue_free()
 		if not quiet:
-			game._backpack.grant(&"food")
+			game.trip.notes[&"shelf"] = "Взяли консервы."
+			game.art.cans_remaining = 2
 		game._travel(Trip.Place.COURT, &"home")
 		await _wait(92)
 		_check(game.trip.place == Trip.Place.COURT, "Outside after the cut")
@@ -62,12 +63,12 @@ func _run() -> void:
 		await _inspect(&"stock")
 		_check(game.trip.notes.has(&"message"), "The message reaches Nina or her ledger")
 		if not quiet:
-			_check(not game._backpack.contains(&"food") and game.trip.notes.has(&"food"), "Nina receives only the chosen can")
+			_check(game.trip.notes.has(&"food"), "Nina receives only the chosen can")
 		_check(game.iryna.position.distance_to(game.maxim.position) < 310, "Iryna follows around the cashier desk")
 		await _go(&"move_right", 1510)
 		await _inspect(&"water")
 		await _inspect(&"water")
-		_check(game._backpack.contents.get(&"water", 0) == 1, "Water is granted once")
+		_check(game.trip.has_water(), "Water is granted once")
 		_check(game.trip.ready_to_return(), "Both routes can return")
 		await _go(&"move_left", 1432)
 		await _go(&"move_down", 805)
@@ -79,7 +80,7 @@ func _run() -> void:
 		await _inspect(&"home")
 		await _wait(93)
 		_check(game.trip.place == Trip.Place.BUNKER and game.trip.finished, "First outing ends at home")
-		_check(game._dialogue.visible and game._backpack.contains(&"water"), "Water and the closing scene reach the bunker")
+		_check(game._dialogue.visible and game.trip.has_water(), "Water and the closing scene reach the bunker")
 		for line in 3:
 			game._interact()
 			await _wait(3)
@@ -117,7 +118,7 @@ func _revisit() -> void:
 	await _go(&"move_up", 586)
 	await _inspect(&"shelf_fall")
 	await _inspect(&"shelf_fall")
-	_check(game._backpack.contents.get(&"bandage", 0) == 2, "The second bandage can be collected only once")
+	_check(game.trip.notes.has(&"shelf_fall"), "The second bandage can be collected only once")
 	await _go(&"move_right", 834)
 	await _go(&"move_down", 805)
 	await _inspect(&"out")
@@ -206,7 +207,7 @@ func _second_day() -> void:
 	await _wait(416)
 	_check(game.trip.day == 2 and not game.trip.can_sleep(), "One night advances exactly one day")
 	_check(not game.hatch_open and game._dialogue.visible, "The hatch was shut for the night")
-	_check(game.trip.notes.has(&"food") and game._backpack.contains(&"water"), "Preserve decisions and supplies")
+	_check(game.trip.notes.has(&"food") and game.trip.has_water(), "Preserve decisions and supplies")
 	await _checkpoint(2)
 	game._interact()
 	game._interact()
@@ -223,21 +224,21 @@ func _second_day() -> void:
 	await _go(&"move_up", 531)
 	await _inspect(&"map")
 	_check(game.trip.notes.has(&"route"), "The morning map is a new interaction")
-	await _go(&"move_right", 808)
-	await _go(&"move_up", 360)
-	await _go(&"move_left", 641)
-	await _go(&"move_up", 280)
-	await _inspect(&"hatch")
-	Input.action_press(&"move_up")
-	for frame in 300:
-		if game._passing:
-			break
-		await physics_frame
-	Input.action_release(&"move_up")
-	await _wait(94)
+	for pos in [Vector2(320,220), Vector2(462,154), Vector2(636,170)]:
+		game._point(pos)
+		await _wait(300)
+		_check(game._dialogue.visible, "Click on painted prop %s" % pos)
+		while game._dialogue.visible:
+			game._interact()
+			await _wait(2)
+	_check(game.trip.notes.has_all([&"photos", &"supplies"]) and game.art.cans_remaining == 0, "Final preparations")
+	await _wait(440)
 	_check(game.trip.place == Trip.Place.COURT, "Both spouses emerge on day 2")
 	if game.trip.place != Trip.Place.COURT:
 		return
+	while game._dialogue.visible:
+		game._interact()
+	_check(not game.trip.interact(&"home").has("travel"), "The couple shut the hatch for good")
 	await _go(&"move_right", 1552)
 	await _go(&"move_up", 379)
 	await _inspect(&"crossing")
@@ -261,21 +262,24 @@ func _second_day() -> void:
 	await _inspect(&"booth")
 	_check(not game.trip.blizzard() and game.trip.notes.has(&"sheltered"), "Shelter closes the tram objective")
 	_check(game.iryna.position.distance_to(game.maxim.position) < 310, "Iryna arrives with Maxim")
+	_check(game.trip.day == 2, "Wait for a second interaction to sleep")
+	await _inspect(&"booth")
+	await _wait(444)
+	_check(game.trip.day == 3 and game.trip.place == Trip.Place.TRACKS, "Wake at the tram on day three")
+	_check(not game.trip.targets(game.iryna.position).has(&"return"), "No return to the bunker")
 
 
 func _checkpoint(day: int) -> void:
-	var file := "user://test-checkpoint.cfg"
-	var save := Bunker.Checkpoint.new(file)
-	_check(save.write(game.trip, game.art.cans_remaining), "Save at home")
-	var restored := Bunker.Checkpoint.new(file)
-	_check(restored.available() and restored.morning() == (day == 2), "Load the right checkpoint")
+	var save := preload("res://checkpoint.gd").new("user://test-checkpoint-")
+	_check(save.write(1, game.snapshot()), "Save at home")
+	var state := save.read(1)
+	_check(not state.is_empty() and state.day == day, "Load the right checkpoint")
 	var other: Bunker = preload("res://bunker.tscn").instantiate()
 	root.add_child(other)
-	other._save = restored
-	other._restore_checkpoint()
+	other.restore(state)
 	await _wait(4)
 	_check(other.trip.notes == game.trip.notes and other.trip.day == day, "Journal survives a reload")
-	_check(other._backpack.contents == game._backpack.contents and other.trip.signalled, "The knock and inventory survive a reload")
+	_check(other.trip.has_water() and other.trip.signalled, "Knock and water survive a reload")
 	_check(other.hatch_open == (day == 1), "The hatch matches the time of day")
 	other.queue_free()
 	await _wait(5)

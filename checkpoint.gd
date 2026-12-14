@@ -1,62 +1,78 @@
 extends RefCounted
 
-const Trip = preload("res://expedition.gd")
-const Items = preload("res://item_catalog.gd")
-var path: String
-var _data := ConfigFile.new()
+const AUTO := 0
+const COUNT := 4
+const PLACES := ["Бункер", "Двор", "Аптека", "Трамвайные пути"]
+var prefix: String
 
 
-func _init(file := "user://bunker-v1.cfg") -> void:
-	path = file
+func _init(stem := "user://story-") -> void:
+	prefix = stem
 
 
-func write(trip: Trip, cans: int) -> bool:
-	# Checkpoints are only taken safely at home. Keep a copy independent
-	# of further edits to the current run.
-	if not trip.finished or trip.place != Trip.Place.BUNKER:
+func read(slot: int) -> Dictionary:
+	var file := ConfigFile.new()
+	var path := prefix + str(slot) + ".cfg"
+	if slot == AUTO and not FileAccess.file_exists(path):
+		return legacy("user://bunker-v1.cfg") if prefix == "user://story-" else {}
+	if file.load(path) != OK:
+		return {}
+	var encoded: Variant = file.get_value("story", "state", "")
+	if not encoded is String or encoded.is_empty() or encoded.sha256_text() != file.get_value("story", "digest", ""):
+		return {}
+	var data: Variant = Marshalls.base64_to_variant(encoded)
+	if not data is Dictionary or not data.has_all(["saved","day","place","notes","maxim","iryna","objective","version"]):
+		return {}
+	if data.version != 2 or not data.day in [1,2,3] or not data.place in range(PLACES.size()):
+		return {}
+	if not data.notes is Dictionary or not data.maxim is Vector2 or not data.iryna is Vector2:
+		return {}
+	return data
+
+
+func write(slot: int, state: Dictionary) -> bool:
+	var file := ConfigFile.new()
+	var path := prefix + str(slot) + ".cfg"
+	var data := state.duplicate(true)
+	data.version = 2
+	data.saved = Time.get_unix_time_from_system()
+	data.date = Time.get_datetime_string_from_system(false, true).left(16)
+	# ConfigFile text reorders dictionary keys. Keep the original order of
+	# responses and notebook entries, including their StringName types.
+	var encoded := Marshalls.variant_to_base64(data)
+	file.set_value("story","state",encoded)
+	file.set_value("story","digest",encoded.sha256_text())
+	if file.save(path + ".tmp") != OK:
 		return false
-	_data.set_value("home", "day", trip.day)
-	_data.set_value("home", "signalled", trip.signalled)
-	_data.set_value("home", "notes", trip.notes.duplicate())
-	_data.set_value("home", "bag", trip.bag.contents.duplicate())
-	_data.set_value("home", "lit", trip.bag.lantern_lit)
-	_data.set_value("home", "cans", cans)
-	return _data.save(path) == OK
+	return DirAccess.rename_absolute(path + ".tmp", path) == OK
 
 
-func available() -> bool:
-	if not FileAccess.file_exists(path) or _data.load(path) != OK:
-		return false
-	var inventory: Variant = _data.get_value("home", "bag", {})
-	var notes: Variant = _data.get_value("home", "notes", {})
-	if not inventory is Dictionary or not notes is Dictionary:
-		return false
-	for key in inventory:
-		if not Items.ITEMS.has(key) or not inventory[key] is int or inventory[key] < 1:
-			return false
-	for key in notes:
-		if not notes[key] is String:
-			return false
-	return (_data.get_value("home", "day", 0) in [1, 2]
-		and _data.get_value("home", "cans", 0) in [2, 3]
-		and notes.has_all([&"book", &"stock", &"home"])
-		and inventory.has_all([&"water", &"lantern", &"thermos"]))
+func latest() -> Dictionary:
+	var best := {}
+	for slot in COUNT:
+		var state := read(slot)
+		if state.get("saved", -1) > best.get("saved", -1):
+			best = state
+	return best
 
 
-func morning() -> bool:
-	return _data.get_value("home", "day", 1) == 2
-
-
-func restore(trip: Trip) -> int:
-	trip.finished = true
-	trip.entered = true
-	trip.travelled = true
-	trip.day = _data.get_value("home", "day")
-	trip.notes = _data.get_value("home", "notes").duplicate()
-	trip.signalled = _data.get_value("home", "signalled", false)
-	trip.bag.contents = _data.get_value("home", "bag").duplicate()
-	trip.bag.select(&"lantern")
-	if trip.bag.lantern_lit != _data.get_value("home", "lit", false):
-		trip.bag._toggle_lantern()
-	trip.bag.changed.emit()
-	return _data.get_value("home", "cans")
+# v1 only ever wrote a completed first outing, before or after sleep.
+static func legacy(path: String) -> Dictionary:
+	var old := ConfigFile.new()
+	if old.load(path) != OK:
+		return {}
+	var notes: Variant = old.get_value("home", "notes", {})
+	var bag: Variant = old.get_value("home", "bag", {})
+	var day: int = old.get_value("home", "day", 0)
+	if day not in [1,2] or not notes is Dictionary or not bag is Dictionary:
+		return {}
+	if not notes.has_all([&"book", &"stock", &"home"]) or not bag.has(&"water"):
+		return {}
+	if bag.has(&"map"):
+		notes[&"map"] = "Ирина показала дорогу к аптеке на схеме эвакуации."
+	if bag.has(&"food"):
+		notes[&"shelf"] = "Взяли одну банку с полки."
+	notes[&"water"] = "Взяли бутылку воды из аптеки."
+	return {"legacy": true, "saved": 0, "date": "Первая вылазка", "day": day, "place": 0,
+		"notes": notes, "signalled": old.get_value("home","signalled",false),
+		"cans": old.get_value("home","cans",3)}

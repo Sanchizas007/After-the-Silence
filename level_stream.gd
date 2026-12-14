@@ -1,18 +1,18 @@
 extends Node
 
-# Shared by the build and runtime. The tram is reached through the courtyard,
-# so its snow sound is already mounted. The water icon belongs to the backpack.
+# Every location can be the first one mounted after a cold start from a save.
+# The shared snow footsteps ship with the player.
 const PACKS := {
-	"court": ["art/courtyard.png", "sound/snow.wav"],
+	"court": ["art/courtyard.png"],
 	"shop": ["art/pharmacy.png", "art/nina.png", "sound/step.wav", "sound/knock.wav"],
 	"night": ["art/night.png"],
-	"tracks": ["art/tracks.png", "art/booth.png"],
+	"tracks": ["art/tracks.png", "art/booth.png", "art/night_tracks.png"],
 }
 var _mounted := {}
 
 
 func ensure(key: String, overlay: CanvasLayer) -> void:
-	if key.is_empty() or not OS.has_feature("web") or _mounted.has(key):
+	if key.is_empty() or not OS.has_feature("web") or _mounted.has(key) or ResourceLoader.exists("res://" + PACKS[key][0]):
 		return
 	var window := JavaScriptBridge.get_interface("window")
 	var digest: String = window.levelHashes[key]
