@@ -1,0 +1,57 @@
+name: Verify chapter I day 4
+on:
+  push:
+    branches: [verify/day-4-web]
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GODOT: ${{ runner.temp }}/godot
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Godot 4.7.2 and matching Web templates
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -eu
+          version=4.7.2
+          base="https://github.com/godotengine/godot-builds/releases/download/$version-stable"
+          exe="Godot_v$version-stable_linux.x86_64"
+          templates="Godot_v$version-stable_export_templates.tpz"
+          for file in "$exe.zip" "$templates" SHA512-SUMS.txt; do
+            curl --fail --silent --show-error --location --retry 2 -O "$base/$file"
+          done
+          for file in "$exe.zip" "$templates"; do
+            grep -F "$file" SHA512-SUMS.txt | sha512sum --check
+          done
+          unzip -q "$exe.zip"
+          mv "$exe" "$GODOT"
+          "$GODOT" --version
+          dest="$HOME/.local/share/godot/export_templates/$version.stable"
+          mkdir -p "$dest"
+          unzip -qj "$templates" 'templates/web*' -d "$dest"
+      - name: Import and build Web including independent pack check
+        run: |
+          set -eo pipefail
+          sh tools/build_web.sh 2>&1 | tee "$RUNNER_TEMP/export.log"
+          if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/export.log"; then exit 1; fi
+      - name: Verify chapter with desktop and touch controls
+        run: |
+          set -eo pipefail
+          for test in fourth_day third_day story outing bunker; do
+            for mode in desktop touch-ui; do
+              log="$RUNNER_TEMP/$test-$mode.log"
+              timeout 60 "$GODOT" --headless --path . --fixed-fps 60 --script "tests/${test}_smoke.gd" -- "--$mode" 2>&1 | tee "$log"
+              if grep -E 'SCRIPT ERROR|^ERROR:' "$log"; then exit 1; fi
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: after-the-silence-day-four
+          path: build/web/
+          retention-days: 3
+          if-no-files-found: error
