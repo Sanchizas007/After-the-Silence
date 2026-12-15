@@ -2,7 +2,7 @@ extends RefCounted
 
 const AUTO := 0
 const COUNT := 4
-const PLACES := ["Бункер", "Двор", "Аптека", "Трамвайные пути", "Жилой квартал", "Квартира"]
+const PLACES := ["Бункер", "Двор", "Аптека", "Трамвайные пути", "Жилой квартал", "Квартира", "Колонна", "Гостиница"]
 var prefix: String
 
 
@@ -23,7 +23,7 @@ func read(slot: int) -> Dictionary:
 	var data: Variant = Marshalls.base64_to_variant(encoded)
 	if not data is Dictionary or not data.has_all(["saved","day","place","notes","maxim","iryna","objective","version"]):
 		return {}
-	if data.version != 2 or not data.day in [1,2,3,4] or not data.place in range(PLACES.size()):
+	if data.version != 2 or not data.day in [1,2,3,4,5] or not data.place in range(PLACES.size()):
 		return {}
 	if not data.notes is Dictionary or not data.maxim is Vector2 or not data.iryna is Vector2:
 		return {}

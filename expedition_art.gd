@@ -3,6 +3,15 @@ extends Node2D
 const Trip = preload("res://expedition.gd")
 const Person = preload("res://person.gd")
 # Bounds and occlusion contours are measured in source pixels.
+const CONVOY_SOLIDS := [
+	Rect2(0,0,1672,403), Rect2(1155,705,170,53),
+	Rect2(0,758,181,183), Rect2(181,785,224,156), Rect2(405,831,363,110)
+]
+const MOTEL_SOLIDS := [
+	Rect2(0,0,1672,355), Rect2(104,504,480,121),
+	Rect2(1297,469,326,209), Rect2(1513,571,120,170)
+]
+const STOVE := Vector2(1590,593)
 const DISTRICT_SOLIDS := [
 	Rect2(0,0,1672,388), Rect2(482,370,127,35), Rect2(1332,370,237,45),
 	Rect2(81,752,189,80), Rect2(1370,706,302,156), Rect2(1481,627,191,107)
@@ -47,9 +56,11 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	var tracks := trip.place == Trip.Place.TRACKS
 	var district := trip.place == Trip.Place.DISTRICT
 	var flat := trip.place == Trip.Place.FLAT
-	outside = trip.place != Trip.Place.SHOP and not flat
+	var convoy := trip.place == Trip.Place.CONVOY
+	var motel := trip.place == Trip.Place.MOTEL
+	outside = trip.place != Trip.Place.SHOP and not flat and not motel
 	factor = trip.scale_factor()
-	var paintings := ["", "courtyard", "pharmacy", "tracks", "district", "flat"]
+	var paintings := ["", "courtyard", "pharmacy", "tracks", "district", "flat", "convoy", "motel"]
 	_painting = load("res://art/" + paintings[trip.place] + ".png")
 	extent = _painting.get_size() * factor
 	lamp = (Vector2(1050, 317) if outside else Vector2(910, 363)) * factor
@@ -61,7 +72,13 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	var bottom := 892 if outside else 821
 	var right := 1624 if outside else 1600
 	var solids: Array = (COURT_SOLIDS if outside else SHOP_SOLIDS).duplicate()
-	if district:
+	if convoy:
+		solids = CONVOY_SOLIDS.duplicate()
+		lamp = Vector2(434,335) * factor
+	elif motel:
+		solids = MOTEL_SOLIDS.duplicate()
+		lamp = Vector2(214,354) * factor
+	elif district:
 		solids = DISTRICT_SOLIDS.duplicate()
 		lamp = Vector2(1416,323) * factor
 	elif flat:
@@ -72,7 +89,14 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	solids.append_array([Rect2(0, 0, left, 941), Rect2(right, 0, 90, 941), Rect2(0, bottom, 1672, 125)])
 	for rect: Rect2 in solids:
 		add_wall.call(Rect2(rect.position * factor, rect.size * factor), room)
-	if district:
+	if convoy:
+		_layer(room, 760, [[1159,697],[1269,662],[1318,692],[1321,727],[1211,761],[1158,732]])
+		_layer(room, 941, [[0,720],[330,781],[346,772],[388,781],[392,802],[733,859],[775,855],[787,906],[753,941],[0,941]])
+	elif motel:
+		_layer(room, 625, [[105,625],[109,456],[100,455],[122,361],[179,361],[187,310],[201,279],[230,279],[245,308],[251,361],[578,361],[588,456],[581,457],[585,625]])
+		_layer(room, 686, [[1294,351],[1308,340],[1437,340],[1454,311],[1484,309],[1556,346],[1618,409],[1620,654],[1541,665],[1422,661],[1417,685],[1402,685],[1372,614],[1345,606],[1296,489]])
+		_layer(room, 747, [[1550,458],[1613,436],[1615,105],[1667,105],[1672,454],[1672,744],[1635,744],[1625,701],[1558,696],[1549,716],[1538,714],[1550,671]])
+	elif district:
 		_layer(room, 834, [[79,777],[101,720],[127,723],[138,742],[181,736],[182,755],[210,747],[226,708],[252,708],[263,736],[260,779],[211,789],[190,799],[198,831],[157,838],[153,802],[91,803]])
 		_layer(room, 866, [[1362,790],[1381,704],[1467,648],[1466,609],[1492,614],[1524,561],[1573,514],[1672,485],[1672,857],[1526,866],[1475,830],[1414,846]])
 	elif flat:
@@ -112,7 +136,7 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	room.add_child(_wind_layer)
 	for i in 2:
 		var step := AudioStreamPlayer.new()
-		var step_name := "snow" if outside else ("parquet" if flat else "step")
+		var step_name := "snow" if outside else ("parquet" if flat or motel else "step")
 		step.stream = load("res://sound/" + step_name + ".wav")
 		step.volume_db = (-14 if outside else -17) - i * 5
 		add_child(step)
@@ -157,9 +181,13 @@ func _process(delta: float) -> void:
 
 
 func update_actor(actor: Person, index: int) -> void:
-	var light := 1.0 - smoothstep(45.0, 250.0, (actor.position - Vector2(0,86)).distance_to(lamp))
+	var source := lamp
+	var chest := actor.position - Vector2(0,86)
+	if _trip.place == Trip.Place.MOTEL and chest.distance_to(STOVE * factor) < chest.distance_to(source):
+		source = STOVE * factor
+	var light := 1.0 - smoothstep(45.0, 250.0, chest.distance_to(source))
 	var grade := Color("#a7b4c9") if outside else Color("#a3a4ad")
-	actor.illuminate(lamp, grade.lerp(Color("#edbe91"), light))
+	actor.illuminate(source, grade.lerp(Color("#edbe91"), light))
 	# The two poses at heel strike drive both the crunch and the trail.
 	if actor.walk_frame < 0 or actor.walk_frame >= 32:
 		if actor.walk_frame < 0:
@@ -195,6 +223,14 @@ func _draw_weather() -> void:
 	var t := _clock
 	var flame := .085 + .016 * sin(t * 8.1) + .011 * sin(t * 13.9)
 	_wind_layer.draw_texture_rect(_glow, Rect2(lamp - Vector2(106,94), Vector2(212,188)), false, Color(1,.57,.21,flame))
+	if _trip.place == Trip.Place.MOTEL:
+		_wind_layer.draw_texture_rect(_glow, Rect2(STOVE*factor - Vector2(153,120), Vector2(306,240)), false, Color(1,.41,.12,flame*1.5))
+		for i in 63:
+			var pane := 512 + (i % 3) * 170
+			var point := Vector2(pane + fposmod(i*17-t*21,114), 26+fposmod(i*59+t*(24+i%19),216))
+			_wind_layer.draw_line(point*factor, (point+Vector2(1,-2))*factor, Color(.85,.91,1,.32),1.2,true)
+		if _trip.day == 5:
+			_wind_layer.draw_texture_rect(_glow, Rect2(20,-490,1400,1510),false,Color(.69,.82,1,.24))
 	if _trip.place == Trip.Place.FLAT:
 		# Snow is visible through the two panes, not across the furniture.
 		for i in 54:

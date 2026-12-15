@@ -1,14 +1,16 @@
 extends Node
 
 # Every location can be the first one mounted after a cold start from a save.
-# The shared snow footsteps ship with the player.
+# The shared snow and parquet footsteps ship with the player.
 const PACKS := {
 	"court": ["art/courtyard.png"],
 	"shop": ["art/pharmacy.png", "art/nina.png", "sound/step.wav", "sound/knock.wav"],
 	"night": ["art/night.png"],
 	"tracks": ["art/tracks.png", "art/booth.png", "art/night_tracks.png"],
 	"district": ["art/district.png", "art/strangers.png", "sound/hinge.wav"],
-	"flat": ["art/flat.png", "art/third_night.png", "sound/parquet.wav", "sound/radiator.wav"],
+	"flat": ["art/flat.png", "art/third_night.png", "sound/radiator.wav"],
+	"convoy": ["art/convoy.png", "art/manifest.png"],
+	"motel": ["art/motel.png", "art/keeper.png", "art/night_motel.png"],
 }
 var _mounted := {}
 

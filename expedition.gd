@@ -2,9 +2,10 @@ extends RefCounted
 
 # Story choices and observations persist across doors and overnight stops.
 # Location IDs are persisted. Only append new values.
-enum Place { BUNKER, COURT, SHOP, TRACKS, DISTRICT, FLAT }
-const PACK_KEYS := ["", "court", "shop", "tracks", "district", "flat"]
+enum Place { BUNKER, COURT, SHOP, TRACKS, DISTRICT, FLAT, CONVOY, MOTEL }
+const PACK_KEYS := ["", "court", "shop", "tracks", "district", "flat", "convoy", "motel"]
 const DayThree = preload("res://day_three.gd")
+const DayFour = preload("res://day_four.gd")
 const COURT_SCALE := 1.32
 const SHOP_SCALE := 1.04
 const TRACKS_SCALE := 1.25
@@ -43,6 +44,10 @@ var day := 1
 func scale_factor() -> float:
 	if place == Place.BUNKER:
 		return 1.0
+	if place == Place.CONVOY:
+		return DayFour.CONVOY_SCALE
+	if place == Place.MOTEL:
+		return DayFour.MOTEL_SCALE
 	if place == Place.DISTRICT:
 		return DayThree.DISTRICT_SCALE
 	if place == Place.FLAT:
@@ -69,6 +74,8 @@ func blizzard() -> bool:
 
 
 func objective() -> String:
+	if place in [Place.CONVOY, Place.MOTEL]:
+		return DayFour.objective(notes, place == Place.MOTEL)
 	if day >= 3:
 		if place == Place.TRACKS:
 			return "Идите за остановку влево, к домам"
@@ -109,6 +116,8 @@ func objective() -> String:
 
 
 func targets(companion: Vector2) -> Dictionary:
+	if place in [Place.CONVOY, Place.MOTEL]:
+		return DayFour.targets(notes, place == Place.MOTEL, companion)
 	if place in [Place.DISTRICT, Place.FLAT]:
 		return DayThree.targets(notes, place == Place.FLAT, companion)
 	var names := [&"home", &"stairs", &"bench", &"prints", &"front", &"side", &"car"] if place == Place.COURT else [
@@ -161,6 +170,15 @@ func _enter(through: StringName, knock: bool) -> Dictionary:
 
 
 func interact(id: StringName) -> Dictionary:
+	if place == Place.FLAT and day == 4:
+		if id == &"peephole":
+			return DayFour.leave_flat(notes)
+		if id == &"ring_road":
+			return {"travel": Place.CONVOY, "via": id}
+	if place in [Place.CONVOY, Place.MOTEL]:
+		if place == Place.CONVOY and id == &"sign" and notes.has(&"transfer"):
+			return {"travel": Place.MOTEL, "via": id}
+		return DayFour.interact(id, notes, place == Place.MOTEL)
 	if place == Place.TRACKS and day == 3 and id == &"homes":
 		return {"travel": Place.DISTRICT, "via": id}
 	if place in [Place.DISTRICT, Place.FLAT]:

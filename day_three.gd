@@ -36,7 +36,7 @@ const AREAS := {
 
 static func objective(notes: Dictionary, indoors: bool) -> String:
 	if notes.has(&"fourth"):
-		return "День 4   ·   Продолжение следует"
+		return "К двери справа, на окружную"
 	if indoors:
 		if not notes.has(&"pantry"):
 			return "Проверьте кухню слева"
@@ -56,6 +56,8 @@ static func targets(notes: Dictionary, indoors: bool, companion: Vector2) -> Dic
 	var result := {&"iryna": [companion, "Поговорить с Ириной"]}
 	for id in positions:
 		var text: String = positions[id][1]
+		if id == &"peephole" and notes.has(&"fourth"):
+			text = "Выйти из квартиры"
 		if id == &"van" and notes.has(id):
 			text = "Оглянуться"
 		if id == &"sofa" and notes.has_all([&"pantry", &"answer"]) and not notes.has(&"fourth"):
