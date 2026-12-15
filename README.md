@@ -1,8 +1,8 @@
 # После тишины · After the Silence
 
-Исследовательская 2D-игра о двух людях, выходящих из убежища под Харьковом через год после ядерной войны. Основной выпуск планируется в браузере на компьютере и телефоне. Закрытая версия 16 доходит до утра в квартире. В этой ветке продолжается первая глава до ночёвки в придорожной гостинице.
+Исследовательская 2D-игра о двух людях, выходящих из убежища под Харьковом через год после ядерной войны. Основной выпуск планируется в браузере на компьютере и телефоне. В исходниках доступны четыре дня первой главы, от бункера до ночёвки в придорожной гостинице. На момент проверки четвёртого дня на закрытом сайте оставалась версия 16, которая заканчивается утром в квартире.
 
-[Открыть закрытую браузерную сборку](https://after-the-silence-bunker.nicejewel512.chatgpt.site) · [Третий день в игре](https://after-the-silence-bunker.nicejewel512.chatgpt.site/third-day.mp4) · [Видео меню и сохранения](https://after-the-silence-bunker.nicejewel512.chatgpt.site/story.mp4)
+[Открыть закрытую браузерную сборку](https://after-the-silence-bunker.nicejewel512.chatgpt.site) · [Кадры четвёртого дня](.github/day-four/README.md) · [Третий день в игре](https://after-the-silence-bunker.nicejewel512.chatgpt.site/third-day.mp4) · [Видео меню и сохранения](https://after-the-silence-bunker.nicejewel512.chatgpt.site/story.mp4)
 
 Архивные записи со старым интерфейсом · [Первая вылазка](https://after-the-silence-bunker.nicejewel512.chatgpt.site/first-snow.mp4) · [Ночёвка и второй день](https://after-the-silence-bunker.nicejewel512.chatgpt.site/day-two.mp4)
 
