@@ -9,10 +9,11 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 paint = texture(TEXTURE, UV);
-	// Filter the fine grain in the cloth in source texels. A full-resolution
-	// portrait already samples the smaller mip levels at gameplay distances.
-	if (TEXTURE_PIXEL_SIZE.x > 0.002) {
+	// The heads share a large atlas. Retain eye detail on a small screen
+	// while still using mipmaps when the camera pulls back.
+	bool body = TEXTURE_PIXEL_SIZE.x > 0.002;
+	vec4 paint = texture(TEXTURE, UV, body ? 0.0 : -0.6);
+	if (body) {
 		vec2 d = TEXTURE_PIXEL_SIZE * 0.56;
 		vec4 around = 0.25 * (texture(TEXTURE, UV + d) + texture(TEXTURE, UV - d)
 			+ texture(TEXTURE, UV + vec2(d.x, -d.y)) + texture(TEXTURE, UV + vec2(-d.x, d.y)));

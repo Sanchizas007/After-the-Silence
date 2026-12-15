@@ -4,13 +4,14 @@ const WorldScale = preload("res://world_scale.gd")
 enum Compass { NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST, NORTHWEST }
 
 const HeadPivots = preload("res://art/head_pivots.gd")
-const PORTRAITS := preload("res://art/portraits.png")
+const FACES := preload("res://art/faces.png")
+const REAR_VIEWS := preload("res://art/portraits.png")
 # Frontal through rear. The reverse profiles use the same painted features
 # on a separately rendered body, with the braid on its original shoulder.
 const FACE_RECTS := [
-	Rect2(83,4,252,374), Rect2(478,3,268,371), Rect2(842,4,312,360),
+	Rect2(101,2,334,505), Rect2(563,2,372,504), Rect2(1055,5,425,488),
 	Rect2(1247,6,301,352), Rect2(1665,6,262,345),
-	Rect2(83,402,253,364), Rect2(475,403,264,359), Rect2(839,404,296,348),
+	Rect2(95,508,353,492), Rect2(555,506,379,480), Rect2(1034,511,433,466),
 	Rect2(1247,404,291,337), Rect2(1666,404,261,335)
 ]
 # Offsets from the Blender head joint in world pixels, before camera zoom.
@@ -251,5 +252,6 @@ func _draw() -> void:
 	var face := head_rect()
 	if walk_direction > Compass.SOUTH:
 		face.size.x *= -1
-	var view := absi(walk_direction - Compass.SOUTH) + int(iryna) * 5
-	draw_texture_rect_region(PORTRAITS, face, FACE_RECTS[view], ambient_grade)
+	var angle := absi(walk_direction - Compass.SOUTH)
+	var sheet := FACES if angle <= 2 else REAR_VIEWS
+	draw_texture_rect_region(sheet, face, FACE_RECTS[angle + int(iryna) * 5], ambient_grade)
