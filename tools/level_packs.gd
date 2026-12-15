@@ -28,8 +28,19 @@ func _initialize() -> void:
 	var shell := FileAccess.get_file_as_string(DIR + "index.html")
 	if not shell.contains("__LEVEL_MANIFEST__"):
 		return _fail("Missing manifest in Web shell")
+	if not shell.contains("__WEB_EN__"):
+		return _fail("Missing Web localization placeholder")
+	# Use the same translation catalog for Godot and the pre-engine UI.
+	var catalog := load("res://locale/en.po") as Translation
+	var web := {}
+	for key in catalog.get_message_list():
+		if shell.contains(key):
+			web[key] = catalog.get_message(key)
+	if not web.has("Загрузка игры"):
+		return _fail("English Web text missing")
 	var html := FileAccess.open(DIR + "index.html", FileAccess.WRITE)
-	html.store_string(shell.replace("__LEVEL_MANIFEST__", JSON.stringify(manifest)))
+	shell = shell.replace("__LEVEL_MANIFEST__", JSON.stringify(manifest))
+	html.store_string(shell.replace("__WEB_EN__", JSON.stringify(web).replace("<", "\\u003c")))
 	html.close()
 	quit()
 

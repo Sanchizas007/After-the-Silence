@@ -350,7 +350,7 @@ func _update_prompt() -> void:
 	_prompt_panel.visible = _target != &""
 	_touch.action_available = _dialogue.visible or _prompt_panel.visible
 	if _prompt_panel.visible:
-		var caption: String = targets[_target][1] if _touch.visible else "E   " + targets[_target][1]
+		var caption := ("" if _touch.visible else "E   ") + tr(targets[_target][1])
 		if _prompt.text != caption:
 			_prompt.text = caption
 			_prompt_panel.reset_size()
@@ -394,10 +394,10 @@ func _interact() -> void:
 				if trip.notes.has(&"supplies"):
 					_show_lines("Максим", ["Пусто. Даже соль высыпали."])
 				else:
-					var count := "Две банки на двоих." if trip.notes.has(&"food") else "Осталось три банки."
+					var count := "Две банки на двоих. Дальше что?" if trip.notes.has(&"food") else "Осталось три банки. Дальше что?"
 					trip.notes[&"supplies"] = "Забрали последние консервы. Даже если экономить, надолго не хватит."
 					art.cans_remaining = 0
-					_show_lines("Ирина", [count + " Дальше что?", "Максим: Забираю всё. Если останемся, через пару дней выйти уже сил не хватит."])
+					_show_lines("Ирина", [count, "Максим: Забираю всё. Если останемся, через пару дней выйти уже сил не хватит."])
 			elif art.cans_remaining == 3:
 				art.cans_remaining = 2
 				trip.notes[&"shelf"] = "Взяли одну банку на дорогу. Две оставили дома."
@@ -429,10 +429,10 @@ func _interact() -> void:
 		&"hatch":
 			if trip.day == 2:
 				if not trip.notes.has_all([&"route", &"supplies", &"photos"]):
-					var reminder := "Сначала сверим дорогу по карте."
+					var reminder := "Подожди. Сначала сверим дорогу по карте."
 					if trip.notes.has(&"route"):
-						reminder = "С полки надо забрать еду." if not trip.notes.has(&"supplies") else "Фотографии. Чуть не забыла."
-					_show_lines("Ирина", ["Подожди. " + reminder])
+						reminder = "Подожди. С полки надо забрать еду." if not trip.notes.has(&"supplies") else "Подожди. Фотографии. Чуть не забыла."
+					_show_lines("Ирина", [reminder])
 				else:
 					_show_lines("", ["Максим: Я всё думаю, кто этот свет увидит, если мы его оставим.", "Ирина: Никто, Макс. Гаси. Я закрою люк снаружи.", "Дальше они пойдут на запад. Вернуться в бункер уже не получится."], {"Погасить лампы и уйти": &"leave", "Ещё побыть здесь": &"cancel"})
 			else:
@@ -463,6 +463,21 @@ func _show_lines(speaker: String, lines: Array, options := {}, portrait := false
 	_scene_title = speaker
 	_dialogue.show()
 	_refresh_dialogue()
+
+
+# Keep the Russian source in snapshots. Godot translates the visible controls.
+# Rebuild labels containing numbers and preserve the active answer and scroll.
+func refresh_language() -> void:
+	if _dialogue.visible:
+		var selected := _journey._selected
+		_refresh_dialogue()
+		if _journey.choosing():
+			_journey.cycle(selected)
+	if _journey.journal.visible:
+		var scroll := _journey._scroll.scroll_vertical
+		_journey.open_journal(trip.notes, _objective.text)
+		_journey._scroll.set_deferred("scroll_vertical", scroll)
+	_update_prompt()
 
 
 func _refresh_dialogue() -> void:

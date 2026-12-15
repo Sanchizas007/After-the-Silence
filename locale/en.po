@@ -1,0 +1,2450 @@
+# After the Silence. Russian source text is also the key in legacy saves.
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: main.gd
+msgid "Меню"
+msgstr "Menu"
+
+#: main.gd
+msgid "Х А Р Ь К О В     /     З И М А   2 0 3 0"
+msgstr "K H A R K I V     /     W I N T E R   2 0 3 0"
+
+#: main.gd
+msgid "ПОСЛЕ\nТИШИНЫ"
+msgstr "AFTER THE\nSILENCE"
+
+#: main.gd
+msgid "П О С Л Е   Т И Ш И Н Ы"
+msgstr "A F T E R   T H E   S I L E N C E"
+
+#: main.gd
+msgid "Пауза"
+msgstr "Paused"
+
+#: main.gd
+msgid "День %d    /    %s"
+msgstr "Day %d    /    %s"
+
+#: main.gd
+msgid "Продолжить"
+msgstr "Continue"
+
+#: main.gd
+msgid "Сохранить игру"
+msgstr "Save Game"
+
+#: main.gd
+msgid "Загрузить игру"
+msgstr "Load Game"
+
+#: main.gd
+msgid "Настройки"
+msgstr "Settings"
+
+#: main.gd
+msgid "В главное меню"
+msgstr "Main Menu"
+
+#: main.gd
+msgid "Глава I    /    Люк"
+msgstr "Chapter I    /    The Hatch"
+
+#: main.gd
+msgid "Новая игра"
+msgstr "New Game"
+
+#: main.gd
+msgid "Начать заново?"
+msgstr "Start over?"
+
+#: main.gd
+msgid "В начале новой истории обновится автосохранение."
+msgstr "Starting a new story will replace your autosave."
+
+#: main.gd
+msgid "Три ручных слота останутся на месте."
+msgstr "Your three manual save slots will stay intact."
+
+#: main.gd
+msgid "Начать новую игру"
+msgstr "Start New Game"
+
+#: main.gd
+msgid "Назад"
+msgstr "Back"
+
+#: main.gd
+msgid "Не удалось сохранить игру. Проверьте место на устройстве."
+msgstr "Couldn’t save your game. Check the free space on your device."
+
+#: main.gd
+msgid "Не удалось записать автосохранение. Проверьте свободное место."
+msgstr "Autosave failed. Check your available storage."
+
+#: main.gd
+msgid "Записи хранятся в этом браузере на этом устройстве."
+msgstr "Saves are stored in this browser on this device."
+
+#: main.gd
+msgid "Этот браузер не дал доступ к хранилищу. Записи могут исчезнуть при закрытии вкладки."
+msgstr "This browser has limited storage access. Closing the tab may erase your saves."
+
+#: main.gd
+msgid "Авто"
+msgstr "Auto"
+
+#: main.gd
+msgid "Свободно"
+msgstr "Empty"
+
+#: main.gd
+msgid "День %d   ·   %s      %s"
+msgstr "Day %d   ·   %s      %s"
+
+#: main.gd
+msgid "Загрузить запись?"
+msgstr "Load this save?"
+
+#: main.gd
+msgid "Несохранённый прогресс будет потерян."
+msgstr "Any unsaved progress will be lost."
+
+#: main.gd
+msgid "Загрузить"
+msgstr "Load"
+
+#: main.gd
+msgid "Отмена"
+msgstr "Cancel"
+
+#: main.gd
+msgid "Перезаписать слот 0%d?"
+msgstr "Overwrite slot 0%d?"
+
+#: main.gd
+msgid "Перезаписать"
+msgstr "Overwrite"
+
+#: main.gd
+msgid "Игра сохранена   ·   Слот 0%d"
+msgstr "Game saved   ·   Slot 0%d"
+
+#: main.gd
+msgid "Не удалось сохранить. Проверьте свободное место и доступ к данным сайта."
+msgstr "Couldn’t save. Check available storage and site data permissions."
+
+#: main.gd
+msgid "Коснитесь предмета, чтобы подойти и осмотреть его."
+msgstr "Tap an object to walk over and examine it."
+
+#: main.gd
+msgid "Можно идти стиком или клавишами WASD."
+msgstr "Use the stick or WASD to move."
+
+#: main.gd
+msgid "E — действие      J — тетрадь      Esc — меню"
+msgstr "E — Interact      J — Notebook      Esc — Menu"
+
+#: main.gd
+msgid "Настройки применены до закрытия игры."
+msgstr "These settings will last until you close the game."
+
+#: main.gd
+msgid "Звук     Выключен"
+msgstr "Sound     Off"
+
+#: main.gd
+msgid "Звук     Включён"
+msgstr "Sound     On"
+
+#: main.gd
+msgid "Текст диалогов     Крупный"
+msgstr "Dialogue text     Large"
+
+#: main.gd
+msgid "Текст диалогов     Обычный"
+msgstr "Dialogue text     Standard"
+
+#: main.gd
+msgid "Язык     Русский"
+msgstr "Language     English"
+
+#: checkpoint.gd
+msgid "Бункер"
+msgstr "Bunker"
+
+#: checkpoint.gd
+msgid "Двор"
+msgstr "Courtyard"
+
+#: checkpoint.gd
+msgid "Аптека"
+msgstr "Pharmacy"
+
+#: checkpoint.gd
+msgid "Трамвайные пути"
+msgstr "Tram Tracks"
+
+#: checkpoint.gd
+msgid "Жилой квартал"
+msgstr "Residential District"
+
+#: checkpoint.gd
+msgid "Квартира"
+msgstr "Apartment"
+
+#: checkpoint.gd
+msgid "Колонна"
+msgstr "Convoy"
+
+#: checkpoint.gd
+msgid "Гостиница"
+msgstr "Roadside Inn"
+
+#: checkpoint.gd
+msgid "Ирина показала дорогу к аптеке на схеме эвакуации."
+msgstr "Iryna showed me the way to the pharmacy on the evacuation map."
+
+#: checkpoint.gd
+msgid "Взяли одну банку с полки."
+msgstr "Took one can from the shelf."
+
+#: checkpoint.gd
+msgid "Взяли бутылку воды из аптеки."
+msgstr "Took a bottle of water from the pharmacy."
+
+#: checkpoint.gd
+msgid "Первая вылазка"
+msgstr "First Trip Outside"
+
+#: journey_ui.gd
+msgid "Тетрадь"
+msgstr "Notebook"
+
+#: journey_ui.gd
+msgid "J   Тетрадь"
+msgstr "J   Notebook"
+
+#: journey_ui.gd
+msgid "Тетрадь Ирины"
+msgstr "Iryna’s Notebook"
+
+#: journey_ui.gd
+msgid "Закрыть"
+msgstr "Close"
+
+#: journey_ui.gd
+msgid "Повторить"
+msgstr "Retry"
+
+#: journey_ui.gd
+msgid "ХАРЬКОВ    /    ЗИМА 2030    /    ДЕНЬ %d"
+msgstr "KHARKIV    /    WINTER 2030    /    DAY %d"
+
+#: journey_ui.gd
+msgid "✓   Первая вылазка"
+msgstr "✓   First Trip Outside"
+
+#: journey_ui.gd
+msgid "✓   Вагон 3072"
+msgstr "✓   Tram 3072"
+
+#: journey_ui.gd
+msgid "✓   Восьмой подъезд"
+msgstr "✓   Entrance Eight"
+
+#: journey_ui.gd
+msgid "✓   Номер шесть"
+msgstr "✓   Room Six"
+
+#: journey_ui.gd
+msgid "Не удалось загрузить локацию. Проверьте соединение."
+msgstr "Couldn’t load this area. Check your connection."
+
+#: journey_ui.gd
+msgid "День %d"
+msgstr "Day %d"
+
+#: journey_ui.gd
+msgid "К утру ветер стих. Впервые за год им обоим снилась улица."
+msgstr "The wind died down by dawn. For the first time in a year, they both dreamed of the street."
+
+#: journey_ui.gd
+msgid "Под утро Ирина уснула. Максим ещё долго считал удары ветки о стекло."
+msgstr "Iryna fell asleep near dawn. Maxim stayed up counting the taps of a branch against the glass."
+
+#: journey_ui.gd
+msgid "Перед сном Ирина попросила его вспомнить, какой звук раньше будил их по утрам."
+msgstr "Before bed, Iryna asked him to remember the sound that used to wake them up."
+
+#: journey_ui.gd
+msgid "Ирина впервые за год написала в тетради, где их самих можно найти."
+msgstr "For the first time in a year, Iryna wrote down where someone could find them."
+
+#: journey_ui.gd
+msgid "День 2   ·   Трамвайные пути"
+msgstr "Day 2   ·   The Tram Tracks"
+
+#: journey_ui.gd
+msgid "День 3   ·   На рассвете"
+msgstr "Day 3   ·   At Dawn"
+
+#: journey_ui.gd
+msgid "День 4   ·   У окна"
+msgstr "Day 4   ·   At the Window"
+
+#: journey_ui.gd
+msgid "Конец главы I   ·   Люк"
+msgstr "End of Chapter I   ·   The Hatch"
+
+#: level_stream.gd
+msgid "Загрузка…"
+msgstr "Loading…"
+
+#: level_stream.gd
+msgid "Загрузка   %d %%"
+msgstr "Loading   %d%%"
+
+#: level_stream.gd
+msgid "Загружено   %d КБ"
+msgstr "Downloaded   %d KB"
+
+#: bunker.gd
+msgid "Осмотреть карту"
+msgstr "Examine the map"
+
+#: bunker.gd
+msgid "Взять консервы"
+msgstr "Take a can"
+
+#: bunker.gd
+msgid "Осмотреть полку"
+msgstr "Check the shelf"
+
+#: bunker.gd
+msgid "Осмотреть телефон"
+msgstr "Examine the phone"
+
+#: bunker.gd
+msgid "Поговорить с Ириной"
+msgstr "Talk to Iryna"
+
+#: bunker.gd
+msgid "Лечь спать"
+msgstr "Go to sleep"
+
+#: bunker.gd
+msgid "Сверить маршрут"
+msgstr "Check the route"
+
+#: bunker.gd
+msgid "Проверить запасы"
+msgstr "Check supplies"
+
+#: bunker.gd
+msgid "Осмотреть фотографии"
+msgstr "Look at the photos"
+
+#: bunker.gd
+msgid "Снять фотографии"
+msgstr "Take down the photos"
+
+#: bunker.gd
+msgid "Попрощаться с домом"
+msgstr "Say goodbye to home"
+
+#: bunker.gd
+msgid "Открыть люк"
+msgstr "Open the hatch"
+
+#: bunker.gd
+msgid "Первая вылазка завершена"
+msgstr "First trip complete"
+
+#: bunker.gd
+msgid "Я проверю засов. Ложимся? Утром надо выйти, пока не поднялся ветер."
+msgstr "I’ll check the bolt. Ready for bed? We should leave before the wind picks up in the morning."
+
+#: bunker.gd
+msgid "Спать до утра"
+msgstr "Sleep until morning"
+
+#: bunker.gd
+msgid "Ещё нет"
+msgstr "Not yet"
+
+#: bunker.gd
+msgid "От перехода справа за аптекой выходим к трамвайной остановке. Здесь собирали пациентов перед рейсом на запад."
+msgstr "The crossing to the right of the pharmacy leads to the tram stop. That’s where the patients gathered for the trip west."
+
+#: bunker.gd
+msgid "Нина говорила про трамвайные пути. Вот они. На этой остановке мы собирали больных."
+msgstr "Nina mentioned the tram tracks. Here they are. This is the stop where we brought the patients."
+
+#: bunker.gd
+msgid "Я вспомнила. Первую машину отправили от трамвайной остановки. Вот, смотри."
+msgstr "I remember now. The first van left from the tram stop. Here, look."
+
+#: bunker.gd
+msgid "Карта"
+msgstr "Map"
+
+#: bunker.gd
+msgid "Перейдём дорогу справа от аптеки. Если задует, держимся вместе."
+msgstr "We’ll cross the road to the right of the pharmacy. If the wind picks up, we stick together."
+
+#: bunker.gd
+msgid "На схеме нашли аптеку за соседним двором."
+msgstr "Found the pharmacy on the map, just past the next courtyard."
+
+#: bunker.gd
+msgid "Ирина"
+msgstr "Iryna"
+
+#: bunker.gd
+msgid "Обвела аптеку. До неё один двор. Оставь карту здесь, а то размокнет."
+msgstr "I circled the pharmacy. Just one courtyard over. Leave the map here or it’ll get soaked."
+
+#: bunker.gd
+msgid "Максим"
+msgstr "Maxim"
+
+#: bunker.gd
+msgid "Пусто. Даже соль высыпали."
+msgstr "Empty. We even shook out the last of the salt."
+
+#: bunker.gd
+msgid "Забрали последние консервы. Даже если экономить, надолго не хватит."
+msgstr "Packed the last of the canned food. Even if we ration it, it won’t last long."
+
+#: bunker.gd
+msgid "Забираю всё. Если останемся, через пару дней выйти уже сил не хватит."
+msgstr "I’m taking it all. A couple more days here and we won’t have the strength to leave."
+
+#: bunker.gd
+msgid "Взяли одну банку на дорогу. Две оставили дома."
+msgstr "Took one can for the road. Left two at home."
+
+#: bunker.gd
+msgid "Одну банку возьмём. Две оставим здесь."
+msgstr "We’ll take one can. Leave two here."
+
+#: bunker.gd
+msgid "Эти две оставим до утра."
+msgstr "We’ll keep these two for the morning."
+
+#: bunker.gd
+msgid "Здесь на стене остались светлые прямоугольники."
+msgstr "Just pale rectangles on the wall now."
+
+#: bunker.gd
+msgid "Сняли полоску фотографий. Ира спрятала её между страниц тетради."
+msgstr "Took down the photo strip. Ira tucked it between the pages of her notebook."
+
+#: bunker.gd
+msgid "На стене"
+msgstr "On the wall"
+
+#: bunker.gd
+msgid "Смотри, на третьей ты уже смеёшься. А я ещё не поняла, что автомат нас снимает."
+msgstr "Look, by the third one you’re already laughing. I still hadn’t realized the booth was taking pictures."
+
+#: bunker.gd
+msgid "Возьми все четыре."
+msgstr "Take all four."
+
+#: bunker.gd
+msgid "Вложу в тетрадь. Рамку оставим."
+msgstr "I’ll put them in my notebook. We can leave the frame."
+
+#: bunker.gd
+msgid "Телефон Ирины"
+msgstr "Iryna’s phone"
+
+#: bunker.gd
+msgid "Экран так и не загорелся. На чехле остался пропуск в больницу."
+msgstr "The screen stays dark. Her hospital ID is still tucked into the case."
+
+#: bunker.gd
+msgid "На столе осталась схема. Вчера я не могла вспомнить, откуда отправились машины. Пойдём покажу."
+msgstr "The map’s on the table. Yesterday I couldn’t remember where the vans left from. Come on, I’ll show you."
+
+#: bunker.gd
+msgid "Проверь полку. Сколько там ещё осталось?"
+msgstr "Check the shelf. How much do we have left?"
+
+#: bunker.gd
+msgid "Давай снимем со стены наши фотографии."
+msgstr "Let’s take our photos down."
+
+#: bunker.gd
+msgid "Всё. Больше здесь ничего нашего. Пойдём к люку."
+msgstr "That’s it. Nothing of ours left here. Let’s go to the hatch."
+
+#: bunker.gd
+msgid "С утра проверим трамвайные пути. А пока дай мне немного посидеть у лампы."
+msgstr "We’ll check the tram tracks in the morning. For now, just let me sit by the lamp a while."
+
+#: bunker.gd
+msgid "Можно я ещё немного посижу у лампы? Хочу вспомнить имена тех, кто уехал в последней машине."
+msgstr "Can I sit by the lamp a little longer? I’m trying to remember the names of the people in the last van."
+
+#: bunker.gd
+msgid "Я рядом. Пойдём."
+msgstr "I’m right here. Let’s go."
+
+#: bunker.gd
+msgid "До сумерек вернёмся."
+msgstr "We’ll be back before dark."
+
+#: bunker.gd
+msgid "Если дорогу заметёт?"
+msgstr "What if the road gets snowed in?"
+
+#: bunker.gd
+msgid "Тогда переждём. Вместе."
+msgstr "Then we wait it out. Together."
+
+#: bunker.gd
+msgid "Я всё думаю, кто этот свет увидит, если мы его оставим."
+msgstr "I keep wondering who’d see this light if we left it on."
+
+#: bunker.gd
+msgid "Никто, Макс. Гаси. Я закрою люк снаружи."
+msgstr "Nobody, Max. Put it out. I’ll shut the hatch from outside."
+
+#: bunker.gd
+msgid "Дальше они пойдут на запад. Вернуться в бункер уже не получится."
+msgstr "They’ll head west from here. Once they leave, they can’t return to the bunker."
+
+#: bunker.gd
+msgid "Погасить лампы и уйти"
+msgstr "Put out the lamps and leave"
+
+#: bunker.gd
+msgid "Ещё побыть здесь"
+msgstr "Stay a little longer"
+
+#: bunker.gd
+msgid "Поднимитесь на поверхность"
+msgstr "Climb to the surface"
+
+#: bunker.gd
+msgid "Нина"
+msgstr "Nina"
+
+#: bunker.gd
+msgid "Дежурная"
+msgstr "Innkeeper"
+
+#: bunker.gd
+msgid "Далее"
+msgstr "Next"
+
+#: bunker.gd
+msgid "Бункер   ·   Ночь"
+msgstr "Bunker   ·   Night"
+
+#: bunker.gd
+msgid "Диспетчерская   ·   Ночь"
+msgstr "Dispatch Office   ·   Night"
+
+#: bunker.gd
+msgid "Восьмой подъезд   ·   Ночь"
+msgstr "Entrance Eight   ·   Night"
+
+#: bunker.gd
+msgid "Номер шесть   ·   Ночь"
+msgstr "Room Six   ·   Night"
+
+#: bunker.gd
+msgid "Выйдите из укрытия"
+msgstr "Leave the shelter"
+
+#: bunker.gd
+msgid "Клик   Идти или осмотреть      WASD   Движение      E   Действие"
+msgstr "Click   Walk or examine      WASD   Move      E   Interact"
+
+#: bunker.gd
+msgid "Харьков   ·   Первый снег"
+msgstr "Kharkiv   ·   First Snow"
+
+#: bunker.gd
+msgid "День 4   ·   За окружной"
+msgstr "Day 4   ·   Beyond the Ring Road"
+
+#: bunker.gd
+msgid "Придорожная гостиница   ·   Сумерки"
+msgstr "Roadside Inn   ·   Dusk"
+
+#: bunker.gd
+msgid "День 3   ·   Восьмой подъезд"
+msgstr "Day 3   ·   Entrance Eight"
+
+#: bunker.gd
+msgid "Третий этаж   ·   В сумерках"
+msgstr "Third Floor   ·   Dusk"
+
+#: bunker.gd
+msgid "Аптека   ·   Служебный вход"
+msgstr "Pharmacy   ·   Service Entrance"
+
+#: bunker.gd
+msgid "Аптека   ·   Главный вход"
+msgstr "Pharmacy   ·   Main Entrance"
+
+#: bunker.gd
+msgid "Бункер   ·   До сумерек"
+msgstr "Bunker   ·   Before Dark"
+
+#: bunker.gd
+msgid "Бункер   ·   День 2"
+msgstr "Bunker   ·   Day 2"
+
+#: bunker.gd
+msgid "День 2   ·   Вагон 3072"
+msgstr "Day 2   ·   Tram 3072"
+
+#: bunker.gd
+msgid "Харьков   ·   Утро"
+msgstr "Kharkiv   ·   Morning"
+
+#: bunker.gd
+msgid "Двор   ·   Метель"
+msgstr "Courtyard   ·   Blizzard"
+
+#: bunker.gd
+msgid "Первый раз на улице за год. На крыльце аптеки горит фонарь. Вернуться надо до сумерек."
+msgstr "First time outside in a year. A lantern is burning on the pharmacy steps. We have to get back before dark."
+
+#: bunker.gd
+msgid "Под аркой, которую Максим узнал на снимке, снег едва доходит до щиколоток."
+msgstr "Under the arch Maxim recognized from the photo, the snow barely reaches their ankles."
+
+#: bunker.gd
+msgid "До полудня пришлось идти вдоль ограды. Только у самой насыпи нашёлся проход."
+msgstr "They follow the fence until noon. They finally find a way through at the foot of the embankment."
+
+#: bunker.gd
+msgid "Вышли за город. Целая колонна стоит на обочине. У первой машины горит фонарь."
+msgstr "Made it out of the city. A whole convoy sits on the shoulder. A lantern burns by the first vehicle."
+
+#: bunker.gd
+msgid "За окружной"
+msgstr "Beyond the ring road"
+
+#: bunker.gd
+msgid "Дальше до самого поворота тянется цепочка занесённых машин. Ирина останавливается у первой."
+msgstr "A line of snowbound vehicles stretches all the way to the bend. Iryna stops at the first one."
+
+#: bunker.gd
+msgid "Вот на таких у нас возили больных. У водителя всегда была папка под сиденьем."
+msgstr "These are the ones we used for patients. The driver always kept a folder under the seat."
+
+#: bunker.gd
+msgid "За поворотом нашли гостиницу. В холле тепло. Здесь до сих пор дежурят."
+msgstr "Found an inn around the bend. The lobby is warm. Someone still works the desk."
+
+#: bunker.gd
+msgid "Из подсобки"
+msgstr "From the back room"
+
+#: bunker.gd
+msgid "Дверь потяните на себя. А то я всю ночь улицу отапливать буду."
+msgstr "Pull that door shut, will you? Or I’ll be heating the whole street all night."
+
+#: bunker.gd
+msgid "У вас можно переночевать?"
+msgstr "Can we stay the night?"
+
+#: bunker.gd
+msgid "Документы не спрашиваю. Имя, если хотите, впишите сами. Книгу я оставила на стойке."
+msgstr "No papers needed. Put your name down if you like. I left the book on the counter."
+
+#: bunker.gd
+msgid "Поднялись на третий этаж восьмого подъезда. На двери записка для тех, кому негде ночевать."
+msgstr "Entrance eight, third floor. A note on the door for anyone who needs a place to sleep."
+
+#: bunker.gd
+msgid "Пока соседи спорят во дворе, Ирина и Максим находят квартиру, которую показала Лида."
+msgstr "While the neighbors argue in the courtyard, Iryna and Maxim find the apartment Lida pointed out."
+
+#: bunker.gd
+msgid "На третьем этаже приоткрыта одна дверь. Из щели тянет воском."
+msgstr "On the third floor, one door stands ajar. There’s a faint smell of candle wax."
+
+#: bunker.gd
+msgid "На двери"
+msgstr "On the door"
+
+#: bunker.gd
+msgid "«Кому ніде спати, заходьте. Двері на ніч замкніть. Ліда»."
+msgstr "“If you’ve got nowhere to sleep, come in. Lock the door at night. Lida.”"
+
+#: bunker.gd
+msgid "На столе две миски. Будто нас ждали."
+msgstr "Two bowls on the table. Almost like they were expecting us."
+
+#: bunker.gd
+msgid "До сумерек успели. Ирина обводит в тетради старую переправу. Под ней пишет первое имя. Соня Коваль."
+msgstr "They made it back before dark. Iryna circles the old crossing in her notebook. Underneath, she writes the first name. Sonya Koval."
+
+#: bunker.gd
+msgid "Ирина рисует в тетради мост и выводит рядом два имени. Нина Коваль. Соня Коваль."
+msgstr "Iryna sketches the bridge in her notebook and writes two names beside it. Nina Koval. Sonya Koval."
+
+#: bunker.gd
+msgid "До сумерек"
+msgstr "Before dark"
+
+#: bunker.gd
+msgid "Максим ставит бутылку между двумя кружками. Лёд внутри тихо трескается."
+msgstr "Maxim sets the bottle between two mugs. The ice inside cracks softly."
+
+#: bunker.gd
+msgid "Завтра пойдём на запад. Я хочу знать, доехала ли хоть одна машина."
+msgstr "Tomorrow we head west. I want to know if even one van made it through."
+
+#: bunker.gd
+msgid "Ирина опустила крышку люка. Последний свет внизу погас. Идём на запад."
+msgstr "Iryna lowered the hatch. The last light below went out. We’re heading west."
+
+#: bunker.gd
+msgid "У спуска"
+msgstr "At the hatch"
+
+#: bunker.gd
+msgid "Ирина обеими руками опускает крышку. Снизу ещё раз отзывается эхо."
+msgstr "Iryna lowers the lid with both hands. One last echo comes up from below."
+
+#: bunker.gd
+msgid "Я вчера всё думала, не забыла ли что-нибудь дома. А сейчас не знаю, где это."
+msgstr "Yesterday I kept wondering if I’d left anything at home. Now I don’t even know where that is."
+
+#: bunker.gd
+msgid "Пятая заря. Вернули ключ. Последнее утро в гостинице, за окном дорога к переправе."
+msgstr "Fifth dawn. We gave the key back. Our last morning at the inn. Outside the window, the road to the crossing."
+
+#: bunker.gd
+msgid "День 4. В первый раз за год мы спали в обычной квартире. Дальше пойдём к окружной."
+msgstr "Day 4. For the first time in a year, we slept in an ordinary apartment. Next stop, the ring road."
+
+#: bunker.gd
+msgid "День 3. Первая ночь вне бункера. За поворотом путей видны жилые дома. Нужно искать еду."
+msgstr "Day 3. First night outside the bunker. We can see apartment blocks past the bend in the tracks. We need food."
+
+#: bunker.gd
+msgid "День 2. Разделили воду. Ирина достала схему эвакуации и попросила сверить маршрут перед выходом."
+msgstr "Day 2. Split the water. Iryna took out the evacuation map and asked me to check the route before we leave."
+
+#: bunker.gd
+msgid "Про ваш вагон уже спрашивали. Я им показала, где вы написали. Плакали оба."
+msgstr "Someone’s already asked about your tram. I showed them what you wrote. Both of them cried."
+
+#: bunker.gd
+msgid "Ночью двое из города про больницу спрашивали. Я им сказала, что в книге только номер комнаты."
+msgstr "Two people from the city came by last night asking about the hospital. I told them all I had was a room number."
+
+#: bunker.gd
+msgid "В дверях брат дежурной стряхивает с чемодана снег. Уже под крышкой видны сухие уголки открыток."
+msgstr "In the doorway, the innkeeper’s brother brushes snow off the suitcase. The corners of the postcards inside are dry."
+
+#: bunker.gd
+msgid "Дежурная вешает ключ на крючок и тянется за керосином."
+msgstr "The innkeeper hangs up the key and reaches for the kerosene."
+
+#: bunker.gd
+msgid "Глава I   ·   Люк"
+msgstr "Chapter I   ·   The Hatch"
+
+#: bunker.gd
+msgid "Макс, я ночью записала наш адрес."
+msgstr "Max, I wrote down our address last night."
+
+#: bunker.gd
+msgid "Харьков?"
+msgstr "Kharkiv?"
+
+#: bunker.gd
+msgid "Нет. Шестой номер. На одну ночь у нас опять был адрес."
+msgstr "No. Room six. For one night, we had an address again."
+
+#: bunker.gd
+msgid "Утром по батарее снова стучат. На этот раз Ирина отвечает первой."
+msgstr "In the morning the knocking starts up again in the radiator. This time Iryna is the first to answer."
+
+#: bunker.gd
+msgid "Утром Максим нащупывает на подоконнике ложку. После долгой паузы кладёт её обратно."
+msgstr "In the morning Maxim feels around for the spoon on the windowsill. After a long pause, he puts it back."
+
+#: bunker.gd
+msgid "Пойдём под аркой с фотографии. За ней уже окружная."
+msgstr "Let’s take the arch from the photo. The ring road’s just past it."
+
+#: bunker.gd
+msgid "Дойдём до края квартала. Оттуда должна быть видна окружная."
+msgstr "Let’s get to the edge of the block. We should be able to see the ring road from there."
+
+#: bunker.gd
+msgid "День 4"
+msgstr "Day 4"
+
+#: bunker.gd
+msgid "Вспомнил. По утрам нас будил фургон. Внизу у магазина разгружали хлеб."
+msgstr "I remember. It was the van that woke us up. They’d unload the bread outside the shop downstairs."
+
+#: bunker.gd
+msgid "А я всё злилась на них. Хоть бы раз приехали попозже."
+msgstr "I used to get so mad at them. Couldn’t they come a little later, just once?"
+
+#: bunker.gd
+msgid "День 3"
+msgstr "Day 3"
+
+#: bunker.gd
+msgid "Со двора доносится скрип. Где-то за поворотом открывают и закрывают дверь."
+msgstr "A creak from the courtyard. Somewhere around the corner, a door swings open and shut."
+
+#: bunker.gd
+msgid "Слышал? В тех домах есть люди."
+msgstr "Hear that? There are people in those buildings."
+
+#: bunker.gd
+msgid "Сначала найдём, что поесть. А потом решим, стоит ли к ним идти."
+msgstr "Let’s find something to eat first. Then we’ll decide if we should go and see them."
+
+#: bunker.gd
+msgid "День 2"
+msgstr "Day 2"
+
+#: bunker.gd
+msgid "В кружках ещё осталась вода. У двери стоят две пары сухих ботинок."
+msgstr "There’s still water in the mugs. Two pairs of dry boots stand by the door."
+
+#: bunker.gd
+msgid "Мне всю ночь снился звонок трамвая. Я вспомнила, где была первая остановка. Давай посмотрим на карту."
+msgstr "I dreamed about that tram bell all night. I remember where the first stop was. Let’s check the map."
+
+#: bunker.gd
+msgid "Две банки на двоих. Дальше что?"
+msgstr "Two cans between us. Then what?"
+
+#: bunker.gd
+msgid "Осталось три банки. Дальше что?"
+msgstr "Three cans left. Then what?"
+
+#: bunker.gd
+msgid "Подожди. Сначала сверим дорогу по карте."
+msgstr "Wait. Let’s check the map first."
+
+#: bunker.gd
+msgid "Подожди. С полки надо забрать еду."
+msgstr "Wait. We need to get the food off the shelf."
+
+#: bunker.gd
+msgid "Подожди. Фотографии. Чуть не забыла."
+msgstr "Wait. The photos. I almost forgot."
+
+#: expedition.gd
+msgid "В жилой квартал"
+msgstr "To the residential district"
+
+#: expedition.gd
+msgid "К трамвайным путям"
+msgstr "To the tram tracks"
+
+#: expedition.gd
+msgid "Вернуться во двор"
+msgstr "Back to the courtyard"
+
+#: expedition.gd
+msgid "Прочесть листок"
+msgstr "Read the leaflet"
+
+#: expedition.gd
+msgid "Заглянуть в вагон"
+msgstr "Look inside the tram"
+
+#: expedition.gd
+msgid "Осмотреть чемодан"
+msgstr "Examine the suitcase"
+
+#: expedition.gd
+msgid "Укрыться в диспетчерской"
+msgstr "Take shelter in the dispatch office"
+
+#: expedition.gd
+msgid "Спуститься в бункер"
+msgstr "Climb down into the bunker"
+
+#: expedition.gd
+msgid "Прочесть объявление"
+msgstr "Read the notice"
+
+#: expedition.gd
+msgid "Осмотреть варежку"
+msgstr "Examine the mitten"
+
+#: expedition.gd
+msgid "Изучить следы"
+msgstr "Study the footprints"
+
+#: expedition.gd
+msgid "К фонарю"
+msgstr "Approach the lantern"
+
+#: expedition.gd
+msgid "Осмотреть посылку"
+msgstr "Examine the parcel"
+
+#: expedition.gd
+msgid "Заглянуть в машину"
+msgstr "Look inside the car"
+
+#: expedition.gd
+msgid "Прочесть журнал"
+msgstr "Read the register"
+
+#: expedition.gd
+msgid "Постучать в подсобку"
+msgstr "Knock on the back room door"
+
+#: expedition.gd
+msgid "Взять воду"
+msgstr "Take water"
+
+#: expedition.gd
+msgid "Проверить коробки"
+msgstr "Check the boxes"
+
+#: expedition.gd
+msgid "Осмотреть холодильник"
+msgstr "Check the fridge"
+
+#: expedition.gd
+msgid "Выйти во двор"
+msgstr "Go out to the courtyard"
+
+#: expedition.gd
+msgid "Выйти через боковую дверь"
+msgstr "Leave through the side door"
+
+#: expedition.gd
+msgid "Идите за остановку влево, к домам"
+msgstr "Head left past the stop to the houses"
+
+#: expedition.gd
+msgid "Заночуйте в диспетчерской"
+msgstr "Spend the night in the dispatch office"
+
+#: expedition.gd
+msgid "Сверьте маршрут на столе"
+msgstr "Check the route on the table"
+
+#: expedition.gd
+msgid "Проверьте полку с едой слева"
+msgstr "Check the food shelf on the left"
+
+#: expedition.gd
+msgid "Снимите фотографии слева от люка"
+msgstr "Take the photos to the left of the hatch"
+
+#: expedition.gd
+msgid "Поговорите у люка"
+msgstr "Talk by the hatch"
+
+#: expedition.gd
+msgid "К переходу справа от аптеки"
+msgstr "Go to the crossing right of the pharmacy"
+
+#: expedition.gd
+msgid "Выйдите во двор к переходу"
+msgstr "Head out to the crossing in the courtyard"
+
+#: expedition.gd
+msgid "Метель · В укрытие справа"
+msgstr "Blizzard · Shelter on the right"
+
+#: expedition.gd
+msgid "Осмотрите вагон"
+msgstr "Examine the tram"
+
+#: expedition.gd
+msgid "Прочтите листок на остановке"
+msgstr "Read the leaflet at the stop"
+
+#: expedition.gd
+msgid "Выйдите из аптеки"
+msgstr "Leave the pharmacy"
+
+#: expedition.gd
+msgid "Отдохните на койке справа"
+msgstr "Rest on the bunk to the right"
+
+#: expedition.gd
+msgid "К спуску внизу слева"
+msgstr "Head for the hatch at bottom left"
+
+#: expedition.gd
+msgid "Выйдите через проём внизу"
+msgstr "Leave through the opening at the bottom"
+
+#: expedition.gd
+msgid "Дойдите до аптеки"
+msgstr "Reach the pharmacy"
+
+#: expedition.gd
+msgid "Вернитесь в аптеку"
+msgstr "Return to the pharmacy"
+
+#: expedition.gd
+msgid "Прочтите журнал у кассы"
+msgstr "Read the register by the till"
+
+#: expedition.gd
+msgid "Проверьте синюю дверь справа"
+msgstr "Check the blue door on the right"
+
+#: expedition.gd
+msgid "Найдите воду у подсобки"
+msgstr "Find water by the back room"
+
+#: expedition.gd
+msgid "Зайти в диспетчерскую"
+msgstr "Enter the dispatch office"
+
+#: expedition.gd
+msgid "Проверить люк"
+msgstr "Check the hatch"
+
+#: expedition.gd
+msgid "Осмотреть запас"
+msgstr "Check the water supply"
+
+#: expedition.gd
+msgid "Войти в аптеку"
+msgstr "Enter the pharmacy"
+
+#: expedition.gd
+msgid "Служебный вход"
+msgstr "Service entrance"
+
+#: expedition.gd
+msgid "Проверить подсобку"
+msgstr "Check the back room"
+
+#: expedition.gd
+msgid "Оставить весть для Нины"
+msgstr "Leave word for Nina"
+
+#: expedition.gd
+msgid "Рассказать о варежке"
+msgstr "Tell Nina about the mitten"
+
+#: expedition.gd
+msgid "Мы постучали. За стеклом ответили двумя ударами."
+msgstr "We knocked. Two taps came back from behind the glass."
+
+#: expedition.gd
+msgid "Вошли тихо. В дальнем коридоре хлопнула дверь."
+msgstr "We slipped in quietly. A door slammed at the far end of the hall."
+
+#: expedition.gd
+msgid "Слишком далеко. Останемся у путей."
+msgstr "It’s too far. We’ll stay by the tracks."
+
+#: expedition.gd
+msgid "Заметает. Двор уже не видно. Давай к огоньку у трамвая, пока ещё различаем его."
+msgstr "It’s coming down hard. I can’t see the courtyard anymore. Let’s head for that light by the tram while we still can."
+
+#: expedition.gd
+msgid "У остановки нашли объявление об эвакуации. Санитарные машины собирали людей у вагона № 3072."
+msgstr "Found an evacuation notice at the stop. Ambulances picked people up at tram 3072."
+
+#: expedition.gd
+msgid "Под красной ниткой"
+msgstr "Under the red thread"
+
+#: expedition.gd
+msgid "Листок пришит к расписанию. «Лежачих нести к передней двери вагона 3072. Дальше на машинах»."
+msgstr "A slip of paper is stitched to the timetable. “Carry bedridden patients to the front door of tram 3072. Vans will take them from there.”"
+
+#: expedition.gd
+msgid "Я диктовала эти слова по телефону. Мне тогда сказали, что всех уже забрали."
+msgstr "I dictated those words over the phone. They told me everyone had already been picked up."
+
+#: expedition.gd
+msgid "Вагон № 3072"
+msgstr "Tram 3072"
+
+#: expedition.gd
+msgid "На ступеньке застыл след от колеса каталки. У знака остановки слева к столбу привязана бумажка."
+msgstr "A stretcher wheel has left a groove in the ice on the step. There’s a scrap of paper tied to the stop sign on the left."
+
+#: expedition.gd
+msgid "Внутри пусто. В окнах давно не осталось стёкол."
+msgstr "Empty. The glass in the windows is long gone."
+
+#: expedition.gd
+msgid "В вагоне нашли бирку с инициалами диспетчера. Ирина узнала свой почерк."
+msgstr "Found a tag in the tram with the dispatcher’s initials. Iryna recognized her handwriting."
+
+#: expedition.gd
+msgid "На поручне"
+msgstr "On the handrail"
+
+#: expedition.gd
+msgid "На больничной бирке под слоем льда проступают буквы. Ирина трёт её варежкой."
+msgstr "Letters show through the ice on a hospital tag. Iryna rubs it with her mitten."
+
+#: expedition.gd
+msgid "Почерк мой. А вот эту строчку дописали потом. «Везём по двое»."
+msgstr "That’s my writing. Someone added this line later. “Taking two at a time.”"
+
+#: expedition.gd
+msgid "Ира, прячь лицо. Справа будка, там ещё целы окна."
+msgstr "Ira, cover your face. That hut on the right still has windows."
+
+#: expedition.gd
+msgid "Чемодан"
+msgstr "Suitcase"
+
+#: expedition.gd
+msgid "Внутри остались одни детские рисунки. Ирина защёлкивает замок."
+msgstr "Only the children’s drawings are left. Iryna snaps the latch shut."
+
+#: expedition.gd
+msgid "В чемодане под рисунками нашли моток бечёвки. Положили в карман."
+msgstr "Found a coil of twine under the drawings in the suitcase. Slipped it into a pocket."
+
+#: expedition.gd
+msgid "Под снегом"
+msgstr "Under the snow"
+
+#: expedition.gd
+msgid "Замок поддался. На верхнем рисунке зелёный автобус. В каждом окне по лицу."
+msgstr "The latch gives. The top drawing shows a green bus. A face in every window."
+
+#: expedition.gd
+msgid "Бечёвку возьму. Рисунки оставлю здесь, под крышкой."
+msgstr "I’ll take the twine. The drawings can stay here, under the lid."
+
+#: expedition.gd
+msgid "Диспетчерская"
+msgstr "Dispatch office"
+
+#: expedition.gd
+msgid "Две вмятины на одеяле. Как будто нас тут снегом обвело."
+msgstr "Two dents in the blanket. As if the snow traced our outlines."
+
+#: expedition.gd
+msgid "Оставим его сухим. Вдруг кто-то придёт сегодня."
+msgstr "Let’s keep it dry. Someone else might come by today."
+
+#: expedition.gd
+msgid "Я нашла одеяло под столом. Пахнет машинным маслом."
+msgstr "I found a blanket under the desk. Smells like engine oil."
+
+#: expedition.gd
+msgid "Дай сюда край. Я посижу у двери. Разбужу тебя, когда рассветёт."
+msgstr "Give me a corner. I’ll sit by the door. I’ll wake you at first light."
+
+#: expedition.gd
+msgid "Ещё осмотреться"
+msgstr "Keep looking around"
+
+#: expedition.gd
+msgid "На стене висят десятки путевых листов. Ирина перелистывает их. Без номера машины или вагона здесь можно просидеть до темноты."
+msgstr "Dozens of trip sheets hang on the wall. Iryna flips through them. Without a van or tram number, they could be here until dark."
+
+#: expedition.gd
+msgid "Максим стягивает ручки двери бечёвкой из чемодана. Наконец можно расслышать друг друга."
+msgstr "Maxim ties the door handles together with the twine from the suitcase. At last they can hear each other."
+
+#: expedition.gd
+msgid "Ветер толкает дверь. Максим упирается в неё спиной, пока Ирина ищет нужный лист."
+msgstr "The wind shoves at the door. Maxim braces his back against it while Iryna looks for the right sheet."
+
+#: expedition.gd
+msgid "Переждали метель. В путевом листе от вагона 3072 есть подпись о приёме двух больных у старой переправы. Дальше идти вдоль путей."
+msgstr "Waited out the blizzard. The sheet for tram 3072 confirms someone signed for two patients at the old crossing. Follow the tracks."
+
+#: expedition.gd
+msgid "Нашла. Вагон 3072, первый рейс. Двоих приняли на западном берегу. Смотри, здесь расписались."
+msgstr "Found it. Tram 3072, first run. They took two patients in on the west bank. Look, someone signed here."
+
+#: expedition.gd
+msgid "А остальные?"
+msgstr "What about the others?"
+
+#: expedition.gd
+msgid "Дальше лист вырван."
+msgstr "The next page is torn out."
+
+#: expedition.gd
+msgid "Через час за окном снова проступили рельсы. Ирина перенесла дорогу к переправе в тетрадь."
+msgstr "An hour later, the rails come back into view. Iryna copies the route to the crossing into her notebook."
+
+#: expedition.gd
+msgid "Люк закрыт. Снег уже забил ручку. Пойдём, Макс."
+msgstr "The hatch is shut. Snow’s already packed around the handle. Come on, Max."
+
+#: expedition.gd
+msgid "Объявление у подъезда. В аптеке ведут список тех, кого ещё ищут."
+msgstr "A notice by the entrance says the pharmacy keeps a list of people who are still missing."
+
+#: expedition.gd
+msgid "Листок под стеклом"
+msgstr "Notice behind glass"
+
+#: expedition.gd
+msgid "«Шукаєте рідних? Запишіть імена в аптеці». Внизу от руки дописано, что журнал лежит у кассы."
+msgstr "“Looking for family? Write their names down at the pharmacy.” A handwritten line below says the register is by the till."
+
+#: expedition.gd
+msgid "У нас в приёмном тоже был такой. Потом кончилась бумага."
+msgstr "We had one in admissions, too. Then we ran out of paper."
+
+#: expedition.gd
+msgid "В красной варежке записка Сони для мамы. Их увели к старой переправе. Вторую варежку Соня привяжет к перилам."
+msgstr "A note from Sonya to her mother in the red mitten. They were taken to the old crossing. Sonya will tie the other mitten to the railing."
+
+#: expedition.gd
+msgid "Правая варежка"
+msgstr "Right mitten"
+
+#: expedition.gd
+msgid "Её прихватило льдом за манжету. Внутри сложенный вчетверо автобусный билет."
+msgstr "The cuff is frozen to the bench. Inside is a bus ticket folded in quarters."
+
+#: expedition.gd
+msgid "«Мам, нас с Зоей забрали к старой переправе. Вторую привяжу к перилам. Соня»."
+msgstr "“Mom, they took Zoya and me to the old crossing. I’ll tie the other one to the railing. Sonya.”"
+
+#: expedition.gd
+msgid "Положи обратно. Вдруг она всё-таки придёт читать."
+msgstr "Put it back. She might still come and read it."
+
+#: expedition.gd
+msgid "Одни свежие следы между скамейкой и аптекой. Левый ботинок без каблука."
+msgstr "One set of fresh tracks between the bench and the pharmacy. The left boot is missing a heel."
+
+#: expedition.gd
+msgid "Следы"
+msgstr "Footprints"
+
+#: expedition.gd
+msgid "Цепочка ведёт от подъезда к аптеке. На правом следе видны рубцы каблука. На левом — только носок и край подошвы."
+msgstr "The tracks lead from the entrance to the pharmacy. The right heel leaves clear ridges. On the left, just the toe and the edge of the sole."
+
+#: expedition.gd
+msgid "Наши следы у спуска уже замело. А тут даже рубец на подошве виден."
+msgstr "Our tracks by the hatch are buried already. You can still see the tread on these."
+
+#: expedition.gd
+msgid "У машины осталась табличка эвакуационного рейса. На запад везли пациентов больницы."
+msgstr "The car still has its evacuation sign. They were taking hospital patients west."
+
+#: expedition.gd
+msgid "Смотри, номер совпадает с нашей схемой. Это рейс из моей больницы."
+msgstr "Look, the number matches our map. This run was from my hospital."
+
+#: expedition.gd
+msgid "Я выписывала эти таблички в больнице. Так отмечали машины с лежачими."
+msgstr "I used to make these signs at the hospital. They were for vans carrying patients who couldn’t walk."
+
+#: expedition.gd
+msgid "Под лобовым стеклом"
+msgstr "Behind the windshield"
+
+#: expedition.gd
+msgid "На обороте детского рисунка наспех выведено «Пацієнти. Західний маршрут»."
+msgstr "Scrawled on the back of a child’s drawing are the words “Patients. Westbound route.”"
+
+#: expedition.gd
+msgid "Фонарь у входа зажгли недавно. На стекле изнутри отпечаток ладони."
+msgstr "The lantern by the entrance was lit recently. A palm print on the inside of the glass."
+
+#: expedition.gd
+msgid "У входа в аптеку"
+msgstr "Pharmacy entrance"
+
+#: expedition.gd
+msgid "На стекле изнутри след ладони. Под ручкой ещё тают капли."
+msgstr "A palm print on the inside of the glass. Droplets of ice are still melting under the handle."
+
+#: expedition.gd
+msgid "Если там кто-то есть, дай знать, что мы идём."
+msgstr "If anyone’s in there, let them know we’re coming."
+
+#: expedition.gd
+msgid "Постучать и войти"
+msgstr "Knock and enter"
+
+#: expedition.gd
+msgid "Войти тихо"
+msgstr "Slip in quietly"
+
+#: expedition.gd
+msgid "Отойти"
+msgstr "Step away"
+
+#: expedition.gd
+msgid "У служебного входа посылка для Нины Коваль. В коробке осталась только бумага."
+msgstr "A parcel for Nina Koval by the service entrance. Nothing but packing paper left inside."
+
+#: expedition.gd
+msgid "На размокшей посылке имя «Ніна Коваль». На замке нет дужки."
+msgstr "The name “Nina Koval” is still legible on the soggy parcel. The padlock is missing its shackle."
+
+#: expedition.gd
+msgid "Отсюда нас не увидят. Можно вернуться и постучать у фонаря."
+msgstr "They can’t see us from here. We could go back and knock by the lantern."
+
+#: expedition.gd
+msgid "Внутри пусто. На стекле указано, где взять воду."
+msgstr "Empty inside. A message on the glass says where to get water."
+
+#: expedition.gd
+msgid "Стекло холодильника"
+msgstr "Fridge door"
+
+#: expedition.gd
+msgid "На полках пусто. Поперёк стекла восковым карандашом написано «Вода біля синіх дверей»."
+msgstr "Empty shelves. Someone has written “Water by the blue door” across the glass in wax pencil."
+
+#: expedition.gd
+msgid "Узнаю почерк. Нина раньше приносила нам списки из аптеки."
+msgstr "I know that handwriting. Nina used to bring us the lists from the pharmacy."
+
+#: expedition.gd
+msgid "Под стеллажом"
+msgstr "Under the shelves"
+
+#: expedition.gd
+msgid "Под картоном только битое стекло."
+msgstr "Just broken glass under the cardboard."
+
+#: expedition.gd
+msgid "Под стеллажом нашёлся бинт в сухой упаковке."
+msgstr "Found a bandage under the shelves. The wrapper is dry."
+
+#: expedition.gd
+msgid "Бинт"
+msgstr "Bandage"
+
+#: expedition.gd
+msgid "Бинт сухой. Возьму его. А эти коробки оставь, они насквозь промокли."
+msgstr "The bandage is dry. I’ll take it. Leave those boxes, they’re soaked through."
+
+#: expedition.gd
+msgid "Переписали Сонину записку в журнал для Нины. Оригинал остался на скамейке."
+msgstr "Copied Sonya’s note into the register for Nina. Left the original on the bench."
+
+#: expedition.gd
+msgid "Журнал"
+msgstr "Register"
+
+#: expedition.gd
+msgid "Ирина переписывает Сонины слова напротив фамилии Коваль. Вместо закладки подкладывает под страницу карандаш."
+msgstr "Iryna copies Sonya’s words beside the name Koval. She slips a pencil under the page to mark the place."
+
+#: expedition.gd
+msgid "Нина Коваль ищет дочь Соню. Последний рейс с пациентами ушёл на запад, к старой переправе."
+msgstr "Nina Koval is looking for her daughter Sonya. The last van of patients headed west to the old crossing."
+
+#: expedition.gd
+msgid "Журнал у кассы"
+msgstr "Register by the till"
+
+#: expedition.gd
+msgid "Слева «Уехали», справа «Кто ждёт». Напротив имени Сони Коваль одна и та же подпись почти на каждой странице. Нина. Мама."
+msgstr "“Who left” on the left, “Who’s waiting” on the right. Beside Sonya Koval’s name, the same signature on almost every page. Nina. Mom."
+
+#: expedition.gd
+msgid "Это наш последний рейс. Отсюда их увезли на запад, к старой переправе."
+msgstr "That’s our last run. They took them west from here, to the old crossing."
+
+#: expedition.gd
+msgid "На полях свежая приписка. «Оставляю свет у входа. Воду берите по одной»."
+msgstr "A fresh note in the margin. “I leave a light by the door. Please take just one bottle of water.”"
+
+#: expedition.gd
+msgid "Через чёрный ход недавно ушла женщина. У дальней двери мокрый след ботинка без каблука."
+msgstr "A woman just slipped out the back. A wet print from a boot with no heel by the far door."
+
+#: expedition.gd
+msgid "За синей дверью"
+msgstr "Behind the blue door"
+
+#: expedition.gd
+msgid "Из щели тянет сквозняком. В глубине коридора бьётся о косяк наружная дверь. На коврике свежий мокрый след без каблука."
+msgstr "A draft slips through the gap. An outside door bangs against its frame down the hall. There’s a fresh wet footprint on the mat, missing a heel."
+
+#: expedition.gd
+msgid "Кружка на кассе ещё тёплая. Похоже, мы её спугнули."
+msgstr "The mug by the till is still warm. I think we scared her off."
+
+#: expedition.gd
+msgid "У подсобки"
+msgstr "By the back room"
+
+#: expedition.gd
+msgid "Мы уже взяли свою. Оставь другим."
+msgstr "We’ve got ours. Leave the rest for someone else."
+
+#: expedition.gd
+msgid "Нашли запечатанную бутылку воды. На завтра хватит, если растопить лёд."
+msgstr "Found a sealed bottle of water. Enough for tomorrow if we melt the ice."
+
+#: expedition.gd
+msgid "Вода"
+msgstr "Water"
+
+#: expedition.gd
+msgid "Кольцо на крышке целое. Беру одну, как просили. Остальные пусть стоят."
+msgstr "The seal’s intact. I’ll take one, like they asked. Leave the rest."
+
+#: expedition.gd
+msgid "Оставили Нине банку консервов. Она подсказала путь к мосту вдоль трамвайных путей."
+msgstr "Left Nina a can of food. She told us to follow the tram tracks to the bridge."
+
+#: expedition.gd
+msgid "Я разделю. Половину ей, когда вернётся."
+msgstr "I’ll split it. Half for her when she comes back."
+
+#: expedition.gd
+msgid "Пойдёте к переправе — держитесь трамвайных путей. Там за домами ветер тише."
+msgstr "If you’re going to the crossing, follow the tram tracks. The buildings keep the wind off you there."
+
+#: expedition.gd
+msgid "Нина жжёт керосин по вечерам, чтобы Соня узнала дорогу домой."
+msgstr "Nina burns kerosene in the evenings so Sonya can find her way home."
+
+#: expedition.gd
+msgid "Я услышала, как вы стучали. Вы из больницы? Ира, ты?"
+msgstr "I heard you knock. Are you from the hospital? Ira, is that you?"
+
+#: expedition.gd
+msgid "Каждый вечер выношу фонарь на крыльцо. Мы с Соней договорились. Пока я здесь, у двери будет свет."
+msgstr "Every evening I put the lantern out on the steps. Sonya and I made a promise. As long as I’m here, there’ll be a light by the door."
+
+#: expedition.gd
+msgid "Передали Нине слова Сони. Теперь она знает про варежку на перилах."
+msgstr "Told Nina what Sonya wrote. Now she knows about the mitten on the railing."
+
+#: expedition.gd
+msgid "Нина, на скамейке красная варежка. Соня оставила вам записку. Вторую ищите на перилах у переправы."
+msgstr "Nina, there’s a red mitten on the bench. Sonya left you a note. Look for the other one on the railing at the crossing."
+
+#: expedition.gd
+msgid "Я её видела из окна. Думала, опять чья-то тряпка. Сама ведь ей штопала большой палец."
+msgstr "I saw it from the window. Thought it was just another rag. And I darned that thumb myself."
+
+#: expedition.gd
+msgid "Соня всегда ждала меня на лавке у подъезда. Поглядите там, когда пойдёте назад."
+msgstr "Sonya always waited for me on the bench by the entrance. Have a look there on your way back."
+
+#: expedition.gd
+msgid "Я подожду, пока стихнет. Хочу прочитать сама."
+msgstr "I’ll wait for the wind to die down. I want to read it myself."
+
+#: expedition.gd
+msgid "Попрощаться"
+msgstr "Say goodbye"
+
+#: expedition.gd
+msgid "Оставить консервы"
+msgstr "Leave a can"
+
+#: expedition.gd
+msgid "Видишь дома за поворотом? Там был магазин. Если повезёт, в подвале ещё что-то осталось."
+msgstr "See those buildings around the bend? There used to be a shop there. With any luck there’s still something in the cellar."
+
+#: expedition.gd
+msgid "Я помню этих двоих. Никто не хотел их везти. Тяжёлые. А кто-то всё-таки взял."
+msgstr "I remember those two. Nobody wanted to take them. They were in bad shape. But someone took them after all."
+
+#: expedition.gd
+msgid "К огоньку справа. Не отставай."
+msgstr "Head for the light on the right. Stay close."
+
+#: expedition.gd
+msgid "Давай сверим номер на остановке с номером вагона."
+msgstr "Let’s check the number at the stop against the one on the tram."
+
+#: expedition.gd
+msgid "За аптекой справа есть переход. За ним пути. По ним выйдем к остановке."
+msgstr "There’s a crossing to the right behind the pharmacy. The tracks are just past it. They’ll take us to the stop."
+
+#: expedition.gd
+msgid "Давай передадим Нине слова Сони."
+msgstr "Let’s tell Nina what Sonya wrote."
+
+#: expedition.gd
+msgid "Давай перепишем слова Сони в журнал у кассы."
+msgstr "Let’s copy Sonya’s message into the register by the till."
+
+#: expedition.gd
+msgid "Спуск внизу слева, за скамейкой. Мы обещали друг другу вернуться засветло."
+msgstr "The hatch is down on the left, past the bench. We promised each other we’d be back before dark."
+
+#: expedition.gd
+msgid "Вон аптека, над крыльцом крест. А на ступеньке горит настоящий огонь."
+msgstr "There’s the pharmacy. See the cross above the steps? And that’s a real flame on the step."
+
+#: expedition.gd
+msgid "Посмотри в журнал у кассы. У нас в приёмном такие вели для родных."
+msgstr "Check the register by the till. We kept one in admissions for the families."
+
+#: expedition.gd
+msgid "Синяя дверь справа, там же стоят бутылки. Только не шуми."
+msgstr "Blue door on the right. The bottles are there too. Just keep it down."
+
+#: day_three.gd
+msgid "Осмотреть пекарню"
+msgstr "Check the bakery"
+
+#: day_three.gd
+msgid "Прочесть записку"
+msgstr "Read the note"
+
+#: day_three.gd
+msgid "Осмотреть качели"
+msgstr "Examine the swing"
+
+#: day_three.gd
+msgid "Заглянуть в фургон"
+msgstr "Look inside the van"
+
+#: day_three.gd
+msgid "Подняться по лестнице"
+msgstr "Go upstairs"
+
+#: day_three.gd
+msgid "Проверить кухню"
+msgstr "Search the kitchen"
+
+#: day_three.gd
+msgid "Прислушаться к батарее"
+msgstr "Listen at the radiator"
+
+#: day_three.gd
+msgid "Полистать альбом"
+msgstr "Leaf through the album"
+
+#: day_three.gd
+msgid "Посмотреть в глазок"
+msgstr "Look through the peephole"
+
+#: day_three.gd
+msgid "Осмотреть диван"
+msgstr "Check the sofa"
+
+#: day_three.gd
+msgid "Осмотреть книги"
+msgstr "Examine the books"
+
+#: day_three.gd
+msgid "К двери справа, на окружную"
+msgstr "Take the door on the right to the ring road"
+
+#: day_three.gd
+msgid "Проверьте кухню слева"
+msgstr "Check the kitchen on the left"
+
+#: day_three.gd
+msgid "Прислушайтесь у окна"
+msgstr "Listen by the window"
+
+#: day_three.gd
+msgid "Устройтесь на диване справа"
+msgstr "Settle in on the sofa to the right"
+
+#: day_three.gd
+msgid "К лестнице под цифрой 8"
+msgstr "Go to the stairs marked 8"
+
+#: day_three.gd
+msgid "Проверьте белый фургон справа"
+msgstr "Check the white van on the right"
+
+#: day_three.gd
+msgid "Поищите еду у пекарни"
+msgstr "Look for food at the bakery"
+
+#: day_three.gd
+msgid "Выйти из квартиры"
+msgstr "Leave the apartment"
+
+#: day_three.gd
+msgid "Оглянуться"
+msgstr "Look back"
+
+#: day_three.gd
+msgid "Устроиться на ночь"
+msgstr "Settle in for the night"
+
+#: day_three.gd
+msgid "Посмотреть в окно"
+msgstr "Look out the window"
+
+#: day_three.gd
+msgid "Дай постою тут ещё минуту. Я вчера не верила, что мы увидим утро."
+msgstr "Let me stand here a little longer. Yesterday I didn’t think we’d live to see the morning."
+
+#: day_three.gd
+msgid "Проверь нижние шкафы. Я пока погляжу, куда выходят окна."
+msgstr "Try the bottom cupboards. I’ll see which way the windows face."
+
+#: day_three.gd
+msgid "Слышишь? Это по батарее. Кто-то на другом этаже ещё не спит."
+msgstr "Hear that? It’s coming through the radiator. Someone on another floor is still awake."
+
+#: day_three.gd
+msgid "Ты вчера всю ночь просидел у двери. Сегодня моя очередь."
+msgstr "You sat up by the door all last night. Tonight it’s my turn."
+
+#: day_three.gd
+msgid "Скорее в восьмой подъезд. Вон там, где свечка на ступеньке."
+msgstr "Hurry, entrance eight. Over there, see the candle on the step?"
+
+#: day_three.gd
+msgid "В фургоне на полу ещё могли остаться коробки."
+msgstr "There might still be boxes on the floor of the van."
+
+#: day_three.gd
+msgid "Мне даже коркой пахнет. Хотя откуда тут хлеб? Давай всё равно посмотрим."
+msgstr "I can almost smell the crust. Where would you get bread around here, though? Let’s look anyway."
+
+#: day_three.gd
+msgid "В лотках только стекло."
+msgstr "Nothing in the trays but glass."
+
+#: day_three.gd
+msgid "В пекарне пусто. На ящике осталась накладная на сухари. Машина до сих пор во дворе."
+msgstr "Bakery’s empty. Found a delivery slip for rusks on a crate. The van’s still in the courtyard."
+
+#: day_three.gd
+msgid "У пекарни"
+msgstr "By the bakery"
+
+#: day_three.gd
+msgid "Скрип повторяется. Ветер шевелит заднюю дверь фургона. Вот что мы слышали у трамвая."
+msgstr "The creak comes again. The wind catches the rear door of the van. That’s what they heard by the tram."
+
+#: day_three.gd
+msgid "«Сухарі ванільні». Номер на накладной тот же, что у белой машины."
+msgstr "“Vanilla rusks.” The number on the slip matches the white van."
+
+#: day_three.gd
+msgid "Проверим. Здесь даже крошек нет."
+msgstr "Let’s check. There isn’t a crumb here."
+
+#: day_three.gd
+msgid "Записка над ящиками. Если во двор вернутся вымогатели, звать Лиду с третьего этажа."
+msgstr "Note above the mailboxes. If those men come back demanding food, call Lida on the third floor."
+
+#: day_three.gd
+msgid "На обороте квитанции"
+msgstr "On the back of a receipt"
+
+#: day_three.gd
+msgid "«Мамо, якщо ті двоє знову прийдуть, клич Ліду з третього. Вона збере сусідів»."
+msgstr "“Mom, if those two come back, call Lida on the third floor. She’ll get the neighbors.”"
+
+#: day_three.gd
+msgid "Смотри, листок прикололи поверх инея. Совсем недавно."
+msgstr "Look, they pinned the note right over the frost. It hasn’t been here long."
+
+#: day_three.gd
+msgid "На качелях под снегом лежала ложка с выцарапанной буквой «Л». Оставили на месте."
+msgstr "Found a spoon under the snow on the swing. An L scratched into it. Left it there."
+
+#: day_three.gd
+msgid "Качели"
+msgstr "Swing"
+
+#: day_three.gd
+msgid "Из-под сиденья торчит ручка столовой ложки. На ней нацарапана буква «Л»."
+msgstr "The handle of a tablespoon sticks out from under the seat. Someone scratched an L into it."
+
+#: day_three.gd
+msgid "Оставлю как лежала. Когда снег сойдёт, её сразу будет видно."
+msgstr "I’ll leave it where it was. It’ll be easy to spot when the snow melts."
+
+#: day_three.gd
+msgid "На третьем этаже кто-то зажёг свечу. Заходить к людям с пустыми руками не хочется. Давай поищем еду."
+msgstr "Someone lit a candle on the third floor. I’d hate to turn up empty-handed. Let’s look for food."
+
+#: day_three.gd
+msgid "За углом двое. Не знаю, те же или другие. Пойдём отсюда."
+msgstr "Two men around the corner. I can’t tell if it’s the same two. Let’s get out of here."
+
+#: day_three.gd
+msgid "Под дверцей целая гора пустых ящиков. Сначала проверим, что вообще возили. На лотках у пекарни ещё висят накладные."
+msgstr "A whole pile of empty crates by the door. Let’s see what they were carrying first. There are still delivery slips on the trays at the bakery."
+
+#: day_three.gd
+msgid "Отдать пакет"
+msgstr "Hand over the bag"
+
+#: day_three.gd
+msgid "Бросить в снег"
+msgstr "Scatter them in the snow"
+
+#: day_three.gd
+msgid "Позвать Лиду"
+msgstr "Call for Lida"
+
+#: day_three.gd
+msgid "У фургона"
+msgstr "By the van"
+
+#: day_three.gd
+msgid "Под перевёрнутым лотком уцелела пачка сухарей. Когда Максим оборачивается, выход уже загородили двое."
+msgstr "A bag of rusks has survived under an overturned tray. By the time Maxim turns around, two men are blocking the way out."
+
+#: day_three.gd
+msgid "Мужчина: Сюда давай. И сумку с неё снимай."
+msgstr "Man: Hand it over. And get that bag off her shoulder."
+
+#: day_three.gd
+msgid "Там бинты. У нас больше ничего нет."
+msgstr "It’s just bandages. We haven’t got anything else."
+
+#: day_three.gd
+msgid "Мужчина: Это я сам посмотрю."
+msgstr "Man: I’ll see for myself."
+
+#: day_three.gd
+msgid "На крик Иры откликнулись соседи. Сумка осталась у Иры. Сухари тоже целы."
+msgstr "The neighbors heard Ira call for help. She kept her bag. We still have all the rusks, too."
+
+#: day_three.gd
+msgid "Лида позвала нас в восьмой подъезд. Она осталась внизу с соседями."
+msgstr "Lida waved us over to entrance eight. She stayed downstairs with the neighbors."
+
+#: day_three.gd
+msgid "Третий этаж"
+msgstr "Third floor"
+
+#: day_three.gd
+msgid "Лида! Лида, на помощь! Они опять здесь!"
+msgstr "Lida! Lida, help! They’re back!"
+
+#: day_three.gd
+msgid "Наверху отворяется окно. Потом ещё одно. Из подъезда выбегают люди. Мужчина опускает руку."
+msgstr "A window opens overhead. Then another. People rush out of the building. The man lowers his hand."
+
+#: day_three.gd
+msgid "Женщина из окна: Сюда, в восьмой! На третьем направо, там открыто. Я к ним вниз."
+msgstr "Woman at the window: Over here, number eight! Third floor, on the right. It’s open. I’m going down there."
+
+#: day_three.gd
+msgid "Ира, держи сухари. У меня руки ходуном ходят."
+msgstr "Ira, take these. I can’t stop my hands shaking."
+
+#: day_three.gd
+msgid "Пачка лопнула. Пока двое собирали сухари в снегу, выскользнули из фургона."
+msgstr "The bag split open. We slipped out of the van while the two men picked rusks out of the snow."
+
+#: day_three.gd
+msgid "Один сухарь зацепился за отворот Ириного рукава. Поделим его вечером."
+msgstr "One rusk caught in the cuff of Iryna’s coat. We’ll split it tonight."
+
+#: day_three.gd
+msgid "Белая крошка"
+msgstr "White crumbs"
+
+#: day_three.gd
+msgid "Максим разрывает бумагу. Сухари летят в снег. Оба мужчины бросаются за ними."
+msgstr "Maxim tears the paper open. Rusks scatter across the snow. Both men dive for them."
+
+#: day_three.gd
+msgid "Сюда. К лестнице, пока они на коленях."
+msgstr "This way. To the stairs, while they’re still on their knees."
+
+#: day_three.gd
+msgid "В манжете у неё остался один целый сухарь."
+msgstr "One whole rusk is caught in her cuff."
+
+#: day_three.gd
+msgid "Отдали весь пакет. Пока незнакомцы спорили, кому сколько достанется, успели отойти."
+msgstr "We gave them the whole bag. Got away while the strangers argued over how to split it."
+
+#: day_three.gd
+msgid "Забирайте. Только дайте ей пройти."
+msgstr "Take it. Just let her through."
+
+#: day_three.gd
+msgid "Младший вырывает пакет у старшего. Пока те тянут его каждый к себе, Ирина хватает Максима за рукав."
+msgstr "The younger man snatches the bag from the older one. As they tug it back and forth, Iryna grabs Maxim’s sleeve."
+
+#: day_three.gd
+msgid "Бежим в восьмой. Я видела, там лестница открыта."
+msgstr "Run for number eight. I saw an open stairwell."
+
+#: day_three.gd
+msgid "Шкафы пустые. На полке оставил только баночки с перцем."
+msgstr "Cupboards are empty. Just a few jars of pepper left on the shelf."
+
+#: day_three.gd
+msgid "Откроем ещё одну банку. На завтра оставим последнюю."
+msgstr "We’ll open another can. Save the last one for tomorrow."
+
+#: day_three.gd
+msgid "Откроем одну из наших банок. Съедим по половине."
+msgstr "Let’s open one of our cans. Half each."
+
+#: day_three.gd
+msgid "По два сухаря сейчас, остальное в дорогу. Банки сегодня не тронем."
+msgstr "Two rusks each now, the rest for the road. We’ll save the cans for another day."
+
+#: day_three.gd
+msgid "Держи. Я отломила ровно половину. Только не говори, что не хочешь."
+msgstr "Here. I broke it right down the middle. Don’t tell me you’re not hungry."
+
+#: day_three.gd
+msgid "На кухне"
+msgstr "In the kitchen"
+
+#: day_three.gd
+msgid "Я обрадовался, думал, мука. А это побелка. С потолка осыпалась."
+msgstr "For a second I thought we’d found flour. It’s whitewash. Flaked off the ceiling."
+
+#: day_three.gd
+msgid "В трубе под окном что-то звякает. Два раза подряд."
+msgstr "Something clinks in the pipe under the window. Twice in quick succession."
+
+#: day_three.gd
+msgid "В альбоме один и тот же вид из окна. На снимках со стройки виден проход под окружной дорогой."
+msgstr "The same view from the window in every photo. The construction shots show a passage under the ring road."
+
+#: day_three.gd
+msgid "Альбом"
+msgstr "Photo album"
+
+#: day_three.gd
+msgid "На первой странице пустырь. На каждой следующей растёт дом напротив. Кто-то годами снимал с одного места."
+msgstr "A vacant lot on the first page. With each turn of the page, the building opposite grows taller. Someone took pictures from the same spot for years."
+
+#: day_three.gd
+msgid "Вот арка под окружной. Сейчас её за домом не видно. Если пройти там, выйдем на западную дорогу."
+msgstr "There’s an arch under the ring road. The building hides it now. If we go through there, we’ll come out on the road west."
+
+#: day_three.gd
+msgid "Перерисую в тетрадь. Альбом оставим хозяевам."
+msgstr "I’ll sketch it in my notebook. We’ll leave the album for the owners."
+
+#: day_three.gd
+msgid "В книге нашли засушенный лист каштана. Ира переложила его обратно, на май."
+msgstr "Found a pressed chestnut leaf in a book. Ira put it back, on the page for May."
+
+#: day_three.gd
+msgid "У стены"
+msgstr "By the wall"
+
+#: day_three.gd
+msgid "Тут у них календарь вместо закладки. Май."
+msgstr "They used a calendar page as a bookmark. May."
+
+#: day_three.gd
+msgid "Помнишь, как в мае пух в окна летел?"
+msgstr "Remember how the poplar fluff used to blow in through the windows in May?"
+
+#: day_three.gd
+msgid "Ты тогда тоже сказал, что снег."
+msgstr "You called it snow then, too."
+
+#: day_three.gd
+msgid "Глазок"
+msgstr "Peephole"
+
+#: day_three.gd
+msgid "На площадке тихо. На ступенях осталась мокрая дорожка. Следы уходят вниз."
+msgstr "The landing is quiet. A trail of wet footprints leads down the stairs."
+
+#: day_three.gd
+msgid "Кто-то медленно проходит этажом ниже. Ирина не отпускает ручку, пока скрип не стихает."
+msgstr "Slow footsteps on the floor below. Iryna keeps her hand on the handle until the creaking stops."
+
+#: day_three.gd
+msgid "У окна"
+msgstr "By the window"
+
+#: day_three.gd
+msgid "Через двор в двух окнах горят свечи. Видно, как одна переходит из комнаты в комнату."
+msgstr "Candles burn in two windows across the courtyard. One moves from room to room."
+
+#: day_three.gd
+msgid "Внизу уже никого. Проверь, что в кухонном шкафу, пока хоть немного видно."
+msgstr "No one down there now. Check the kitchen cupboard while there’s still a bit of light."
+
+#: day_three.gd
+msgid "Два удара"
+msgstr "Two taps"
+
+#: day_three.gd
+msgid "Снова два удара. Пауза. Ещё два. Максим находит у подоконника чайную ложку."
+msgstr "Two more taps. A pause. Two more. Maxim finds a teaspoon on the windowsill."
+
+#: day_three.gd
+msgid "Если ответим, они узнают, что мы здесь."
+msgstr "If we answer, they’ll know we’re here."
+
+#: day_three.gd
+msgid "Ответить дважды"
+msgstr "Tap back twice"
+
+#: day_three.gd
+msgid "Слушать молча"
+msgstr "Listen in silence"
+
+#: day_three.gd
+msgid "Ответили по батарее. По всему дому, один за другим, отозвались соседи."
+msgstr "Tapped back on the radiator. One by one, neighbors all over the building answered."
+
+#: day_three.gd
+msgid "По стояку"
+msgstr "Through the pipes"
+
+#: day_three.gd
+msgid "Максим ударяет ложкой. Сверху отзываются сразу, снизу чуть погодя. Потом ещё. И ещё."
+msgstr "Maxim taps with the spoon. Someone answers from above at once, then from below. Then another. And another."
+
+#: day_three.gd
+msgid "Сколько же вас тут…"
+msgstr "There are so many of you…"
+
+#: day_three.gd
+msgid "Я насчитал семь квартир. С нашей восемь."
+msgstr "I counted seven apartments. Eight with ours."
+
+#: day_three.gd
+msgid "Не ответили на стук. Долго слушали, как по стояку перекликаются другие квартиры."
+msgstr "We didn’t answer. For a long time we listened to the other apartments calling to each other through the pipes."
+
+#: day_three.gd
+msgid "Ложку так и оставили на подоконнике."
+msgstr "Left the spoon on the windowsill."
+
+#: day_three.gd
+msgid "Из других квартир тоже начинают отвечать. Только на их этаже после каждого второго удара остаётся пауза."
+msgstr "The other apartments start to answer. Only on their floor is there a pause after every second tap."
+
+#: day_three.gd
+msgid "Они каждый вечер проверяют, кто ещё жив. А мы для них теперь пустая квартира."
+msgstr "Every night they check who’s still alive. As far as they know, this apartment’s empty now."
+
+#: day_three.gd
+msgid "Плед я сложила. Вдруг ночью ещё кто-нибудь придёт."
+msgstr "I folded the blanket. Someone else might come tonight."
+
+#: day_three.gd
+msgid "Сначала давай поймём, кто там стучит."
+msgstr "Let’s find out who’s knocking first."
+
+#: day_three.gd
+msgid "Плед сухой. Можно переночевать здесь. Давай сперва поищем что-нибудь на кухне."
+msgstr "The blanket’s dry. We can sleep here. Let’s check the kitchen first."
+
+#: day_three.gd
+msgid "Я хочу посмотреть наши фотографии. Достанешь из тетради?"
+msgstr "I want to look at our photos. Could you get them out of the notebook?"
+
+#: day_three.gd
+msgid "Сядь поближе. Я сегодня никак не согреюсь."
+msgstr "Sit closer. I just can’t get warm today."
+
+#: day_three.gd
+msgid "Восьмой подъезд"
+msgstr "Entrance eight"
+
+#: day_three.gd
+msgid "Давай останемся здесь до утра."
+msgstr "Let’s stay here until morning."
+
+#: day_three.gd
+msgid "Остаться на ночь"
+msgstr "Stay the night"
+
+#: day_three.gd
+msgid "Крупу давно забрали. Откроем ещё одну банку. На завтра оставим последнюю."
+msgstr "The grain’s long gone. We’ll open another can. Save the last one for tomorrow."
+
+#: day_three.gd
+msgid "Крупу давно забрали. Откроем одну из наших банок. Съедим по половине."
+msgstr "The grain’s long gone. Let’s open one of our cans. Half each."
+
+#: day_three.gd
+msgid "Крупу давно забрали. По два сухаря сейчас, остальное в дорогу. Банки сегодня не тронем."
+msgstr "The grain’s long gone. Two rusks each now, the rest for the road. We’ll save the cans for another day."
+
+#: day_three.gd
+msgid "Крупу давно забрали. Держи. Я отломила ровно половину. Только не говори, что не хочешь."
+msgstr "The grain’s long gone. Here. I broke it right down the middle. Don’t tell me you’re not hungry."
+
+#: day_four.gd
+msgid "Заглянуть в автобус"
+msgstr "Look inside the bus"
+
+#: day_four.gd
+msgid "Осмотреть белую машину"
+msgstr "Examine the white van"
+
+#: day_four.gd
+msgid "Прочесть указатель"
+msgstr "Read the sign"
+
+#: day_four.gd
+msgid "Проверить ключи"
+msgstr "Check the keys"
+
+#: day_four.gd
+msgid "Проверить дверь"
+msgstr "Try the door"
+
+#: day_four.gd
+msgid "Согреться у печи"
+msgstr "Warm up by the stove"
+
+#: day_four.gd
+msgid "Поднять открытку"
+msgstr "Pick up the postcard"
+
+#: day_four.gd
+msgid "Загляните в журнал на стойке"
+msgstr "Read the guest book on the counter"
+
+#: day_four.gd
+msgid "Найдите ключ на стене справа"
+msgstr "Find the key on the wall to the right"
+
+#: day_four.gd
+msgid "Откройте дверь с цифрой 6"
+msgstr "Open the door marked 6"
+
+#: day_four.gd
+msgid "Осмотрите автобус у фонаря"
+msgstr "Check the bus by the lantern"
+
+#: day_four.gd
+msgid "Загляните в белую машину"
+msgstr "Look inside the white van"
+
+#: day_four.gd
+msgid "К указателю справа"
+msgstr "Go to the sign on the right"
+
+#: day_four.gd
+msgid "К гостинице"
+msgstr "Head to the inn"
+
+#: day_four.gd
+msgid "Заночевать в номере"
+msgstr "Spend the night in the room"
+
+#: day_four.gd
+msgid "Вспомнить эту ночь"
+msgstr "Remember last night"
+
+#: day_four.gd
+msgid "Взглянуть на ключ"
+msgstr "Look at the key"
+
+#: day_four.gd
+msgid "Я перерисовала арку. Держись слева, там ступеньки."
+msgstr "I sketched the arch. Keep left, there are steps there."
+
+#: day_four.gd
+msgid "Вон там за крышами фуры стоят. Значит, там и дорога."
+msgstr "See those trucks beyond the rooftops? That’s where the road must be."
+
+#: day_four.gd
+msgid "На площадке кто-то очень тихо говорит «Счастливо»."
+msgstr "Someone on the landing whispers, “Take care.”"
+
+#: day_four.gd
+msgid "За соседней дверью поворачивается ключ. Шагов так и не слышно."
+msgstr "A key turns in the lock next door. No footsteps follow."
+
+#: day_four.gd
+msgid "Последний подъезд"
+msgstr "The last stairwell"
+
+#: day_four.gd
+msgid "Если пойдём сейчас, до темноты успеем за город. Обратно уже не дойдём."
+msgstr "If we leave now, we’ll be out of the city before dark. We won’t make it back."
+
+#: day_four.gd
+msgid "Выйти к окружной"
+msgstr "Head for the ring road"
+
+#: day_four.gd
+msgid "Я на минуту забыла, где мы. Хотела попросить тебя по дороге домой купить хлеба."
+msgstr "For a minute I forgot where we were. I was about to ask you to pick up some bread on your way home."
+
+#: day_four.gd
+msgid "В шестом, говорят, два одеяла. Давай одно подстелим, а вторым вместе укроемся."
+msgstr "They say there are two blankets in room six. Let’s put one under us and share the other."
+
+#: day_four.gd
+msgid "У нас каждую машину записывали дважды. Кто отдал больного и кто его принял. А если он сам вышел, ставили прочерк."
+msgstr "Every van went in the book twice. Who handed the patient over, who took them in. If they walked out on their own, we put a dash."
+
+#: day_four.gd
+msgid "Давай спросим, кто тут жил тогда. У стойки журнал лежит."
+msgstr "Let’s ask who stayed here back then. There’s a book on the counter."
+
+#: day_four.gd
+msgid "У автобуса на ступеньке огонь. Ветер туда совсем не задувает."
+msgstr "There’s a flame on the step of that bus. The wind can’t reach it there."
+
+#: day_four.gd
+msgid "Путевой лист"
+msgstr "Trip sheet"
+
+#: day_four.gd
+msgid "«3072. Рейс 2. Ещё трое. Переданы в белую машину. Боковая дверь не закрывается». Внизу подпись водителя."
+msgstr "“3072. Second run. Three more. Transferred to the white van. Side door won’t close.” The driver’s signature at the bottom."
+
+#: day_four.gd
+msgid "В автобусе нашли копию второго листа. Ещё троих от вагона 3072 пересадили в белую машину."
+msgstr "Found a copy of the second sheet on the bus. Three more patients from tram 3072 were moved to a white van."
+
+#: day_four.gd
+msgid "Под зажимом"
+msgstr "Under the clip"
+
+#: day_four.gd
+msgid "Бланк в двух экземплярах. Верхний оторвали. На нижнем всё отпечаталось."
+msgstr "A carbon copy. They tore off the top sheet. You can still read everything on the one underneath."
+
+#: day_four.gd
+msgid "Три ноль семь два. Вот наша вторая страница. Ещё троих вывезли!"
+msgstr "Three zero seven two. There’s our second page. They got three more out!"
+
+#: day_four.gd
+msgid "Фамилии есть?"
+msgstr "Any names?"
+
+#: day_four.gd
+msgid "Только куда пересадили. Белая машина с заевшей дверью. Вон она."
+msgstr "Just where they moved them. White van with a stuck door. Right there."
+
+#: day_four.gd
+msgid "На стекле номер рейса. У водителя автобуса слева могли остаться путевые листы."
+msgstr "There’s a run number on the windshield. The driver of that bus on the left might’ve kept the trip sheets."
+
+#: day_four.gd
+msgid "Я переписала адрес. Стрелка на синем знаке ведёт туда же."
+msgstr "I copied the address. The arrow on the blue sign points that way too."
+
+#: day_four.gd
+msgid "У белой машины до сих пор не закрывается дверь. Троих высадили у придорожной гостиницы. Дальше их след теряется."
+msgstr "The door on the white van still won’t close. They dropped the three patients at a roadside inn. The trail ends there."
+
+#: day_four.gd
+msgid "На обшивке"
+msgstr "Inside the door"
+
+#: day_four.gd
+msgid "Из щели между обшивкой и заевшей дверью торчит уголок квитанции. На обороте пометка."
+msgstr "The corner of a receipt pokes out between the lining and the jammed door. There’s a note on the back."
+
+#: day_four.gd
+msgid "«Приняла троих. Гостиница за поворотом». И время. Восемнадцать сорок."
+msgstr "“Took in three. Inn around the bend.” And the time. Six forty in the evening."
+
+#: day_four.gd
+msgid "В шесть сорок я уже стоял у больницы. Ты всё не выходила."
+msgstr "By six forty I was already outside the hospital. You weren’t coming out."
+
+#: day_four.gd
+msgid "Знаю. Я из окна видела твою шапку. Всё ждала, когда мне перезвонят насчёт этих троих."
+msgstr "I know. I could see your hat from the window. I kept waiting for someone to call me back about those three."
+
+#: day_four.gd
+msgid "Застегнул. Теперь снег внутрь не набьётся."
+msgstr "There. That should keep the snow out."
+
+#: day_four.gd
+msgid "В чемодане открытки с видом гостиницы. На каждой чужой адрес и одна фраза. «Мы добрались»."
+msgstr "Postcards of the inn in the suitcase. Different addresses, the same three words. “We made it.”"
+
+#: day_four.gd
+msgid "Вместо белья под резинками зажаты пачки открыток. Один и тот же дом, снятый летом."
+msgstr "Bundles of postcards tucked under the straps where clothes should be. The same building in summer on every card."
+
+#: day_four.gd
+msgid "Смотри. Адреса разные, а текст один. «Мы добрались»."
+msgstr "Look. Different addresses, same message. “We made it.”"
+
+#: day_four.gd
+msgid "Я закрою. Кто-то же их сюда принёс."
+msgstr "I’ll close it. Someone brought them out here."
+
+#: day_four.gd
+msgid "Указатель"
+msgstr "Road sign"
+
+#: day_four.gd
+msgid "На обороте знака нарисована кровать. Под знаком следы валенок. Они ведут к фонарю у автобуса и обратно."
+msgstr "Someone drew a bed on the back of the sign. Felt boot prints lead from the sign to the lantern on the bus and back."
+
+#: day_four.gd
+msgid "Гостевая книга"
+msgstr "Guest book"
+
+#: day_four.gd
+msgid "Помнишь Нину? Она ведь до сих пор ждёт у аптеки."
+msgstr "Remember Nina? She’s still waiting by the pharmacy."
+
+#: day_four.gd
+msgid "В аптеке целый журнал таких имён. Кто-то и этих троих ищет."
+msgstr "There’s a whole book of names like these at the pharmacy. Someone’s looking for these three too."
+
+#: day_four.gd
+msgid "«18:40. Трое из больницы. Две кровати, одна раскладушка. Номер 6». В графе выезда стоит дата следующего утра. С тех пор прошёл год."
+msgstr "“18:40. Three from the hospital. Two beds, one folding cot. Room 6.” They checked out the next morning. A year ago."
+
+#: day_four.gd
+msgid "С утра за ними пришли с переправы. Их имён я не знаю. Вот тут место есть, если хотите что-то передать."
+msgstr "People from the crossing came for them in the morning. I never got their names. There’s space here if you want to leave a message."
+
+#: day_four.gd
+msgid "Можно записать номер вагона и время. Только тогда любой узнает, куда увели больных."
+msgstr "We could put down the tram number and the time. Then anyone could find out where they took those patients."
+
+#: day_four.gd
+msgid "Вписать рейс"
+msgstr "Add the trip details"
+
+#: day_four.gd
+msgid "Оставить как есть"
+msgstr "Leave it as it is"
+
+#: day_four.gd
+msgid "В гостевой книге рядом с записью о троих указали вагон 3072, время и переправу. Фамилий мы так и не узнали."
+msgstr "Beside the entry for the three patients we wrote down the tram number, 3072, the time and the crossing. We never did learn their names."
+
+#: day_four.gd
+msgid "Дежурная заложила страницу полоской ткани."
+msgstr "The innkeeper marked the page with a strip of cloth."
+
+#: day_four.gd
+msgid "Синий карандаш"
+msgstr "Blue pencil"
+
+#: day_four.gd
+msgid "Ирина пишет медленно. Грифель дважды цепляется за бумагу."
+msgstr "Iryna writes slowly. Twice the tip catches on the paper."
+
+#: day_four.gd
+msgid "Вот так и оставим. Кто спросит про вагон, сразу покажу. Шестой свободен. Ключ на стене."
+msgstr "We’ll leave it like that. If anyone asks about the tram, I’ll show them. Six is free. Key’s on the wall."
+
+#: day_four.gd
+msgid "Гостевую книгу оставили как есть. Номер рейса и время есть только в нашей тетради."
+msgstr "Left the guest book as it was. The run number and the time are only in our notebook."
+
+#: day_four.gd
+msgid "За стойкой"
+msgstr "Behind the counter"
+
+#: day_four.gd
+msgid "Ирина закрывает книгу. Дежурная убирает карандаш в нагрудный карман."
+msgstr "Iryna closes the book. The innkeeper slips the pencil into her breast pocket."
+
+#: day_four.gd
+msgid "Правильно. Ко мне вчера двое заходили. Тоже всё спрашивали, кто да куда. Возьмите шестой ключ со стены."
+msgstr "Probably wise. Two men came by yesterday. Kept asking who went where. Take the key to six off the wall."
+
+#: day_four.gd
+msgid "Ключи"
+msgstr "Keys"
+
+#: day_four.gd
+msgid "На крючке снова висит красный брелок."
+msgstr "The red key fob is back on its hook."
+
+#: day_four.gd
+msgid "Погодите, я сначала гляну, какой свободен. Подойдите к стойке."
+msgstr "Hold on, let me see what’s free first. Come over to the desk."
+
+#: day_four.gd
+msgid "Ключ у меня. Шестой справа, за креслом."
+msgstr "I’ve got the key. Six is on the right, behind the armchair."
+
+#: day_four.gd
+msgid "Взяли ключ от шестого номера. Год назад здесь спали трое из больницы."
+msgstr "Took the key to room six. A year ago, three people from the hospital slept here."
+
+#: day_four.gd
+msgid "Красный брелок"
+msgstr "Red key fob"
+
+#: day_four.gd
+msgid "Шестой. Тяжёлый какой."
+msgstr "Six. Heavy little thing."
+
+#: day_four.gd
+msgid "У нас дома на ключе тоже шестёрка была. Ты её лаком закрасил, чтоб я с гаражом не путала."
+msgstr "Our key back home had a six on it too. You painted over it with nail polish so I wouldn’t mix it up with the garage key."
+
+#: day_four.gd
+msgid "Открытка"
+msgstr "Postcard"
+
+#: day_four.gd
+msgid "Рассказали дежурной, где лежат открытки. Она обещала отдать их попутчикам."
+msgstr "Told the innkeeper where the postcards are. She promised to pass them on to travelers."
+
+#: day_four.gd
+msgid "Завтра с утра за письмами пойдут вдвоём."
+msgstr "The two of them will go for the mail in the morning."
+
+#: day_four.gd
+msgid "Этот дом я сегодня уже видела. В чемодане у автобуса целая пачка таких. С адресами."
+msgstr "I’ve seen this building already today. There’s a whole bundle of these in the suitcase by the bus. With addresses."
+
+#: day_four.gd
+msgid "Там же наши письма! Завтра с братом сходим, может, кто из проезжих возьмёт."
+msgstr "That’s our mail! My brother and I will go tomorrow. Maybe someone passing through can take it."
+
+#: day_four.gd
+msgid "Я нарисую, где лежит. Он в снегу, у заднего колеса."
+msgstr "I’ll draw you a map. It’s in the snow, by the rear wheel."
+
+#: day_four.gd
+msgid "До зимы постояльцы писали домой на открытках с видом гостиницы."
+msgstr "Before winter, guests wrote home on postcards of the inn."
+
+#: day_four.gd
+msgid "С обратной стороны ни слова. Только подсохший клей на месте марки."
+msgstr "Not a word on the back. Just dried glue where the stamp used to be."
+
+#: day_four.gd
+msgid "Сюда целый ящик таких привезли. Гости писали домой. Может, хоть одно дошло."
+msgstr "They brought us a whole box of those. Guests used to write home. Maybe one got through."
+
+#: day_four.gd
+msgid "У печки"
+msgstr "By the stove"
+
+#: day_four.gd
+msgid "В чугунной дверце едва слышно потрескивает уголь."
+msgstr "Behind the cast-iron door, the coals crackle softly."
+
+#: day_four.gd
+msgid "Высушили рукавицы. Дежурная каждый вечер ходит к автобусу зажигать фонарь."
+msgstr "Dried our mittens. The innkeeper walks out to the bus every evening to light the lantern."
+
+#: day_four.gd
+msgid "Сухари размокли. Держи, пока тёплые."
+msgstr "The rusks have softened up. Here, while they’re warm."
+
+#: day_four.gd
+msgid "Кипяток в кружке. Подержи, пальцы отойдут."
+msgstr "Hot water in the mug. Hold it till you can feel your fingers again."
+
+#: day_four.gd
+msgid "А свет в автобусе тоже ваш?"
+msgstr "Is that your light in the bus too?"
+
+#: day_four.gd
+msgid "Мой. С дороги окон не видно. Зимой раза три меня саму по этому огоньку домой выводили."
+msgstr "Mine. You can’t see our windows from the road. Three times this winter I’ve needed that light to find my own way home."
+
+#: day_four.gd
+msgid "Номер шесть"
+msgstr "Room six"
+
+#: day_four.gd
+msgid "Две влажные полоски на полу. Здесь у батареи всю ночь стояли наши ботинки."
+msgstr "Two damp streaks on the floor. Our boots spent the night here by the radiator."
+
+#: day_four.gd
+msgid "Заперто. Надо спросить за стойкой."
+msgstr "Locked. Let’s ask at the desk."
+
+#: day_four.gd
+msgid "Возьми ключ с красным брелоком. Вон он, слева от двери."
+msgstr "Get the key with the red tag. There, to the left of the door."
+
+#: day_four.gd
+msgid "Я всё думаю, кому досталась раскладушка."
+msgstr "I keep wondering which one of them got the cot."
+
+#: day_four.gd
+msgid "Ира, ложись. Я разую тебя."
+msgstr "Lie down, Ira. I’ll take your boots off."
+
+#: day_four.gd
+msgid "Оставь свет. Мне ещё одну строчку дописать."
+msgstr "Leave the light on. I’ve got one more line to write."
+
+#: day_four.gd
+msgid "Остаться до утра"
+msgstr "Stay until morning"
+
+#: web/index.html
+msgid "После тишины"
+msgstr "After the Silence"
+
+#: web/index.html
+msgid "Глава I · Люк"
+msgstr "Chapter I · The Hatch"
+
+#: web/index.html
+msgid "Игровой экран"
+msgstr "Game screen"
+
+#: web/index.html
+msgid "Этому браузеру нужна поддержка Canvas и WebGL 2."
+msgstr "This browser needs Canvas and WebGL 2 support."
+
+#: web/index.html
+msgid "Обновить"
+msgstr "Reload"
+
+#: web/index.html
+msgid "Загрузка игры"
+msgstr "Loading game"
+
+#: web/index.html
+msgid "Клик — идти или осмотреть · E — действие · Esc — меню"
+msgstr "Click to walk or examine · E to interact · Esc for the menu"
+
+#: web/index.html
+msgid "Коснитесь места или предмета, чтобы подойти"
+msgstr "Tap a place or an object to walk over to it"
+
+#: web/index.html
+msgid "Поверните устройство горизонтально"
+msgstr "Turn your device sideways"
+
+#: web/index.html
+msgid "На весь экран"
+msgstr "Enter full screen"
+
+#: web/index.html
+msgid "Выйти из полноэкранного режима"
+msgstr "Exit full screen"
+
+#: web/index.html
+msgid "Для игры нужен браузер с WebGL 2 и WebAssembly."
+msgstr "This game requires a browser with WebGL 2 and WebAssembly."
+
+#: web/index.html
+msgid "Игра не загрузилась. Проверьте соединение и обновите страницу."
+msgstr "The game couldn’t load. Check your connection and reload the page."
+
+# Legacy checkpoint message from version 14.
+msgid "Браузер не сохранил контрольную точку. До закрытия игры можно продолжать."
+msgstr "The browser couldn’t save this checkpoint. You can keep playing until you close the game."

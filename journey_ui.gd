@@ -127,7 +127,7 @@ func open_journal(notes: Dictionary, objective: String) -> void:
 		day = 4
 	if notes.has(&"fifth"):
 		day = 5
-	_list.add_child(_label("ХАРЬКОВ    /    ЗИМА 2030    /    ДЕНЬ %d" % day, 17, AMBER))
+	_list.add_child(_label(tr("ХАРЬКОВ    /    ЗИМА 2030    /    ДЕНЬ %d") % day, 17, AMBER))
 	if notes.has(&"home"):
 		_list.add_child(_label("✓   Первая вылазка", 19, AMBER))
 	if notes.has(&"sheltered"):
@@ -164,7 +164,7 @@ func set_choices(options: Dictionary) -> void:
 	for caption: String in options:
 		var index := _choices.get_child_count()
 		var button := Button.new()
-		button.text = caption if _touch_mode else "%d   %s" % [index + 1, caption]
+		button.text = caption if _touch_mode else "%d   %s" % [index + 1, tr(caption)]
 		button.custom_minimum_size.y = 56
 		button.focus_mode = Control.FOCUS_NONE
 		Palette.style_button(button, index == 0)
@@ -208,7 +208,7 @@ func retry_download() -> void:
 # A cold load should reveal the saved positions, never the arrival
 # positions for a different door or the initial bunker.
 func load_location(day: int, prepare: Callable, ready_to_play: Callable) -> void:
-	_title.text = "День %d" % day
+	_title.text = tr("День %d") % day
 	_fade.modulate.a = 1.0
 	_fade.show()
 	await prepare.call()

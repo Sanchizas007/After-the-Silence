@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 godot_bin=${GODOT:-godot}
 output=build/web
 
+python3 tools/check_localization.py
 mkdir -p "$output"
 "$godot_bin" --headless --path . --editor --import --quit
 "$godot_bin" --headless --path . --export-release Web "$output/index.html"

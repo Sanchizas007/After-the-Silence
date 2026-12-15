@@ -1,12 +1,20 @@
 # После тишины · After the Silence
 
-Исследовательская 2D-игра о двух людях, выходящих из убежища под Харьковом через год после ядерной войны. Основной выпуск планируется в браузере на компьютере и телефоне. В исходниках доступны четыре дня первой главы, от бункера до ночёвки в придорожной гостинице. На момент проверки четвёртого дня на закрытом сайте оставалась версия 16, которая заканчивается утром в квартире.
+Исследовательская 2D-игра о двух людях, выходящих из убежища под Харьковом через год после ядерной войны. Основной выпуск планируется в браузере на компьютере и телефоне. Доступны четыре дня первой главы на русском и английском, от бункера до ночёвки в придорожной гостинице.
 
 [Открыть закрытую браузерную сборку](https://after-the-silence-bunker.nicejewel512.chatgpt.site) · [Кадры четвёртого дня](.github/day-four/README.md) · [Третий день в игре](https://after-the-silence-bunker.nicejewel512.chatgpt.site/third-day.mp4) · [Видео меню и сохранения](https://after-the-silence-bunker.nicejewel512.chatgpt.site/story.mp4)
 
 Архивные записи со старым интерфейсом · [Первая вылазка](https://after-the-silence-bunker.nicejewel512.chatgpt.site/first-snow.mp4) · [Ночёвка и второй день](https://after-the-silence-bunker.nicejewel512.chatgpt.site/day-two.mp4)
 
 Сюжет, визуальные правила и решения по механикам собраны в [памяти проекта](PROJECT_MEMORY.md).
+
+## Языки · Languages
+
+В главном меню или на паузе нажмите **English** справа вверху. Кнопка **Русский** возвращает исходный язык. Переключатель также есть в настройках. Язык можно менять во время диалога и при открытой тетради через меню паузы. На рисунках остаются подлинные надписи.
+
+Select **English** in the upper right of the main menu or pause screen. Select **Русский** to switch back. Both languages share the same save slots. You can switch during a conversation without losing your place. Signs in the artwork stay in their original language.
+
+[English title screen](https://after-the-silence-bunker.nicejewel512.chatgpt.site/en-title.png) · [Dialogue](https://after-the-silence-bunker.nicejewel512.chatgpt.site/en-choice.png) · [Notebook](https://after-the-silence-bunker.nicejewel512.chatgpt.site/en-notebook.png)
 
 ## Управление
 
@@ -43,7 +51,7 @@
 
 ## Браузерная сборка
 
-Установите Godot 4.7.2 и шаблоны экспорта той же версии. Из корня репозитория выполните команды.
+Установите Python 3, Godot 4.7.2 и шаблоны экспорта той же версии. Из корня репозитория выполните команды.
 
 ```sh
 ./tools/build_web.sh
@@ -69,9 +77,18 @@ python3 tools/pack_walk.py /tmp/after-the-silence-walk art
 
 Главное меню находится в `main.gd`, слоты в `checkpoint.gd`, поиск пути в `walk_map.gd`. Для заголовков используется [Liberation Serif](art/LiberationSerif-LICENSE.txt). Сценарий, цели и записи тетради находятся в `expedition.gd`, `day_three.gd` и `day_four.gd`. Фон, перекрытия, освещение, следы и снег описаны в `expedition_art.gd`. В `journey_ui.gd` находятся тетрадь, варианты ответа, иллюстрация разговора и переходы между сценами. Исходные рисунки лежат в `art/`, звуки в `sound/`. Для повторного синтеза звуков используйте `python3 tools/winter_audio.py` с NumPy и SciPy.
 
+## Добавление текста
+
+Новые реплики, записи, варианты ответа и интерфейс пишем на двух языках в одном изменении. Для каждой русской строки добавьте английскую пару `msgid` и `msgstr` в [locale/en.po](locale/en.po). Одна строка файла на поле, переносы внутри текста задаются через `\n`. Если имя выводится над диалогом, в каталоге переводите имя и реплику отдельно. У цельной фразы с параметрами вызывайте `tr()` до подстановки. Для старых сохранений оставляйте прежние ключи перевода.
+
+Проверка `python3 tools/check_localization.py` встроена в Web-сборку. Она ищет пропуски, дубли и расхождения в параметрах форматирования. Переводите все варианты составных записей. Перед публикацией проверьте также длинные реплики с крупным шрифтом и загрузку на другом языке.
+
 ## Проверка
 
 ```sh
+python3 tools/check_localization.py
+godot --headless --path . --fixed-fps 60 --script tests/localization_smoke.gd
+godot --headless --path . --fixed-fps 60 --script tests/localization_smoke.gd -- --touch-ui
 godot --headless --path . --fixed-fps 60 --script tests/bunker_smoke.gd
 godot --headless --path . --fixed-fps 60 --script tests/bunker_smoke.gd -- --touch-ui
 godot --headless --path . --fixed-fps 60 --script tests/outing_smoke.gd

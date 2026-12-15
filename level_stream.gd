@@ -50,9 +50,9 @@ func _download(url: String, path: String, overlay: CanvasLayer) -> void:
 		var total := transfer.get_body_size()
 		var amount := transfer.get_downloaded_bytes()
 		if total > 0:
-			overlay.load_status("Загрузка   %d %%" % int(100.0 * amount / total))
+			overlay.load_status(tr("Загрузка   %d %%") % int(100.0 * amount / total))
 		elif amount > 0:
-			overlay.load_status("Загружено   %d КБ" % int(amount / 1024.0))
+			overlay.load_status(tr("Загружено   %d КБ") % int(amount / 1024.0))
 	)
 	if transfer.request(url) == OK:
 		tick.start()

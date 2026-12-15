@@ -15,6 +15,7 @@ var game: Session
 var _layer := CanvasLayer.new()
 var _panel := Control.new()
 var _menu := Button.new()
+var _language := Button.new()
 var _page := ""
 var _hint := Label.new()
 var _rows := VBoxContainer.new()
@@ -22,6 +23,7 @@ var _cover := TextureRect.new()
 var _shade := ColorRect.new()
 var _snow := Node2D.new()
 var _large := false
+var preferences_path := "user://reading.cfg"
 var _loaded := {}
 
 
@@ -55,11 +57,37 @@ func _ready() -> void:
 	_hint.add_theme_color_override("font_color", DIM)
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_panel.add_child(_hint)
+	_language.position = Vector2(1060,32)
+	_language.size = Vector2(176,57)
+	_language.focus_mode = Control.FOCUS_ALL
+	_language.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	Palette.style_button(_language)
+	_language.pressed.connect(_toggle.bind("language"))
+	_panel.add_child(_language)
 	var prefs := ConfigFile.new()
-	if prefs.load("user://reading.cfg") == OK:
+	if prefs.load(preferences_path) == OK:
 		_large = prefs.get_value("options","large",false)
 		AudioServer.set_bus_mute(0,prefs.get_value("options","mute",false))
+	var locale: String = prefs.get_value("options","language","ru")
+	if OS.has_feature("web"):
+		var window := JavaScriptBridge.get_interface("window")
+		if window.storyLanguage in ["ru","en"]:
+			locale = window.storyLanguage
+	_set_language(locale)
 	_home()
+
+
+func _set_language(locale: String) -> void:
+	var lang := "en" if locale == "en" else "ru"
+	TranslationServer.set_locale(lang)
+	_language.text = "Русский" if lang == "en" else "English"
+	if OS.has_feature("web"):
+		var window := JavaScriptBridge.get_interface("window")
+		if window.setStoryLanguage != null:
+			window.setStoryLanguage(lang)
+	if game:
+		game.refresh_language()
+
 
 
 func _process(_delta: float) -> void:
@@ -117,6 +145,7 @@ func _space(height: int) -> void:
 
 func _heading(page: String, heading: String, info := "") -> void:
 	_page = page
+	_language.visible = page == "home"
 	if game:
 		game._touch._reset_stick()
 	get_tree().paused = game != null
@@ -174,7 +203,7 @@ func _button(value: String, action: Callable, disabled := false, primary := fals
 
 func _home() -> void:
 	if game:
-		_heading("home","Пауза", "День %d    /    %s" % [game.trip.day, Saves.PLACES[game.trip.place]])
+		_heading("home","Пауза", tr("День %d    /    %s") % [game.trip.day, tr(Saves.PLACES[game.trip.place])])
 		_button("Продолжить", _play, false, true)
 		_button("Сохранить игру", _slots.bind(true))
 		_button("Загрузить игру", _slots.bind(false), saves.latest().is_empty())
@@ -182,7 +211,7 @@ func _home() -> void:
 		_button("В главное меню", _leave)
 	else:
 		var last := saves.latest()
-		_heading("home","", "Глава I    /    Люк" if last.is_empty() else "День %d    /    %s" % [last.day,Saves.PLACES[last.place]])
+		_heading("home","", "Глава I    /    Люк" if last.is_empty() else tr("День %d    /    %s") % [last.day,tr(Saves.PLACES[last.place])])
 		if not last.is_empty():
 			_button("Продолжить", _start.bind(last), false, true)
 		_button("Новая игра", _new_game, false, last.is_empty())
@@ -256,12 +285,16 @@ func _slots(writing: bool) -> void:
 		_hint.text = "Этот браузер не дал доступ к хранилищу. Записи могут исчезнуть при закрытии вкладки."
 	for id in range(1 if writing else 0, Saves.COUNT):
 		var data := saves.read(id)
-		var name_slot := "Авто" if id == Saves.AUTO else "0%d" % id
-		var detail := "Свободно" if data.is_empty() else "День %d   ·   %s      %s" % [data.day, Saves.PLACES[data.place], data.date]
+		var name_slot := tr("Авто") if id == Saves.AUTO else "0%d" % id
+		var detail := tr("Свободно") if data.is_empty() else _slot_detail(data)
 		var caption := "%s      %s" % [name_slot, detail]
 		_button(caption, _pick_slot.bind(id,writing), not writing and data.is_empty())
 	_space(9)
 	_button("Назад", _home)
+
+
+func _slot_detail(data: Dictionary) -> String:
+	return tr("День %d   ·   %s      %s") % [data.day, tr(Saves.PLACES[data.place]), tr(data.date)]
 
 
 func _pick_slot(slot: int, writing: bool) -> void:
@@ -280,8 +313,8 @@ func _pick_slot(slot: int, writing: bool) -> void:
 	elif previous.is_empty():
 		_write_slot(slot)
 	else:
-		_heading("confirm","Перезаписать слот 0%d?" % slot)
-		_text("День %d   ·   %s      %s" % [previous.day, Saves.PLACES[previous.place], previous.date],23,DIM)
+		_heading("confirm",tr("Перезаписать слот 0%d?") % slot)
+		_text(_slot_detail(previous),23,DIM)
 		_space(14)
 		_button("Перезаписать", _write_slot.bind(slot), false, true)
 		_button("Отмена", _slots.bind(true))
@@ -290,15 +323,16 @@ func _pick_slot(slot: int, writing: bool) -> void:
 func _write_slot(slot: int) -> void:
 	if _save(slot):
 		_home()
-		_hint.text = "Игра сохранена   ·   Слот 0%d" % slot
+		_hint.text = tr("Игра сохранена   ·   Слот 0%d") % slot
 	else:
 		_hint.text = "Не удалось сохранить. Проверьте свободное место и доступ к данным сайта."
 
 
 func _settings() -> void:
 	_heading("options","Настройки")
-	_button("Звук     " + ("Выключен" if AudioServer.is_bus_mute(0) else "Включён"), _toggle.bind("audio"))
-	_button("Текст диалогов     " + ("Крупный" if _large else "Обычный"), _toggle.bind("type"))
+	_button("Язык     Русский", _toggle.bind("language"))
+	_button("Звук     Выключен" if AudioServer.is_bus_mute(0) else "Звук     Включён", _toggle.bind("audio"))
+	_button("Текст диалогов     Крупный" if _large else "Текст диалогов     Обычный", _toggle.bind("type"))
 	_space(10)
 	_text("Коснитесь предмета, чтобы подойти и осмотреть его.",22,PAPER)
 	_text("Можно идти стиком или клавишами WASD.",22,DIM)
@@ -308,7 +342,9 @@ func _settings() -> void:
 
 
 func _toggle(option: String) -> void:
-	if option == "type":
+	if option == "language":
+		_set_language("ru" if TranslationServer.get_locale() == "en" else "en")
+	elif option == "type":
 		_large = not _large
 		_apply_text_size()
 	else:
@@ -316,8 +352,12 @@ func _toggle(option: String) -> void:
 	var config := ConfigFile.new()
 	config.set_value("options","large",_large)
 	config.set_value("options","mute",AudioServer.is_bus_mute(0))
-	var stored := config.save("user://reading.cfg")
-	_settings()
+	config.set_value("options","language",TranslationServer.get_locale())
+	var stored := config.save(preferences_path)
+	if _page == "home":
+		_home()
+	else:
+		_settings()
 	if stored != OK:
 		_hint.text = "Настройки применены до закрытия игры."
 

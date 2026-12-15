@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="theme-color" content="#111417">
-	<title>После тишины · $GODOT_PROJECT_NAME</title>
+	<title>После тишины</title>
 	$GODOT_HEAD_INCLUDE
 	<style>
 		:root {
@@ -88,7 +88,7 @@
 				<h1 id="title">После тишины</h1>
 				<p id="subtitle">Глава I · Люк</p>
 				<button id="play" type="button" hidden>Обновить</button>
-				<div id="loading" role="status" hidden>Загрузка игры
+				<div id="loading" role="status" hidden><span id="loading-label">Загрузка игры</span>
 					<progress id="progress" aria-label="Загрузка игры"></progress>
 				</div>
 				<p id="failure" role="alert" hidden></p>
@@ -96,12 +96,56 @@
 					<span id="keys-help">Клик — идти или осмотреть · E — действие · Esc — меню</span>
 					<span id="touch-help">Коснитесь места или предмета, чтобы подойти</span>
 				</p>
-				<noscript>Для запуска игры включите JavaScript в браузере.</noscript>
+				<noscript>Для запуска игры включите JavaScript в браузере.<br>Enable JavaScript in your browser to play.</noscript>
 			</div>
 		</section>
 		<div id="rotate"><p>Поверните устройство горизонтально</p></div>
 		<button id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>⛶</button>
 	</main>
+	<script>
+		// The page loads before Godot can read user://reading.cfg.
+		// Keep a small mirror of the preference for the launch and rotation screens.
+		(() => {
+			const en = __WEB_EN__;
+			const texts = Array.from(document.querySelectorAll(
+				"#title, #subtitle, #canvas, #play, #loading-label, #keys-help, #touch-help, #rotate p"
+			), element => [element, element.textContent]);
+			const full = document.querySelector("#fullscreen");
+			const game = document.querySelector("#canvas");
+			const progress = document.querySelector("#progress");
+			const failure = document.querySelector("#failure");
+			const translate = source => window.storyLanguage === "en" ? en[source] ?? source : source;
+			function fullLabel() {
+				const label = translate(document.fullscreenElement ? "Выйти из полноэкранного режима" : "На весь экран");
+				full.setAttribute("aria-label", label);
+				full.title = label;
+			}
+			function render(lang) {
+				window.storyLanguage = lang;
+				document.documentElement.lang = lang;
+				document.title = translate("После тишины");
+				for (const [element, source] of texts) element.textContent = translate(source);
+				game.setAttribute("aria-label", translate("Игровой экран"));
+				progress.setAttribute("aria-label", translate("Загрузка игры"));
+				if (failure.dataset.message) failure.textContent = translate(failure.dataset.message);
+				fullLabel();
+			}
+			window.setStoryLanguage = lang => {
+				render(lang);
+				try { localStorage.setItem("ats-language", lang); } catch {}
+			};
+			window.showGameError = source => {
+				failure.dataset.message = source;
+				failure.textContent = translate(source);
+				failure.hidden = false;
+			};
+			document.addEventListener("fullscreenchange", fullLabel);
+			try {
+				const saved = localStorage.getItem("ats-language");
+				if (saved === "en" || saved === "ru") render(saved);
+			} catch {}
+		})();
+	</script>
 	<script src="$GODOT_URL"></script>
 	<script>
 		const config = $GODOT_CONFIG;
@@ -160,12 +204,6 @@
 			}
 			canvas.focus();
 		});
-		document.addEventListener("fullscreenchange", () => {
-			const label = document.fullscreenElement ? "Выйти из полноэкранного режима" : "На весь экран";
-			fullscreen.setAttribute("aria-label", label);
-			fullscreen.title = label;
-		});
-
 		async function start() {
 			play.hidden = true;
 			failure.hidden = true;
@@ -173,8 +211,7 @@
 			try {
 				const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
 				if (missing.length) {
-					failure.textContent = "Для игры нужен браузер с WebGL 2 и WebAssembly.";
-					failure.hidden = false;
+					window.showGameError("Для игры нужен браузер с WebGL 2 и WebAssembly.");
 					return;
 				}
 				resizeCanvas();
@@ -192,9 +229,7 @@
 				canvas.focus();
 			} catch (error) {
 				console.error(error);
-				failure.textContent = "Игра не загрузилась. Проверьте соединение и обновите страницу.";
-				failure.hidden = false;
-				play.textContent = "Обновить";
+				window.showGameError("Игра не загрузилась. Проверьте соединение и обновите страницу.");
 				play.onclick = () => location.reload();
 				play.hidden = false;
 				play.focus();

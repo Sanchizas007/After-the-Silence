@@ -2,6 +2,12 @@ extends SceneTree
 
 # Run against the exported Web PCK in build/web, outside the source tree.
 func _initialize() -> void:
+	TranslationServer.set_locale("en")
+	if tr("Глава I   ·   Люк") != "Chapter I   ·   The Hatch" or tr("Номер шесть") != "Room six":
+		return _fail("English catalog missing in initial Web pack")
+	TranslationServer.set_locale("ru")
+	if tr("Номер шесть") != "Номер шесть":
+		return _fail("Russian fallback is unavailable")
 	var stream = load("res://level_stream.gd")
 	var dir := OS.get_cmdline_user_args()[0]
 	var packs: Dictionary = stream.PACKS
