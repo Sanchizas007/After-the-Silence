@@ -8,8 +8,6 @@ jobs:
   game:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
-    env:
-      GODOT: ${{ runner.temp }}/godot
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -18,6 +16,8 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           set -eu
+          GODOT="$RUNNER_TEMP/godot"
+          echo "GODOT=$GODOT" >> "$GITHUB_ENV"
           version=4.7.2
           base="https://github.com/godotengine/godot-builds/releases/download/$version-stable"
           exe="Godot_v$version-stable_linux.x86_64"
