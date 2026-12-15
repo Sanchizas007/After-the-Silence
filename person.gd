@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+const WorldScale = preload("res://world_scale.gd")
 enum Compass { NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST, NORTHWEST }
 
 const BootContacts = preload("res://art/boot_contacts.gd")
@@ -24,10 +25,10 @@ const CONTACT_GAP := 0.20
 
 # The new 242 px table is 1.83 m wide. Its 70 px front edge stands
 # 0.68 m above the floor at 39 degrees. The clear door is 0.83 m wide.
-const PIXELS_PER_METER := 132.0
+const PIXELS_PER_METER := WorldScale.WIDTH
 # Match the camera and sprite framing in tools/render_walk.py.
 const DRAW_SIZE := 2.28 * PIXELS_PER_METER
-const FLOOR_PROJECTION := Vector2(1.0, 0.62932)
+const FLOOR_PROJECTION := Vector2(1.0, WorldScale.DEPTH / PIXELS_PER_METER)
 const FOOT_ORIGIN := Vector2(DRAW_SIZE * 0.5, DRAW_SIZE * 0.793)
 const MAXIM_STRIDE := 1.43
 const IRYNA_STRIDE := MAXIM_STRIDE * 0.91
@@ -56,6 +57,10 @@ var _away := Vector2.ZERO
 var _ground_speed := 0.0
 var _walk_strength := 0.0
 var _phase := FIRST_PHASE
+
+
+func standing_height() -> float:
+	return (WorldScale.IRYNA_M if iryna else WorldScale.MAXIM_M) * WorldScale.VERTICAL
 
 
 func _ready() -> void:

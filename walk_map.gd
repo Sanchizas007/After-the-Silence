@@ -35,6 +35,13 @@ const AREAS := {
 
 
 static func pick(point: Vector2, targets: Dictionary, scale_factor: float) -> StringName:
+	if targets.has(&"register"):
+		# Iryna's generous hit box can reach up over the book from the rug.
+		if DayFour.OPEN_BOOK.has_point(point / scale_factor):
+			return &"register"
+		var head := DayFour.KEEPER_FEET * scale_factor - Vector2(0, Person.WorldScale.KEEPER_M * Person.WorldScale.VERTICAL)
+		if Rect2(head - Vector2(38,0), Vector2(76,DayFour.COUNTER_TOP * scale_factor - head.y)).has_point(point):
+			return &"register"
 	if targets.has(&"iryna") and Rect2(targets[&"iryna"][0] - Vector2(46,198), Vector2(92,204)).has_point(point):
 		return &"iryna"
 	for id in targets:
@@ -51,7 +58,7 @@ static func pick(point: Vector2, targets: Dictionary, scale_factor: float) -> St
 	return found
 
 
-static func route(room: Node2D, extent: Vector2, origin: Vector2, goal: Vector2) -> Array[Vector2]:
+static func _grid(room: Node2D, extent: Vector2) -> AStarGrid2D:
 	var grid := AStarGrid2D.new()
 	grid.region = Rect2i(Vector2i.ZERO, Vector2i((extent / CELL).ceil()))
 	grid.cell_size = CELL
@@ -66,6 +73,21 @@ static func route(room: Node2D, extent: Vector2, origin: Vector2, goal: Vector2)
 		var lo := Vector2i((rect.position / CELL).ceil())
 		var hi := Vector2i((rect.end / CELL).floor())
 		grid.fill_solid_region(grid.region.intersection(Rect2i(lo, hi - lo + Vector2i.ONE)))
+	return grid
+
+
+static func safe_position(room: Node2D, extent: Vector2, at: Vector2) -> Vector2:
+	# Keep the original sub-pixel position unless the new walls overlap it.
+	for wall in room.get_children():
+		if wall is StaticBody2D and not wall.is_queued_for_deletion():
+			var size: Vector2 = wall.get_child(0).shape.size
+			if Rect2(wall.position - size / 2, size).grow_individual(25,15,25,15).has_point(at):
+				return Vector2(_nearest(_grid(room, extent), at)) * CELL
+	return at
+
+
+static func route(room: Node2D, extent: Vector2, origin: Vector2, goal: Vector2) -> Array[Vector2]:
+	var grid := _grid(room, extent)
 	var start := _nearest(grid, origin)
 	var end := _nearest(grid, goal.clamp(Vector2.ZERO, extent))
 	var path := grid.get_id_path(start, end)

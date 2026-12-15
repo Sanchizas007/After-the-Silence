@@ -1,18 +1,22 @@
 extends RefCounted
 
+const WorldScale = preload("res://world_scale.gd")
 # Contacts are in source pixels. The larger AREAS include glass, signs and handles.
-const CONVOY_SCALE := 1.16
-const MOTEL_SCALE := 0.92
+const CONVOY_SCALE := WorldScale.CONVOY
+const MOTEL_SCALE := WorldScale.MOTEL
 const CONVOY := {
 	&"bus": [Vector2(466,408), "Заглянуть в автобус"],
 	&"transfer": [Vector2(1231,407), "Осмотреть белую машину"],
 	&"suitcase": [Vector2(1240,727), "Осмотреть чемодан"],
 	&"sign": [Vector2(1550,413), "Прочесть указатель"]
 }
+const KEEPER_FEET := Vector2(465, 465)
+const COUNTER_TOP := 361.0
+const OPEN_BOOK := Rect2(295,382,118,55)
 const MOTEL := {
-	&"register": [Vector2(373,624), "Прочесть журнал"],
-	&"rack": [Vector2(1149,374), "Проверить ключи"],
-	&"six": [Vector2(1410,385), "Проверить дверь"],
+	&"register": [Vector2(448,624), "Прочесть журнал"],
+	&"rack": [Vector2(1149,442), "Проверить ключи"],
+	&"six": [Vector2(1410,445), "Проверить дверь"],
 	&"stove": [Vector2(1497,720), "Согреться у печи"],
 	&"postcards": [Vector2(166,790), "Поднять открытку"]
 }
@@ -51,6 +55,8 @@ static func targets(notes: Dictionary, indoors: bool, companion: Vector2) -> Dic
 	var result := {&"iryna": [companion, "Поговорить с Ириной"]}
 	for id in positions:
 		var label: String = positions[id][1]
+		if id == &"register" and not notes.has(id):
+			label = "Поговорить с дежурной"
 		if id == &"sign" and notes.has(&"transfer"):
 			label = "К гостинице"
 		if id == &"six" and notes.has(&"rack"):

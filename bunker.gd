@@ -2,6 +2,7 @@ extends Node2D
 
 signal autosave
 
+const WorldScale = preload("res://world_scale.gd")
 const WalkMap = preload("res://walk_map.gd")
 const LevelStream = preload("res://level_stream.gd")
 const Trip = preload("res://expedition.gd")
@@ -363,6 +364,13 @@ func _update_prompt() -> void:
 		var clearance := 238 if trip.place == Trip.Place.BUNKER else 268
 		var y := minf(anchor.y - float(lifts.get(_target, 138)), (screen * maxim.position).y - clearance * _camera.zoom.y)
 		var top := 12 if trip.place == Trip.Place.BUNKER else 88
+		if _target == &"register":
+			# The NPC stands directly above the book. Leave her face unobscured.
+			anchor.x = (screen * (Vector2(610,0) * trip.scale_factor())).x + width * 0.5
+			y = (screen * (Vector2(0,344) * trip.scale_factor())).y
+		elif y < top and trip.place != Trip.Place.BUNKER:
+			# At the back wall there may be no space above a standing figure.
+			y = (screen * maxim.position).y + 24
 		_prompt_panel.position = Vector2(clampf(anchor.x - width * 0.5, 12, 1268 - width), maxf(top, y))
 
 
@@ -702,21 +710,23 @@ func _follow(delta: float, paused: bool) -> void:
 
 func _track_camera() -> void:
 	var half := Vector2(640,360) / _camera.zoom
-	var offset := 137
-	if trip.place == Trip.Place.COURT and (not trip.entered or trip.day == 2):
-		offset = 341
+	# Frame each painting independently of its scale in the game world.
+	var look_ahead := 132.0
+	if trip.place == Trip.Place.COURT:
+		look_ahead = 258.0 if not trip.entered or trip.day == 2 else 104.0
 	elif trip.place == Trip.Place.TRACKS:
-		offset = 306
+		look_ahead = 245.0
 	elif trip.place == Trip.Place.CONVOY:
-		offset = 300
+		look_ahead = 259.0
 	elif trip.place == Trip.Place.MOTEL:
-		# Keep the loose cards below the left stick on arrival.
-		offset = 267
+		# Keep the clerk visible above the visitors and the cards below the stick.
+		look_ahead = 290.0
 	elif trip.place == Trip.Place.DISTRICT:
-		offset = 177
+		look_ahead = 158.0
 	elif trip.place == Trip.Place.FLAT:
-		offset = 105
-	_camera.position = (maxim.position - Vector2(0,offset)).clamp(half, _trip_art.extent - half)
+		look_ahead = 117.0
+	var focus := maxim.position - Vector2(0,look_ahead * trip.scale_factor())
+	_camera.position = focus.clamp(half, _trip_art.extent - half)
 	_camera.force_update_scroll()
 
 
@@ -777,30 +787,31 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 		add_child(_street)
 		_trip_art = TripArt.new()
 		_trip_art.build(_street, trip, _add_wall)
+		var framing: float
 		var start: Vector2
 		var face := Vector2.UP
 		if destination == Trip.Place.CONVOY:
-			_camera.zoom = Vector2.ONE * 0.82
+			framing = 0.951
 			_wind.volume_db = -14
 			start = Vector2(253,601)
 			face = Vector2.RIGHT
 		elif destination == Trip.Place.MOTEL:
-			_camera.zoom = Vector2.ONE * 0.97
+			framing = 0.892
 			_wind.volume_db = -28
-			start = Vector2(401,733)
+			start = Vector2(449,719)
 		elif destination == Trip.Place.DISTRICT:
-			_camera.zoom = Vector2.ONE * 0.83
+			framing = 0.93
 			_wind.volume_db = -15
 			start = Vector2(309,611)
 			if not restoring:
 				_play_sound("hinge", -18)
 		elif destination == Trip.Place.FLAT:
-			_camera.zoom = Vector2.ONE * 0.98
+			framing = 0.882
 			_wind.volume_db = -28
 			start = Vector2(1384,425)
 			face = Vector2.LEFT
 		elif destination == Trip.Place.COURT:
-			_camera.zoom = Vector2.ONE * 0.78
+			framing = 1.03
 			_wind.volume_db = -13
 			if via == &"return":
 				start = Vector2(1540, 475)
@@ -813,14 +824,15 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 			if not trip.notes.has(&"first"):
 				trip.notes[&"first"] = "Первый раз на улице за год. На крыльце аптеки горит фонарь. Вернуться надо до сумерек."
 		elif destination == Trip.Place.TRACKS:
-			_camera.zoom = Vector2.ONE * 0.81
+			framing = 1.013
 			_wind.volume_db = -15
 			start = Vector2(300,709)
 			face = Vector2.LEFT
 		else:
-			_camera.zoom = Vector2.ONE * 0.91
+			framing = 0.947
 			_wind.volume_db = -22
 			start = Vector2(1410 if via == &"side" else 808, 698)
+		_camera.zoom = Vector2.ONE * (framing / trip.scale_factor())
 		var origin := start * trip.scale_factor()
 		maxim.place(origin, face)
 		iryna.place(origin + Vector2(112 if destination == Trip.Place.TRACKS else -112,0), face)
@@ -842,7 +854,7 @@ func _finish_travel() -> void:
 		_show_lines("За окружной", [crossing, "Дальше до самого поворота тянется цепочка занесённых машин. Ирина останавливается у первой.", "Ирина: Вот на таких у нас возили больных. У водителя всегда была папка под сиденьем."])
 	elif trip.place == Trip.Place.MOTEL and not trip.notes.has(&"motel"):
 		trip.notes[&"motel"] = "За поворотом нашли гостиницу. В холле тепло. Здесь до сих пор дежурят."
-		_show_lines("Из подсобки", ["Дежурная: Дверь потяните на себя. А то я всю ночь улицу отапливать буду.", "Максим: У вас можно переночевать?", "Дежурная: Документы не спрашиваю. Имя, если хотите, впишите сами. Книгу я оставила на стойке."])
+		_show_lines("За стойкой", ["Дежурная: Дверь потяните на себя. А то я всю ночь улицу отапливать буду.", "Максим: У вас можно переночевать?", "Дежурная: Документы не спрашиваю. Имя, если хотите, впишите сами. Книгу я оставила на стойке."])
 	elif trip.place == Trip.Place.FLAT and not trip.notes.has(&"flat"):
 		trip.notes[&"flat"] = "Поднялись на третий этаж восьмого подъезда. На двери записка для тех, кому негде ночевать."
 		var arrival := "Пока соседи спорят во дворе, Ирина и Максим находят квартиру, которую показала Лида." if trip.notes.has(&"kept") else "На третьем этаже приоткрыта одна дверь. Из щели тянет воском."
@@ -931,7 +943,7 @@ func _morning_dialogue() -> void:
 
 func snapshot() -> Dictionary:
 	return {
-		"place": trip.place, "day": trip.day, "notes": trip.notes.duplicate(), "signalled": trip.signalled,
+		"place": trip.place, "world_scale": trip.scale_factor(), "day": trip.day, "notes": trip.notes.duplicate(), "signalled": trip.signalled,
 		"entered": trip.entered, "finished": trip.finished, "travelled": trip.travelled,
 		"maxim": maxim.position, "facing": maxim.facing, "iryna": iryna.position, "look": iryna.facing,
 		"waypoint": _iryna_waypoint, "trail": _trail.duplicate(), "hatch": hatch_open,
@@ -982,9 +994,31 @@ func restore(data: Dictionary) -> void:
 		_journey.load_location(data.day, _levels.ensure.bind(pack, _journey), _resume.bind(data))
 
 
+# Prior saves record everything in the old world coordinates. Reproject
+# through the original painting, then route around the current obstacles.
+func _rescale_save(original: Dictionary) -> Dictionary:
+	var old: float = original.world_scale if original.has("world_scale") else WorldScale.LEGACY[trip.place]
+	var ratio := trip.scale_factor() / old
+	if is_equal_approx(ratio, 1.0):
+		return original
+	var data := original.duplicate(true)
+	for actor in ["maxim", "iryna"]:
+		data[actor] = WalkMap.safe_position(_street, _trip_art.extent, data[actor] * ratio)
+	for mark in data.weather.prints:
+		mark[0] *= ratio
+	data.trail = WalkMap.route(_street, _trip_art.extent, data.iryna, data.maxim)
+	if data.trail.is_empty():
+		data.trail.append(data.maxim)
+	if not data.route.is_empty():
+		data.route = WalkMap.route(_street, _trip_art.extent, data.maxim, data.route.back() * ratio)
+	data.world_scale = trip.scale_factor()
+	return data
+
+
 func _resume(data: Dictionary) -> void:
 	if data.place != Trip.Place.BUNKER:
 		_enter_area(data.place, &"", true)
+		data = _rescale_save(data)
 		_trip_art.restore_weather(data.weather)
 	_passing = false
 	_touch.visible = _touch_mode

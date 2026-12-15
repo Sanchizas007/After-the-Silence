@@ -1,8 +1,9 @@
 extends RefCounted
 
+const WorldScale = preload("res://world_scale.gd")
 # Art-space positions are the contact points on the ground, not the click areas.
-const DISTRICT_SCALE := 1.12
-const FLAT_SCALE := 0.90
+const DISTRICT_SCALE := WorldScale.DISTRICT
+const FLAT_SCALE := WorldScale.FLAT
 const DISTRICT := {
 	&"baker": [Vector2(513,404), "Осмотреть пекарню"],
 	&"boxes": [Vector2(1058,386), "Прочесть записку"],

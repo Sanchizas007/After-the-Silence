@@ -2448,3 +2448,6 @@ msgstr "The game couldn’t load. Check your connection and reload the page."
 # Legacy checkpoint message from version 14.
 msgid "Браузер не сохранил контрольную точку. До закрытия игры можно продолжать."
 msgstr "The browser couldn’t save this checkpoint. You can keep playing until you close the game."
+
+msgid "Поговорить с дежурной"
+msgstr "Talk to the innkeeper"

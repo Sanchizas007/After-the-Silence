@@ -16,6 +16,12 @@ Select **English** in the upper right of the main menu or pause screen. Select *
 
 [English title screen](https://after-the-silence-bunker.nicejewel512.chatgpt.site/en-title.png) · [Dialogue](https://after-the-silence-bunker.nicejewel512.chatgpt.site/en-choice.png) · [Notebook](https://after-the-silence-bunker.nicejewel512.chatgpt.site/en-notebook.png)
 
+## Масштаб и гостиница
+
+Игровой рост Максима — 180 см, Ирины в шапке — 171 см. Рост дежурной принят за 165 см. В гостинице коснитесь дежурной или гостевой книги на стойке. [Кадр разговора](https://after-the-silence-bunker.nicejewel512.chatgpt.site/desk.png) · [Герои у кресла](https://after-the-silence-bunker.nicejewel512.chatgpt.site/chair.png)
+
+Коэффициенты всех локаций описаны в [world_scale.gd](world_scale.gd). Для каждой новой сцены сверяйте вертикальный размер с ростом персонажа и проверяйте второй предмет. Схема замеров есть в [памяти проекта](PROJECT_MEMORY.md#масштаб-персонажей-и-локаций). Сохранения содержат коэффициент локации, поэтому при изменении масштаба координаты переносятся через исходный рисунок.
+
 ## Управление
 
 - Кликните или коснитесь места, чтобы Максим пошёл туда. Выберите предмет или Ирину, чтобы он подошёл и начал осмотр или разговор. Ручное движение прерывает маршрут. На открытой лестнице коснитесь ступенек повторно для подъёма.
@@ -87,6 +93,8 @@ python3 tools/pack_walk.py /tmp/after-the-silence-walk art
 
 ```sh
 python3 tools/check_localization.py
+godot --headless --path . --fixed-fps 60 --script tests/scale_smoke.gd
+godot --headless --path . --fixed-fps 60 --script tests/scale_smoke.gd -- --touch-ui
 godot --headless --path . --fixed-fps 60 --script tests/localization_smoke.gd
 godot --headless --path . --fixed-fps 60 --script tests/localization_smoke.gd -- --touch-ui
 godot --headless --path . --fixed-fps 60 --script tests/bunker_smoke.gd
@@ -106,3 +114,5 @@ godot --headless --path . --fixed-fps 60 --script tests/fourth_day_smoke.gd -- -
 Тест третьего дня начинает с состояния у трамвая, проверяет переходы по клику, влияние записки, разные исходы встречи и ответов соседям. Загрузка во время выбора и ночной вставки проверяется отдельно. Утреннее автосохранение должно вернуть обоих героев в квартиру. Для проверки реальной записи прежнего экспорта положите файл сохранения под именем `v15-1.cfg` во временный каталог, укажите его через переменную окружения `ATS_TEST_DIR` и добавьте аргумент `--previous` после `--` в команде теста третьего дня.
 
 Тест четвёртого дня проверяет путь от квартиры до финала главы, обе записи в журнале, необязательную находку и загрузку посреди перехода, диалога и ночёвки. Для запуска со своей записью утра в квартире вместо тестовой используйте `ATS_TEST_DIR` и `--previous` с файлом `v16-1.cfg`.
+
+Тест масштаба сверяет силуэты во всех восьми ракурсах и размеры предметов во всех локациях, проверяет доступность целей, перенос старых координат и клик по дежурной. Дополнительный режим `-- --previous` читает три записи из `ATS_TEST_DIR` от версии 17. Сохраните последнюю реплику приветствия дежурной в `v17-1.cfg`, путь к ключам до регистрации в `v17-2.cfg`, позицию в проходе за стойкой в `v17-3.cfg`.

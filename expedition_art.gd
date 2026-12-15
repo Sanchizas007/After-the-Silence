@@ -1,5 +1,6 @@
 extends Node2D
 
+const WorldScale = preload("res://world_scale.gd")
 const Trip = preload("res://expedition.gd")
 const Person = preload("res://person.gd")
 # Bounds and occlusion contours are measured in source pixels.
@@ -8,8 +9,8 @@ const CONVOY_SOLIDS := [
 	Rect2(0,758,181,183), Rect2(181,785,224,156), Rect2(405,831,363,110)
 ]
 const MOTEL_SOLIDS := [
-	Rect2(0,0,1672,355), Rect2(104,504,480,121),
-	Rect2(1297,469,326,209), Rect2(1513,571,120,170)
+	Rect2(0,0,1672,415), Rect2(104,415,480,210),
+	Rect2(1319,491,300,188), Rect2(1513,571,120,170)
 ]
 const STOVE := Vector2(1590,593)
 const DISTRICT_SOLIDS := [
@@ -77,7 +78,7 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 		lamp = Vector2(434,335) * factor
 	elif motel:
 		solids = MOTEL_SOLIDS.duplicate()
-		lamp = Vector2(214,354) * factor
+		lamp = Vector2(217,378) * factor
 	elif district:
 		solids = DISTRICT_SOLIDS.duplicate()
 		lamp = Vector2(1416,323) * factor
@@ -93,8 +94,9 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 		_layer(room, 760, [[1159,697],[1269,662],[1318,692],[1321,727],[1211,761],[1158,732]])
 		_layer(room, 941, [[0,720],[330,781],[346,772],[388,781],[392,802],[733,859],[775,855],[787,906],[753,941],[0,941]])
 	elif motel:
-		_layer(room, 625, [[105,625],[109,456],[100,455],[122,361],[179,361],[187,310],[201,279],[230,279],[245,308],[251,361],[578,361],[588,456],[581,457],[585,625]])
-		_layer(room, 686, [[1294,351],[1308,340],[1437,340],[1454,311],[1484,309],[1556,346],[1618,409],[1620,654],[1541,665],[1422,661],[1417,685],[1402,685],[1372,614],[1345,606],[1296,489]])
+		_add_keeper(room)
+		_layer(room, 625, [[105,625],[109,456],[100,455],[122,361],[194,361],[197,330],[203,310],[230,310],[238,330],[240,361],[578,361],[588,456],[581,457],[585,625]])
+		_layer(room, 686, [[1319,381],[1327,371],[1435,370],[1453,344],[1482,346],[1549,387],[1578,435],[1578,654],[1541,665],[1422,661],[1417,685],[1402,685],[1372,609],[1351,566],[1319,489]])
 		_layer(room, 747, [[1550,458],[1613,436],[1615,105],[1667,105],[1672,454],[1672,744],[1635,744],[1625,701],[1558,696],[1549,716],[1538,714],[1550,671]])
 	elif district:
 		_layer(room, 834, [[79,777],[101,720],[127,723],[138,742],[181,736],[182,755],[210,747],[226,708],[252,708],[263,736],[260,779],[211,789],[190,799],[198,831],[157,838],[153,802],[91,803]])
@@ -143,6 +145,18 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 		_steps.append(step)
 
 
+func _add_keeper(room: Node2D) -> void:
+	# Sort the complete figure by her feet, between the wall and the desk.
+	var keeper := Sprite2D.new()
+	keeper.name = "Innkeeper"
+	keeper.texture = load("res://art/innkeeper.png")
+	keeper.position = Trip.DayFour.KEEPER_FEET * factor
+	keeper.offset.y = -keeper.texture.get_height() * 0.5
+	keeper.scale = Vector2.ONE * WorldScale.KEEPER_M * WorldScale.VERTICAL / 1508.0
+	keeper.self_modulate = Color("#c6c1bb")
+	room.add_child(keeper)
+
+
 func _layer(room: Node2D, y: int, outline: Array) -> void:
 	var layer := Polygon2D.new()
 	layer.position.y = y * factor
@@ -182,7 +196,7 @@ func _process(delta: float) -> void:
 
 func update_actor(actor: Person, index: int) -> void:
 	var source := lamp
-	var chest := actor.position - Vector2(0,86)
+	var chest := actor.position - Vector2(0, actor.standing_height() * 0.48)
 	if _trip.place == Trip.Place.MOTEL and chest.distance_to(STOVE * factor) < chest.distance_to(source):
 		source = STOVE * factor
 	var light := 1.0 - smoothstep(45.0, 250.0, chest.distance_to(source))

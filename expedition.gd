@@ -1,14 +1,15 @@
 extends RefCounted
 
+const WorldScale = preload("res://world_scale.gd")
 # Story choices and observations persist across doors and overnight stops.
 # Location IDs are persisted. Only append new values.
 enum Place { BUNKER, COURT, SHOP, TRACKS, DISTRICT, FLAT, CONVOY, MOTEL }
 const PACK_KEYS := ["", "court", "shop", "tracks", "district", "flat", "convoy", "motel"]
 const DayThree = preload("res://day_three.gd")
 const DayFour = preload("res://day_four.gd")
-const COURT_SCALE := 1.32
-const SHOP_SCALE := 1.04
-const TRACKS_SCALE := 1.25
+const COURT_SCALE := WorldScale.COURT
+const SHOP_SCALE := WorldScale.SHOP
+const TRACKS_SCALE := WorldScale.TRACKS
 const LEGEND := {
 	&"homes": [Vector2(72, 510), "В жилой квартал"],
 	&"crossing": [Vector2(1572, 374), "К трамвайным путям"],
