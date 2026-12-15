@@ -1,4 +1,4 @@
-name: Verify chapter I day 4
+name: Check v16 save migration and capture day four
 on:
   push:
     branches: [verify/day-4-web]
@@ -11,47 +11,73 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          fetch-depth: 8
           persist-credentials: false
-      - name: Install Godot 4.7.2 and matching Web templates
+      - name: Import v16 and this revision using Godot 4.7.2
         working-directory: ${{ runner.temp }}
         run: |
           set -eu
-          GODOT="$RUNNER_TEMP/godot"
-          echo "GODOT=$GODOT" >> "$GITHUB_ENV"
-          version=4.7.2
-          base="https://github.com/godotengine/godot-builds/releases/download/$version-stable"
-          exe="Godot_v$version-stable_linux.x86_64"
-          templates="Godot_v$version-stable_export_templates.tpz"
-          for file in "$exe.zip" "$templates" SHA512-SUMS.txt; do
+          base="https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable"
+          exe="Godot_v4.7.2-stable_linux.x86_64"
+          for file in "$exe.zip" SHA512-SUMS.txt; do
             curl --fail --silent --show-error --location --retry 2 -O "$base/$file"
           done
-          for file in "$exe.zip" "$templates"; do
-            grep -F "$file" SHA512-SUMS.txt | sha512sum --check
-          done
+          grep -F "$exe.zip" SHA512-SUMS.txt | sha512sum --check
           unzip -q "$exe.zip"
-          mv "$exe" "$GODOT"
-          "$GODOT" --version
-          dest="$HOME/.local/share/godot/export_templates/$version.stable"
-          mkdir -p "$dest"
-          unzip -qj "$templates" 'templates/web*' -d "$dest"
-      - name: Import and build Web including independent pack check
+          mv "$exe" godot
+          echo "GODOT=$RUNNER_TEMP/godot" >> "$GITHUB_ENV"
+          mkdir v16 images
+          git -C "$GITHUB_WORKSPACE" archive 3c8a02ff09428c98488b95a1066b68d8d83e901c | tar -xC v16
+          ./godot --headless --path v16 --editor --import --quit > import-v16.log
+          ./godot --headless --path "$GITHUB_WORKSPACE" --editor --import --quit > import-current.log
+      - name: Save after the apartment night using the original project
+        run: |
+          set -eu
+          export ATS_TEST_DIR="$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/v16"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('tests/third_day_smoke.gd')
+          s = p.read_text()
+          p.write_text(s.replace('func _finish() -> void:', '''func _finish() -> void:
+          \tif not failures:
+          \t\tvar target := Main.Saves.new(artifacts.path_join("v16-"))
+          \t\t_check(target.write(1,app.saves.read(0)), "Write a v16 fixture")'''))
+          PY
+          timeout 75 "$GODOT" --headless --path . --fixed-fps 60 --script tests/third_day_smoke.gd
+          test -s "$ATS_TEST_DIR/v16-1.cfg"
+      - name: Load the actual v16 slot, finish the chapter and capture the touch layout
         run: |
           set -eo pipefail
-          sh tools/build_web.sh 2>&1 | tee "$RUNNER_TEMP/export.log"
-          if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/export.log"; then exit 1; fi
-      - name: Verify chapter with desktop and touch controls
-        run: |
-          set -eo pipefail
-          for test in fourth_day third_day story outing bunker; do
-            for mode in desktop touch-ui; do
-              log="$RUNNER_TEMP/$test-$mode.log"
-              timeout 60 "$GODOT" --headless --path . --fixed-fps 60 --script "tests/${test}_smoke.gd" -- "--$mode" 2>&1 | tee "$log"
-              if grep -E 'SCRIPT ERROR|^ERROR:' "$log"; then exit 1; fi
-            done
+          export ATS_TEST_DIR="$RUNNER_TEMP"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path('tests/fourth_day_smoke.gd').read_text()
+          for where, name in [('await _point(Vector2(432,304))','convoy'),('await _point(Vector2(71,817))','motel'),('game._journey.cycle(1)','keeper'),('await _resume(3)','night')]:
+              pos = '\t' + where
+              assert source.count(pos) == 1
+              source = source.replace(pos, '\t_capture("' + name + '")\n' + pos)
+          source += '''
+          func _capture(label: String) -> void:
+          \tRenderingServer.force_draw(true)
+          \tvar frame := root.get_texture().get_image()
+          \tvar dest := OS.get_environment("ATS_TEST_DIR").path_join("images")
+          \t_check(frame.save_jpg(dest.path_join(label + ".jpg"), 0.94) == OK, "Capture " + label)
+          \tframe.resize(800, 450, Image.INTERPOLATE_LANCZOS)
+          \tframe.save_jpg(dest.path_join(label + ".thumb.jpg"), 0.78)
+          '''
+          Path('tests/review.gd').write_text(source)
+          PY
+          timeout 260 xvfb-run -a "$GODOT" --path . --disable-render-loop --audio-driver Dummy --fixed-fps 60 --script tests/review.gd -- --previous --touch-ui 2>&1 | tee "$RUNNER_TEMP/migration.log"
+          grep -F 'Fourth day, convoy, register, night and chapter end passed.' "$RUNNER_TEMP/migration.log"
+          if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/migration.log"; then exit 1; fi
+          for image in convoy motel keeper night; do
+            base64 -w 3500 "$RUNNER_TEMP/images/$image.thumb.jpg" | sed "s/^/frame-$image /"
           done
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: after-the-silence-day-four
-          path: build/web/
+          name: day-four-frames
+          path: ${{ runner.temp }}/images/
           retention-days: 3
           if-no-files-found: error
