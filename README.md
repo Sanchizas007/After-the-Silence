@@ -18,9 +18,11 @@ Select **English** in the upper right of the main menu or pause screen. Select *
 
 ## Масштаб и гостиница
 
-Игровой рост Максима — 180 см, Ирины в шапке — 171 см. Рост дежурной принят за 165 см. В гостинице коснитесь дежурной или гостевой книги на стойке. [Кадр разговора](https://after-the-silence-bunker.nicejewel512.chatgpt.site/desk.png) · [Герои у кресла](https://after-the-silence-bunker.nicejewel512.chatgpt.site/chair.png)
+Игровой рост Максима — 180 см, Ирины в шапке — 171 см. Рост дежурной принят за 165 см. Дежурная сидит за стойкой и смотрит на журнал. Для разговора коснитесь её или книги. [Кадр разговора](https://after-the-silence-bunker.nicejewel512.chatgpt.site/desk.png) · [Герои у кресла](https://after-the-silence-bunker.nicejewel512.chatgpt.site/chair.png)
 
 Коэффициенты всех локаций описаны в [world_scale.gd](world_scale.gd). Для каждой новой сцены сверяйте вертикальный размер с ростом персонажа и проверяйте второй предмет. Схема замеров есть в [памяти проекта](PROJECT_MEMORY.md#масштаб-персонажей-и-локаций). Сохранения содержат коэффициент локации, поэтому при изменении масштаба координаты переносятся через исходный рисунок.
+
+[Максим и Ирина в холле](https://after-the-silence-bunker.nicejewel512.chatgpt.site/pair.png) · [Запись прохода по гостинице](https://after-the-silence-bunker.nicejewel512.chatgpt.site/inn.mp4)
 
 ## Управление
 
@@ -72,11 +74,13 @@ python3 -m http.server 3000 -d build/web
 
 ## Кадры ходьбы
 
-Игровые спрайты Максима и Ирины лежат в `art/footsteps_*.webp`. Кадры пересчитываются в Blender 4.3, для упаковки нужен Python с Pillow. Общая текстура одежды и рюкзаков лежит в `tools/character_art/shelter.png`. Одновременно с атласами обновляется `art/boot_contacts.gd` с положениями подошв для теней. Рендерите в новый промежуточный каталог, поскольку Blender пропускает готовые кадры.
+Blender 4.3 рассчитывает 1 040 кадров размером 448 × 448. Для каждого героя есть восемь ракурсов по 65 поз, включая стойку и три фазы интенсивности шага. Одежда и рюкзаки используют общую текстуру `tools/character_art/shelter.png`. Отдельный слой лиц и волос `art/portraits.png` следует за головой. Для каждой позы в `art/head_pivots.gd` записано положение сустава в метрах. Положение подошв для теней и следов находится в `art/boot_contacts.gd`.
+
+Рендерите в новый промежуточный каталог. Blender пропускает готовые кадры, чтобы можно было продолжить прерванную работу. Упаковщик Godot сохраняет восемь ресурсов `art/footsteps_*.res`. В каждом хранятся сжатые кадры WebP и координаты их границ в исходном рендере. У каждого героя свой кэш из 65 текстур. При сборке ресурсов для новой версии сохраните порядок кадров в `tools/render_walk.py`, `tools/pack_walk.gd` и `person.gd`.
 
 ```sh
 blender -b --python-exit-code 1 --python tools/render_walk.py -- /tmp/after-the-silence-walk
-python3 tools/pack_walk.py /tmp/after-the-silence-walk art
+godot --headless --path . --script tools/pack_walk.gd -- /tmp/after-the-silence-walk art
 ```
 
 ## Материалы вылазки

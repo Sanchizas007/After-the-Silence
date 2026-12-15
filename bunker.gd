@@ -720,7 +720,7 @@ func _track_camera() -> void:
 		look_ahead = 259.0
 	elif trip.place == Trip.Place.MOTEL:
 		# Keep the clerk visible above the visitors and the cards below the stick.
-		look_ahead = 290.0
+		look_ahead = 320.0
 	elif trip.place == Trip.Place.DISTRICT:
 		look_ahead = 158.0
 	elif trip.place == Trip.Place.FLAT:
@@ -796,7 +796,7 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 			start = Vector2(253,601)
 			face = Vector2.RIGHT
 		elif destination == Trip.Place.MOTEL:
-			framing = 0.892
+			framing = 0.834
 			_wind.volume_db = -28
 			start = Vector2(449,719)
 		elif destination == Trip.Place.DISTRICT:

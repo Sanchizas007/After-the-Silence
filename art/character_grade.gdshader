@@ -10,13 +10,14 @@ void vertex() {
 
 void fragment() {
 	vec4 paint = texture(TEXTURE, UV);
-	// Restore fine strokes at small scale, without a bright alpha outline.
-	vec2 px = TEXTURE_PIXEL_SIZE;
-	vec4 around = 0.25 * (texture(TEXTURE, UV + vec2(px.x, 0.0)) +
-		texture(TEXTURE, UV - vec2(px.x, 0.0)) +
-		texture(TEXTURE, UV + vec2(0.0, px.y)) +
-		texture(TEXTURE, UV - vec2(0.0, px.y)));
-	paint.rgb += 0.55 * (paint.rgb - around.rgb) * smoothstep(0.82, 1.0, around.a);
+	// Filter the fine grain in the cloth in source texels. A full-resolution
+	// portrait already samples the smaller mip levels at gameplay distances.
+	if (TEXTURE_PIXEL_SIZE.x > 0.002) {
+		vec2 d = TEXTURE_PIXEL_SIZE * 0.56;
+		vec4 around = 0.25 * (texture(TEXTURE, UV + d) + texture(TEXTURE, UV - d)
+			+ texture(TEXTURE, UV + vec2(d.x, -d.y)) + texture(TEXTURE, UV + vec2(-d.x, d.y)));
+		paint.rgb = mix(paint.rgb, around.rgb, 0.42 * smoothstep(0.75, 1.0, around.a));
+	}
 	float luminance = dot(paint.rgb, vec3(0.2126, 0.7152, 0.0722));
 	vec3 cloth = mix(vec3(luminance), paint.rgb, 0.86);
 	float side = clamp(local.x / 45.0, -1.0, 1.0) * light_side;

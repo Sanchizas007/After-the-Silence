@@ -3,17 +3,35 @@ extends CharacterBody2D
 const WorldScale = preload("res://world_scale.gd")
 enum Compass { NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST, NORTHWEST }
 
+const HeadPivots = preload("res://art/head_pivots.gd")
+const PORTRAITS := preload("res://art/portraits.png")
+# Frontal through rear. The reverse profiles use the same painted features
+# on a separately rendered body, with the braid on its original shoulder.
+const FACE_RECTS := [
+	Rect2(83,4,252,374), Rect2(478,3,268,371), Rect2(842,4,312,360),
+	Rect2(1247,6,301,352), Rect2(1665,6,262,345),
+	Rect2(83,402,253,364), Rect2(475,403,264,359), Rect2(839,404,296,348),
+	Rect2(1247,404,291,337), Rect2(1666,404,261,335)
+]
+# Offsets from the Blender head joint in world pixels, before camera zoom.
+const HEAD_RECTS := [
+	Rect2(-15,-25,30,45), Rect2(-17,-25,34,44), Rect2(-19,-25,36,41),
+	Rect2(-19,-24,36,40), Rect2(-15,-23,30,39),
+	Rect2(-15,-26,30,44), Rect2(-17,-26,33,43), Rect2(-19,-26,35,41),
+	Rect2(-19,-25,35,39), Rect2(-15,-25,30,38)
+]
 const BootContacts = preload("res://art/boot_contacts.gd")
 const GRADE := preload("res://art/character_grade.gdshader")
-const WALK_SHEETS := [
-	preload("res://art/footsteps_north.webp"),
-	preload("res://art/footsteps_northeast.webp"),
-	preload("res://art/footsteps_east.webp"),
-	preload("res://art/footsteps_southeast.webp"),
-	preload("res://art/footsteps_south.webp"),
-	preload("res://art/footsteps_southwest.webp"),
-	preload("res://art/footsteps_west.webp"),
-	preload("res://art/footsteps_northwest.webp"),
+const Sheet = preload("res://walk_sheet.gd")
+const WALK_SHEETS: Array[Sheet] = [
+	preload("res://art/footsteps_north.res"),
+	preload("res://art/footsteps_northeast.res"),
+	preload("res://art/footsteps_east.res"),
+	preload("res://art/footsteps_southeast.res"),
+	preload("res://art/footsteps_south.res"),
+	preload("res://art/footsteps_southwest.res"),
+	preload("res://art/footsteps_west.res"),
+	preload("res://art/footsteps_northwest.res"),
 ]
 const DIAGONAL_SLOPE := 0.566388
 const HEADINGS: Array[Vector2] = [
@@ -36,15 +54,15 @@ const ACCELERATION := 8.5
 const BRAKING := 12.5
 const FIRST_PHASE := 0.24
 
-const CELL_SIZE := Vector2(144, 228)
-const CELL_IN_RENDER := Vector2(56, 24)
-const SPRITE_SCALE := DRAW_SIZE / 256.0
-const SHEET_COLUMNS := 13
+const RENDER_SIZE := 448.0
+const CACHE_LIMIT := 65
+const SPRITE_SCALE := DRAW_SIZE / RENDER_SIZE
 const POSE_COUNTS := [32, 16, 16]
 const POSE_OFFSETS := [0, 32, 48]
 const POSES_PER_PERSON := 64
 const FIRST_IDLE := 128
 
+var _textures := {}
 var iryna := false
 var facing := Vector2.UP
 var walk_frame := -1
@@ -200,10 +218,38 @@ func _draw_shadow() -> void:
 		_shadow.draw_texture_rect(_soft_spot, Rect2(-28, -16, 56, 32), false, Color(1, 1, 1, weight * 0.89))
 
 
+func _body_texture(pose: int) -> Texture2D:
+	var key := Vector2i(walk_direction, pose)
+	if not _textures.has(key):
+		if _textures.size() >= CACHE_LIMIT:
+			_textures.erase(_textures.keys()[0])
+		_textures[key] = ImageTexture.create_from_image(WALK_SHEETS[walk_direction].decode(pose))
+	return _textures[key]
+
+
+func head_rect() -> Rect2:
+	var frame := walk_frame if walk_frame >= 0 else POSES_PER_PERSON
+	var joint: Vector3 = HeadPivots.HEADS[frame + int(iryna) * (POSES_PER_PERSON + 1)]
+	var forward := (HEADINGS[walk_direction] / FLOOR_PROJECTION).normalized()
+	var right := Vector2(-forward.y, forward.x)
+	var horizontal := Vector2(joint.x, joint.y)
+	var pivot := Vector2(right.dot(horizontal) * WorldScale.WIDTH,
+			forward.dot(horizontal) * WorldScale.DEPTH - joint.z * WorldScale.VERTICAL)
+	var bounds: Rect2 = HEAD_RECTS[absi(walk_direction - Compass.SOUTH) + int(iryna) * 5]
+	if walk_direction > Compass.SOUTH:
+		bounds.position.x = -bounds.end.x
+	bounds.position += pivot
+	return bounds
+
+
 func _draw() -> void:
 	var pose := FIRST_IDLE + int(iryna) if walk_frame < 0 else walk_frame + POSES_PER_PERSON * int(iryna)
-	@warning_ignore("integer_division")
-	var tile := Vector2(pose % SHEET_COLUMNS, pose / SHEET_COLUMNS)
-	var cell := Rect2(tile * CELL_SIZE, CELL_SIZE)
-	var art_bounds := Rect2(CELL_IN_RENDER * SPRITE_SCALE - FOOT_ORIGIN, CELL_SIZE * SPRITE_SCALE)
-	draw_texture_rect_region(WALK_SHEETS[walk_direction], art_bounds, cell, ambient_grade)
+	var body := _body_texture(pose)
+	var origin: Vector2 = WALK_SHEETS[walk_direction].origins[pose]
+	var art_bounds := Rect2(origin * SPRITE_SCALE - FOOT_ORIGIN, body.get_size() * SPRITE_SCALE)
+	draw_texture_rect(body, art_bounds, false, ambient_grade)
+	var face := head_rect()
+	if walk_direction > Compass.SOUTH:
+		face.size.x *= -1
+	var view := absi(walk_direction - Compass.SOUTH) + int(iryna) * 5
+	draw_texture_rect_region(PORTRAITS, face, FACE_RECTS[view], ambient_grade)

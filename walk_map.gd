@@ -39,7 +39,7 @@ static func pick(point: Vector2, targets: Dictionary, scale_factor: float) -> St
 		# Iryna's generous hit box can reach up over the book from the rug.
 		if DayFour.OPEN_BOOK.has_point(point / scale_factor):
 			return &"register"
-		var head := DayFour.KEEPER_FEET * scale_factor - Vector2(0, Person.WorldScale.KEEPER_M * Person.WorldScale.VERTICAL)
+		var head := DayFour.KEEPER_FEET * scale_factor - Vector2(0, Person.WorldScale.SEATED_KEEPER)
 		if Rect2(head - Vector2(38,0), Vector2(76,DayFour.COUNTER_TOP * scale_factor - head.y)).has_point(point):
 			return &"register"
 	if targets.has(&"iryna") and Rect2(targets[&"iryna"][0] - Vector2(46,198), Vector2(92,204)).has_point(point):

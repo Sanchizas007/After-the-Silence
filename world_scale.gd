@@ -9,6 +9,8 @@ const CAMERA_ANGLE := deg_to_rad(39.0)
 const WIDTH := 132.0
 const VERTICAL := WIDTH * cos(CAMERA_ANGLE)
 const DEPTH := WIDTH * sin(CAMERA_ANGLE)
+# A seated, slightly stooped figure. Her boots lie forward of her hips.
+const SEATED_KEEPER := (KEEPER_M - 0.43) * VERTICAL + 0.29 * DEPTH
 
 # World pixels per painted pixel. Measure one vertical edge at a single
 # depth (sill to lintel, or front foot to worktop), never across the top.

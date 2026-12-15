@@ -117,8 +117,10 @@ func _check_scale(bunker: Bunker) -> void:
 	_check(cot_width > 0.72 and cot_width < 0.94, "Two adult sleeping places fit across the beds")
 	_check(Bunker.Art.HATCH.size.x / scale > 0.78, "Door clears a loaded backpack")
 	_check(Person.BootContacts.SOLES.size() == 4 * (Person.POSES_PER_PERSON + 1), "Each pose has two boot contacts")
-	for sheet: Texture2D in Person.WALK_SHEETS:
-		_check(sheet.get_size() == Person.CELL_SIZE * Vector2(Person.SHEET_COLUMNS, 10), "All poses fit their atlas")
+	_check(Person.HeadPivots.HEADS.size() * 2 == Person.BootContacts.SOLES.size(), "Every pose has a head joint")
+	for sheet in Person.WALK_SHEETS:
+		_check(sheet.frames.size() == Person.FIRST_IDLE + 2 and sheet.origins.size() == sheet.frames.size(),
+			"Every direction contains two full walks and idle poses")
 	_check(bunker.maxim.position.x < Bunker.Art.TABLE.position.x, "Maxim starts in the clear aisle")
 
 

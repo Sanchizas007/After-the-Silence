@@ -146,13 +146,13 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 
 
 func _add_keeper(room: Node2D) -> void:
-	# Sort the complete figure by her feet, between the wall and the desk.
+	# The chair sits behind the register. Sort at the toes below the counter.
 	var keeper := Sprite2D.new()
 	keeper.name = "Innkeeper"
 	keeper.texture = load("res://art/innkeeper.png")
 	keeper.position = Trip.DayFour.KEEPER_FEET * factor
-	keeper.offset.y = -keeper.texture.get_height() * 0.5
-	keeper.scale = Vector2.ONE * WorldScale.KEEPER_M * WorldScale.VERTICAL / 1508.0
+	keeper.offset.y = -keeper.texture.get_height() * 0.5 + 16.0
+	keeper.scale = Vector2.ONE * WorldScale.SEATED_KEEPER / 1468.0
 	keeper.self_modulate = Color("#c6c1bb")
 	room.add_child(keeper)
 

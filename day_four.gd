@@ -10,7 +10,7 @@ const CONVOY := {
 	&"suitcase": [Vector2(1240,727), "Осмотреть чемодан"],
 	&"sign": [Vector2(1550,413), "Прочесть указатель"]
 }
-const KEEPER_FEET := Vector2(465, 465)
+const KEEPER_FEET := Vector2(398, 477)
 const COUNTER_TOP := 361.0
 const OPEN_BOOK := Rect2(295,382,118,55)
 const MOTEL := {

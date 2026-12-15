@@ -22,16 +22,26 @@ func _run() -> void:
 	var g := app.game
 	_check(is_equal_approx(g.maxim.standing_height() / Scale.VERTICAL, 1.80), "Maxim's height")
 	_check(is_equal_approx(g.iryna.standing_height() / Scale.VERTICAL, 1.71), "Iryna's height with hat")
-	# The projected crown varies a little with the orientation of the head.
-	for actor in [g.maxim, g.iryna]:
-		var pose := Person.FIRST_IDLE + int(actor.iryna)
-		@warning_ignore("integer_division")
-		var tile := Vector2(pose % Person.SHEET_COLUMNS, pose / Person.SHEET_COLUMNS)
-		var cell := Rect2i(tile * Person.CELL_SIZE, Person.CELL_SIZE)
-		for sheet: Texture2D in Person.WALK_SHEETS:
-			var top := sheet.get_image().get_region(cell).get_used_rect().position.y
-			var crown := Person.FOOT_ORIGIN.y - (top + Person.CELL_IN_RENDER.y) * Person.SPRITE_SCALE
-			_check(absf(crown - actor.standing_height()) < 0.10 * Scale.VERTICAL, "Sprite matches standing height")
+	# Include the painted crown in the projected height and check every WebP
+	# can be decoded without loading all the walking textures at once.
+	for i in Person.WALK_SHEETS.size():
+		var sheet := Person.WALK_SHEETS[i]
+		for pose in sheet.frames.size():
+			var image := sheet.decode(pose)
+			_check(image != null and image.has_mipmaps() and image.get_height() >= 230, "HD walk frame %d/%d" % [i,pose])
+			if image == null:
+				continue
+			var iryna := pose == Person.FIRST_IDLE + 1 or (pose >= Person.POSES_PER_PERSON and pose < Person.FIRST_IDLE)
+			var actor := g.iryna if iryna else g.maxim
+			actor.walk_direction = i as Person.Compass
+			actor.walk_frame = -1 if pose >= Person.FIRST_IDLE else pose % Person.POSES_PER_PERSON
+			var bounds := Rect2(sheet.origins[pose] * Person.SPRITE_SCALE - Person.FOOT_ORIGIN,
+				Vector2(image.get_size()) * Person.SPRITE_SCALE)
+			var rect := actor.head_rect()
+			_check(bounds.has_point(rect.get_center()), "Head stays on body %d/%d" % [i,pose])
+			if actor.walk_frame == -1:
+				var crown := -minf(rect.position.y, bounds.position.y)
+				_check(absf(crown - actor.standing_height()) < 0.10 * Scale.VERTICAL, "Standing height %d/%d" % [i,pose])
 	# Cross-check the calibration edge against a different feature in each painting.
 	_check(absf(242 / Scale.WIDTH - 1.83) < 0.05, "Bunker table width")
 	_check(absf(180 * Scale.COURT / Scale.WIDTH - 1.85) < 0.15, "Bench width")
@@ -73,7 +83,9 @@ func _run() -> void:
 	var keeper := g._street.get_node_or_null("Innkeeper") as Sprite2D
 	_check(keeper != null and keeper.is_visible_in_tree(), "Clerk is in the room during her greeting")
 	if keeper:
-		var head := keeper.position - Vector2(0, Scale.KEEPER_M * Scale.VERTICAL - 20)
+		var head := keeper.position - Vector2(0, Scale.SEATED_KEEPER - 20)
+		var table := Trip.DayFour.COUNTER_TOP * Scale.MOTEL
+		_check(table - head.y > 45 and table - head.y < 83, "Seated behind the desk")
 		var at := g.get_canvas_transform() * head
 		_check(at.y > 80 and at.y < 340 and g._dialogue.visible, "Keeper visible above dialogue")
 		g._close_dialogue()
