@@ -78,8 +78,6 @@ var _target: StringName = &""
 var _lines: Array[String] = []
 # One painting per line of the current scene; the last one stays up.
 var _stills: Array[String] = []
-# A scene without a picture can still be read aloud: chapter and day openings.
-var _voiced := false
 var _line_index := 0
 var _iryna_waypoint := 0
 
@@ -484,11 +482,10 @@ func _open_hatch() -> void:
 		create_tween().tween_property(_shelter, "modulate", Color("#555e70"), 0.8)
 
 
-func _show_lines(speaker: String, lines: Array, options := {}, portrait := false, stills := [], voiced := false) -> void:
+func _show_lines(speaker: String, lines: Array, options := {}, portrait := false, stills := []) -> void:
 	_lines.assign(lines)
 	_options = options
 	_stills.assign(stills)
-	_voiced = voiced
 	var paintings := {Trip.Place.SHOP: "nina", Trip.Place.TRACKS: "booth", Trip.Place.DISTRICT: "strangers", Trip.Place.CONVOY: "manifest", Trip.Place.MOTEL: "keeper",
 		Trip.Place.CELLAR: "handover", Trip.Place.GALLEY: "scarf", Trip.Place.JETTY: "ferry" if trip.notes.has(&"sailed") else "boathouse"}
 	_journey.set_portrait(portrait, _stills[0] if not _stills.is_empty() else paintings.get(trip.place, ""))
@@ -524,9 +521,9 @@ func _refresh_dialogue() -> void:
 			break
 	_speaker.visible = not _speaker.text.is_empty()
 	# Voice-over only in the illustrated scenes; walking and talking stay text.
-	if _journey._portrait.visible and not _stills.is_empty():
-		_journey.set_portrait(true, _stills[mini(_line_index, _stills.size() - 1)])
-	if _journey._portrait.visible or _voiced:
+	if _journey._portrait.visible:
+		if not _stills.is_empty():
+			_journey.set_portrait(true, _stills[mini(_line_index, _stills.size() - 1)])
 		_voice.say(_lines[_line_index])
 	else:
 		_voice.stop()
@@ -577,7 +574,6 @@ func _close_dialogue() -> void:
 	_journey.set_choices({})
 	_journey.set_portrait(false)
 	_stills.clear()
-	_voiced = false
 	_voice.stop()
 	_journey.journal_button.disabled = false
 
@@ -715,7 +711,7 @@ func _trip_action(id: StringName) -> void:
 		return
 	_objective.text = trip.objective()
 	if result.has("lines"):
-		_show_lines(result.who, result.lines, result.choices, result.portrait, result.get("stills", []), result.get("voiced", false))
+		_show_lines(result.who, result.lines, result.choices, result.portrait, result.get("stills", []))
 	for key in milestones:
 		if trip.notes.has(key) and not reached.has(key):
 			autosave.emit()
@@ -942,7 +938,7 @@ func _finish_travel() -> void:
 		var welcome := Trip.Crossing.arrive(Trip.PACK_KEYS[trip.place], trip.notes)
 		_objective.text = trip.objective()
 		if welcome.has("lines"):
-			_show_lines(welcome.who, welcome.lines, welcome.choices, welcome.portrait, welcome.get("stills", []), welcome.get("voiced", false))
+			_show_lines(welcome.who, welcome.lines, welcome.choices, welcome.portrait, welcome.get("stills", []))
 		if welcome.has("sound"):
 			_play_sound(welcome.sound, -11)
 	elif trip.place == Trip.Place.CONVOY and not trip.notes.has(&"convoy"):
@@ -1032,19 +1028,19 @@ func _morning_dialogue() -> void:
 	_pending = {}
 	_touch.visible = _touch_mode
 	if trip.day == 6:
-		_show_lines("День 6", ["Под утро стук повторяется. Из-за железной двери слышно, как женщина просит принести воды.", "Ирина: Слышишь, как она дышит? Подержи кружку. Я только зашнуруюсь.", "Максим: Пойдём вместе."], {}, false, [], true)
+		_show_lines("День 6", ["Под утро стук повторяется. Из-за железной двери слышно, как женщина просит принести воды.", "Ирина: Слышишь, как она дышит? Подержи кружку. Я только зашнуруюсь.", "Максим: Пойдём вместе."])
 	elif trip.day == 5:
 		var book := "Дежурная: Про ваш вагон уже спрашивали. Я им показала, где вы написали. Плакали оба." if trip.notes.has(&"route_public") else "Дежурная: Ночью двое из города про больницу спрашивали. Я им сказала, что в книге только номер комнаты."
 		var mail := "В дверях брат дежурной стряхивает с чемодана снег. Уже под крышкой видны сухие уголки открыток." if trip.notes.has(&"mail") else "Дежурная вешает ключ на крючок и тянется за керосином."
-		_show_lines("Глава I   ·   Люк", [book, mail, "Ирина: Макс, я ночью записала наш адрес.", "Максим: Харьков?", "Ирина: Нет. Шестой номер. На одну ночь у нас опять был адрес."], {}, false, [], true)
+		_show_lines("Глава I   ·   Люк", [book, mail, "Ирина: Макс, я ночью записала наш адрес.", "Максим: Харьков?", "Ирина: Нет. Шестой номер. На одну ночь у нас опять был адрес."])
 	elif trip.day == 4:
 		var wake := "Утром по батарее снова стучат. На этот раз Ирина отвечает первой." if not trip.notes.has(&"silent") else "Утром Максим нащупывает на подоконнике ложку. После долгой паузы кладёт её обратно."
 		var road := "Максим: Пойдём под аркой с фотографии. За ней уже окружная." if trip.notes.has(&"album") else "Максим: Дойдём до края квартала. Оттуда должна быть видна окружная."
-		_show_lines("День 4", [wake, "Максим: Вспомнил. По утрам нас будил фургон. Внизу у магазина разгружали хлеб.", "Ирина: А я всё злилась на них. Хоть бы раз приехали попозже.", road], {}, false, [], true)
+		_show_lines("День 4", [wake, "Максим: Вспомнил. По утрам нас будил фургон. Внизу у магазина разгружали хлеб.", "Ирина: А я всё злилась на них. Хоть бы раз приехали попозже.", road])
 	elif trip.day == 3:
-		_show_lines("День 3", ["Со двора доносится скрип. Где-то за поворотом открывают и закрывают дверь.", "Ирина: Слышал? В тех домах есть люди.", "Максим: Сначала найдём, что поесть. А потом решим, стоит ли к ним идти."], {}, false, [], true)
+		_show_lines("День 3", ["Со двора доносится скрип. Где-то за поворотом открывают и закрывают дверь.", "Ирина: Слышал? В тех домах есть люди.", "Максим: Сначала найдём, что поесть. А потом решим, стоит ли к ним идти."])
 	else:
-		_show_lines("День 2", ["В кружках ещё осталась вода. У двери стоят две пары сухих ботинок.", "Ирина: Мне всю ночь снился звонок трамвая. Я вспомнила, где была первая остановка. Давай посмотрим на карту."], {}, false, [], true)
+		_show_lines("День 2", ["В кружках ещё осталась вода. У двери стоят две пары сухих ботинок.", "Ирина: Мне всю ночь снился звонок трамвая. Я вспомнила, где была первая остановка. Давай посмотрим на карту."])
 	_update_prompt()
 	autosave.emit()
 
@@ -1058,7 +1054,7 @@ func snapshot() -> Dictionary:
 		"surface": reached_surface, "cans": art.cans_remaining, "objective": _objective.text,
 		"journal": _journey.journal.visible, "scroll": _journey._scroll.scroll_vertical,
 		"portrait": _journey._portrait.visible, "speaker": _scene_title, "line": _line_index,
-		"lines": _lines.duplicate() if _dialogue.visible else [], "options": _options.duplicate(), "stills": _stills.duplicate(), "voiced": _voiced,
+		"lines": _lines.duplicate() if _dialogue.visible else [], "options": _options.duplicate(), "stills": _stills.duplicate(),
 		"selected": _journey._selected, "wind": _bed_level - BED_TRIM.get(_bed, 0.0), "pending": _pending.duplicate(),
 		"route": _route.duplicate(), "target": _destination,
 		"weather": _trip_art.weather() if trip.place != Trip.Place.BUNKER else {}
@@ -1158,7 +1154,7 @@ func _resume(data: Dictionary) -> void:
 		_marker.position = _route.back()
 		_marker.show()
 	if not data.lines.is_empty():
-		_show_lines(data.speaker, data.lines, data.options, data.portrait, data.get("stills", []), data.get("voiced", false))
+		_show_lines(data.speaker, data.lines, data.options, data.portrait, data.get("stills", []))
 		_line_index = data.line
 		_refresh_dialogue()
 		if _journey.choosing():

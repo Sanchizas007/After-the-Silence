@@ -517,42 +517,9 @@
   "en_shown": "That’s right. Two people came by yesterday. Kept asking who went where. Take the key to six off the wall."
  },
  {
-  "key": "73d803aa5d3a",
-  "pack": "landing",
-  "scene": "crossing.gd:arrive:205",
-  "speaker": "narrator",
-  "voice": "male",
-  "source": "К полудню дорога обрывается. За рекой звонит колокол. Ветер доносит только первый удар и половину второго.",
-  "ru": "К полудню дорога обрывается. За рекой звонит колокол. Ветер доносит только первый удар и половину второго.",
-  "en": "By noon the road breaks off. A bell rings across the river. The wind carries only the first toll and half of the second.",
-  "en_shown": "By noon the road breaks off. A bell rings across the river. The wind carries only the first toll and half of the second."
- },
- {
-  "key": "3c7f771d3d41",
-  "pack": "landing",
-  "scene": "crossing.gd:arrive:205",
-  "speaker": "Максим",
-  "voice": "male",
-  "source": "Максим: Помнишь, ты боялась здесь ехать? Всё время считала стыки.",
-  "ru": "Помнишь, ты боялась здесь ехать? Всё время считала стыки.",
-  "en": "Remember how scared you were of crossing here? You counted the joints the whole way.",
-  "en_shown": "Remember how scared you were of crossing here? You counted the joints the whole way."
- },
- {
-  "key": "80f2429e8ace",
-  "pack": "landing",
-  "scene": "crossing.gd:arrive:205",
-  "speaker": "Ирина",
-  "voice": "female",
-  "source": "Ирина: Сорок два. Я и сейчас помню.",
-  "ru": "Сорок два. Я и сейчас помню.",
-  "en": "Forty-two. I still remember.",
-  "en_shown": "Forty-two. I still remember."
- },
- {
   "key": "2db57a2c4a55",
   "pack": "cellar",
-  "scene": "crossing.gd:arrive:213",
+  "scene": "crossing.gd:arrive:206",
   "speaker": "narrator",
   "voice": "male",
   "source": "Максим приходит в себя на сыром матрасе. Руки стянуты спереди. Кружки рядом нет.",
@@ -563,7 +530,7 @@
  {
   "key": "71b600e6194f",
   "pack": "cellar",
-  "scene": "crossing.gd:arrive:213",
+  "scene": "crossing.gd:arrive:206",
   "speaker": "Вера",
   "voice": "female",
   "source": "Вера: Эй. Слева, под окном. Сунь руки к дыре, у меня ножницы.",
@@ -572,31 +539,9 @@
   "en_shown": "Hey. Left, under the window. Put your hands through the gap. I’ve got scissors."
  },
  {
-  "key": "7bb3cf1ff5bc",
-  "pack": "bank",
-  "scene": "crossing.gd:arrive:223",
-  "speaker": "narrator",
-  "voice": "male",
-  "source": "Максим просыпается, протягивает руку вправо и нащупывает край доски.",
-  "ru": "Максим просыпается, протягивает руку вправо и нащупывает край доски.",
-  "en": "Maxim wakes up, reaches to his right and finds the edge of a plank.",
-  "en_shown": "Maxim wakes up, reaches to his right and finds the edge of a plank."
- },
- {
-  "key": "f521cfdf2b58",
-  "pack": "bank",
-  "scene": "crossing.gd:arrive:223",
-  "speaker": "narrator",
-  "voice": "male",
-  "source": "До рассвета он лежал на самом краю скамьи. Вторую половину оставил свободной.",
-  "ru": "До рассвета он лежал на самом краю скамьи. Вторую половину оставил свободной.",
-  "en": "Until dawn he lay on the very edge of the bench, leaving the other half free.",
-  "en_shown": "Until dawn he lay on the very edge of the bench, leaving the other half free."
- },
- {
   "key": "e683e0f8211a",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:276",
+  "scene": "crossing.gd:_shelter:269",
   "speaker": "narrator",
   "voice": "male",
   "source": "Дверь открывается на лестницу. Снизу доносится женский голос. «Пожалуйста. Ей только смочить губы».",
@@ -607,7 +552,7 @@
  {
   "key": "323c391fa072",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:276",
+  "scene": "crossing.gd:_shelter:269",
   "speaker": "narrator",
   "voice": "male",
   "source": "Ирина берёт с печки кружку. Кипяток ещё парит. Максим придерживает дверь, пока она выходит на площадку.",
@@ -618,7 +563,7 @@
  {
   "key": "98f1786b3f55",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:279",
+  "scene": "crossing.gd:_shelter:272",
   "speaker": "narrator",
   "voice": "male",
   "source": "Лестница уходит вниз, как колодец. Ирина идёт первой, прижимая кружку к груди, чтобы не расплескать.",
@@ -629,7 +574,7 @@
  {
   "key": "824115aa5c99",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:279",
+  "scene": "crossing.gd:_shelter:272",
   "speaker": "Ирина",
   "voice": "female",
   "source": "Ирина: Это мы, с водой. Слышите? Куда нести?",
@@ -640,7 +585,7 @@
  {
   "key": "97e44b43b9ca",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:279",
+  "scene": "crossing.gd:_shelter:272",
   "speaker": "narrator",
   "voice": "male",
   "source": "Максим узнаёт ржавую застёжку третьей куртки. На ступеньках их уже двое.",
@@ -651,7 +596,7 @@
  {
   "key": "5e6dc9c46314",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:279",
+  "scene": "crossing.gd:_shelter:272",
   "speaker": "narrator",
   "voice": "male",
   "source": "На повороте из темноты выходят двое в рабочих куртках.",
@@ -662,7 +607,7 @@
  {
   "key": "167aaa86fa91",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:279",
+  "scene": "crossing.gd:_shelter:272",
   "speaker": "narrator",
   "voice": "male",
   "source": "Они идут молча и не спеша, как на смене.",
@@ -673,7 +618,7 @@
  {
   "key": "c1b55bf325e5",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:279",
+  "scene": "crossing.gd:_shelter:272",
   "speaker": "narrator",
   "voice": "male",
   "source": "Один встаёт между ними. Второй хватает Ирину под локти. Максим успевает ухватиться за её рукав.",
@@ -684,7 +629,7 @@
  {
   "key": "b66506a6a202",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:279",
+  "scene": "crossing.gd:_shelter:272",
   "speaker": "Ирина",
   "voice": "female",
   "source": "Ирина: Макс, отпусти! Руку сломаешь!",
@@ -695,7 +640,7 @@
  {
   "key": "d846f1fd58d8",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:279",
+  "scene": "crossing.gd:_shelter:272",
   "speaker": "narrator",
   "voice": "male",
   "source": "Он разжимает пальцы.",
@@ -706,7 +651,7 @@
  {
   "key": "2448d4765eea",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:279",
+  "scene": "crossing.gd:_shelter:272",
   "speaker": "narrator",
   "voice": "male",
   "source": "Удар сбоку. По ступеням, всё тише, катится кружка.",
@@ -717,7 +662,7 @@
  {
   "key": "ad7e93cdeec8",
   "pack": "shelter",
-  "scene": "crossing.gd:_shelter:279",
+  "scene": "crossing.gd:_shelter:272",
   "speaker": "narrator",
   "voice": "male",
   "source": "Ирина ещё раз зовёт его по имени. Голос уходит всё дальше. Потом тишина.",
@@ -728,7 +673,7 @@
  {
   "key": "76e22b324569",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:333",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Вера",
   "voice": "female",
   "source": "Вера: Руку ниже. Вот так. Я Вера. Это я звала, когда у Тамары жар начался. Прости.",
@@ -739,7 +684,7 @@
  {
   "key": "7ad33ecff61e",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:333",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Максим",
   "voice": "male",
   "source": "Максим: Где моя жена?",
@@ -750,7 +695,7 @@
  {
   "key": "5a3297cb4ca7",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:333",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Вера",
   "voice": "female",
   "source": "Вера: Её здесь держали, по твою сторону. Она мне тетрадку сунула. Велела донести до санатория.",
@@ -761,7 +706,7 @@
  {
   "key": "df88ef3668dd",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:333",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Вера",
   "voice": "female",
   "source": "Вера: Сказала, ты узнаешь по фотографиям внутри. Там у тебя на каждой глаза закрыты.",
@@ -772,7 +717,7 @@
  {
   "key": "f391406c2f7e",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:333",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Максим",
   "voice": "male",
   "source": "Максим: Она на последней тоже моргнула.",
@@ -783,7 +728,7 @@
  {
   "key": "2ab904715615",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:333",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Вера",
   "voice": "female",
   "source": "Вера: Меня отсюда через сток тянут. Дальше по реке есть вторая лодка. Спроси Льва за железной дверью, он видел, куда её повели.",
@@ -794,7 +739,7 @@
  {
   "key": "85beda93bf4b",
   "pack": "galley",
-  "scene": "crossing.gd:_galley:411",
+  "scene": "crossing.gd:_galley:404",
   "speaker": "narrator",
   "voice": "male",
   "source": "В глазок видно, как сквозняк приподнимает край простыни на каталке. Максим узнаёт лицо Ирины.",
@@ -805,7 +750,7 @@
  {
   "key": "c80431d53e18",
   "pack": "galley",
-  "scene": "crossing.gd:_galley:411",
+  "scene": "crossing.gd:_galley:404",
   "speaker": "narrator",
   "voice": "male",
   "source": "Из-за перегородки доносится голос. «Третью сами зарезали, сами и съели. А тем наверху что я дам?»",
@@ -816,7 +761,7 @@
  {
   "key": "6326e60fef81",
   "pack": "galley",
-  "scene": "crossing.gd:_galley:411",
+  "scene": "crossing.gd:_galley:404",
   "speaker": "narrator",
   "voice": "male",
   "source": "Второй отвечает с полным ртом. «Кашу вари. Семён туда всё равно не ходит».",
@@ -827,7 +772,7 @@
  {
   "key": "2ec5eb1ffe2b",
   "pack": "galley",
-  "scene": "crossing.gd:_galley:411",
+  "scene": "crossing.gd:_galley:404",
   "speaker": "narrator",
   "voice": "male",
   "source": "Максим садится. Прижимает шапку к лицу. В шерсти ещё остался запах яблок.",
@@ -838,7 +783,7 @@
  {
   "key": "1603c6be1d76",
   "pack": "galley",
-  "scene": "crossing.gd:_galley:411",
+  "scene": "crossing.gd:_galley:404",
   "speaker": "Максим",
   "voice": "male",
   "source": "Максим: С лимоном. Две ложки.",
@@ -849,7 +794,7 @@
  {
   "key": "6cfb427961e8",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:443",
+  "scene": "crossing.gd:_jetty:436",
   "speaker": "Лев",
   "voice": "male",
   "source": "Лев: Санки наши, а стропа новая. Ты, что ли, починил?",
@@ -860,7 +805,7 @@
  {
   "key": "ec53304b886b",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:443",
+  "scene": "crossing.gd:_jetty:436",
   "speaker": "Лев",
   "voice": "male",
   "source": "Лев: Носилки! Давай ты за ноги, я под плечи.",
@@ -871,7 +816,7 @@
  {
   "key": "eac543658149",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:443",
+  "scene": "crossing.gd:_jetty:436",
   "speaker": "narrator",
   "voice": "male",
   "source": "Тамара беззвучно шевелит губами. Лев наклоняется к ней. «Да, на всех хватит места».",
@@ -882,7 +827,7 @@
  {
   "key": "7b4bcf9f3b39",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:444",
+  "scene": "crossing.gd:_jetty:437",
   "speaker": "Лев",
   "voice": "male",
   "source": "Лев: На лестнице я её на себе тащил. По льду не донесу, упаду. Где-то тут носилки были, у красного круга.",
@@ -893,7 +838,7 @@
  {
   "key": "9f83724d443a",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:463",
+  "scene": "crossing.gd:_jetty:456",
   "speaker": "narrator",
   "voice": "male",
   "source": "На середине Максим по привычке поворачивается, чтобы заслонить Ирину от ветра.",
@@ -904,244 +849,13 @@
  {
   "key": "ad80924634c4",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:463",
+  "scene": "crossing.gd:_jetty:456",
   "speaker": "narrator",
   "voice": "male",
   "source": "Рукоятка бьёт по запястью. Он ловит её обеими руками. До фонаря остаётся ещё полреки.",
   "ru": "Рукоятка бьёт по запястью. Он ловит её обеими руками. До фонаря остаётся ещё полреки.",
   "en": "The crank strikes his wrist. He grips it with both hands. Half a river to the light.",
   "en_shown": "The crank strikes his wrist. He grips it with both hands. Half a river to the light."
- },
- {
-  "key": "fe9c58720bed",
-  "pack": "shelter",
-  "scene": "bunker.gd:morning:1035",
-  "speaker": "narrator",
-  "voice": "male",
-  "source": "Под утро стук повторяется. Из-за железной двери слышно, как женщина просит принести воды.",
-  "ru": "Под утро стук повторяется. Из-за железной двери слышно, как женщина просит принести воды.",
-  "en": "The knocking starts again before dawn. Behind the steel door a woman is asking someone to bring water.",
-  "en_shown": "The knocking starts again before dawn. Behind the steel door a woman is asking someone to bring water."
- },
- {
-  "key": "b310225382d7",
-  "pack": "shelter",
-  "scene": "bunker.gd:morning:1035",
-  "speaker": "Ирина",
-  "voice": "female",
-  "source": "Ирина: Слышишь, как она дышит? Подержи кружку. Я только зашнуруюсь.",
-  "ru": "Слышишь, как она дышит? Подержи кружку. Я только зашнуруюсь.",
-  "en": "Can you hear how she’s breathing? Hold the mug. I just need to lace up.",
-  "en_shown": "Can you hear how she’s breathing? Hold the mug. I just need to lace up."
- },
- {
-  "key": "9397f2f7d578",
-  "pack": "shelter",
-  "scene": "bunker.gd:morning:1035",
-  "speaker": "Максим",
-  "voice": "male",
-  "source": "Максим: Пойдём вместе.",
-  "ru": "Пойдём вместе.",
-  "en": "Let’s go together.",
-  "en_shown": "Let’s go together."
- },
- {
-  "key": "3067af35f1d2",
-  "pack": "motel",
-  "scene": "bunker.gd:morning:1039",
-  "speaker": "Дежурная",
-  "voice": "female",
-  "source": "Дежурная: Про ваш вагон уже спрашивали. Я им показала, где вы написали. Плакали оба.",
-  "ru": "Про ваш вагон уже спрашивали. Я им показала, где вы написали. Плакали оба.",
-  "en": "Someone’s already asked about your tram. I showed them where you wrote. Both of them cried.",
-  "en_shown": "Someone’s already asked about your tram. I showed them where you wrote. Both of them cried."
- },
- {
-  "key": "1d36b817081d",
-  "pack": "motel",
-  "scene": "bunker.gd:morning:1039",
-  "speaker": "Дежурная",
-  "voice": "female",
-  "source": "Дежурная: Ночью двое из города про больницу спрашивали. Я им сказала, что в книге только номер комнаты.",
-  "ru": "Ночью двое из города про больницу спрашивали. Я им сказала, что в книге только номер комнаты.",
-  "en": "Two people from the city came by last night asking about the hospital. I told them the register only has a room number.",
-  "en_shown": "Two people from the city came by last night asking about the hospital. I told them the register only has a room number."
- },
- {
-  "key": "afb1335b19f5",
-  "pack": "motel",
-  "scene": "bunker.gd:morning:1039",
-  "speaker": "narrator",
-  "voice": "male",
-  "source": "В дверях брат дежурной стряхивает с чемодана снег. Уже под крышкой видны сухие уголки открыток.",
-  "ru": "В дверях брат дежурной стряхивает с чемодана снег. Уже под крышкой видны сухие уголки открыток.",
-  "en": "In the doorway the innkeeper’s brother brushes the snow off a suitcase. Under the lid you can already see the dry corners of postcards.",
-  "en_shown": "In the doorway the innkeeper’s brother brushes the snow off a suitcase. Under the lid you can already see the dry corners of postcards."
- },
- {
-  "key": "cf1f053c2562",
-  "pack": "motel",
-  "scene": "bunker.gd:morning:1039",
-  "speaker": "narrator",
-  "voice": "male",
-  "source": "Дежурная вешает ключ на крючок и тянется за керосином.",
-  "ru": "Дежурная вешает ключ на крючок и тянется за керосином.",
-  "en": "The innkeeper hangs up the key and reaches for the kerosene.",
-  "en_shown": "The innkeeper hangs up the key and reaches for the kerosene."
- },
- {
-  "key": "7bcaa93dab07",
-  "pack": "motel",
-  "scene": "bunker.gd:morning:1039",
-  "speaker": "Ирина",
-  "voice": "female",
-  "source": "Ирина: Макс, я ночью записала наш адрес.",
-  "ru": "Макс, я ночью записала наш адрес.",
-  "en": "Max, I wrote down our address last night.",
-  "en_shown": "Max, I wrote down our address last night."
- },
- {
-  "key": "52d9b779e7a1",
-  "pack": "motel",
-  "scene": "bunker.gd:morning:1039",
-  "speaker": "Максим",
-  "voice": "male",
-  "source": "Максим: Харьков?",
-  "ru": "Харьков?",
-  "en": "Kharkiv?",
-  "en_shown": "Kharkiv?"
- },
- {
-  "key": "472113421f57",
-  "pack": "motel",
-  "scene": "bunker.gd:morning:1039",
-  "speaker": "Ирина",
-  "voice": "female",
-  "source": "Ирина: Нет. Шестой номер. На одну ночь у нас опять был адрес.",
-  "ru": "Нет. Шестой номер. На одну ночь у нас опять был адрес.",
-  "en": "No. Room six. For one night, we had an address again.",
-  "en_shown": "No. Room six. For one night, we had an address again."
- },
- {
-  "key": "7c6816aa3604",
-  "pack": "flat",
-  "scene": "bunker.gd:morning:1043",
-  "speaker": "narrator",
-  "voice": "male",
-  "source": "Утром по батарее снова стучат. На этот раз Ирина отвечает первой.",
-  "ru": "Утром по батарее снова стучат. На этот раз Ирина отвечает первой.",
-  "en": "In the morning the knocking starts up again in the radiator. This time Iryna is the first to answer.",
-  "en_shown": "In the morning the knocking starts up again in the radiator. This time Iryna is the first to answer."
- },
- {
-  "key": "b91aa9286f90",
-  "pack": "flat",
-  "scene": "bunker.gd:morning:1043",
-  "speaker": "narrator",
-  "voice": "male",
-  "source": "Утром Максим нащупывает на подоконнике ложку. После долгой паузы кладёт её обратно.",
-  "ru": "Утром Максим нащупывает на подоконнике ложку. После долгой паузы кладёт её обратно.",
-  "en": "In the morning Maxim’s fingers find a spoon on the windowsill. After a long pause, he puts it back.",
-  "en_shown": "In the morning Maxim’s fingers find a spoon on the windowsill. After a long pause, he puts it back."
- },
- {
-  "key": "f514514601f9",
-  "pack": "flat",
-  "scene": "bunker.gd:morning:1043",
-  "speaker": "Максим",
-  "voice": "male",
-  "source": "Максим: Вспомнил. По утрам нас будил фургон. Внизу у магазина разгружали хлеб.",
-  "ru": "Вспомнил. По утрам нас будил фургон. Внизу у магазина разгружали хлеб.",
-  "en": "I remember. A van used to wake us up in the mornings. They unloaded bread at the shop downstairs.",
-  "en_shown": "I remember. A van used to wake us up in the mornings. They unloaded bread at the shop downstairs."
- },
- {
-  "key": "5c873cdd31fa",
-  "pack": "flat",
-  "scene": "bunker.gd:morning:1043",
-  "speaker": "Ирина",
-  "voice": "female",
-  "source": "Ирина: А я всё злилась на них. Хоть бы раз приехали попозже.",
-  "ru": "А я всё злилась на них. Хоть бы раз приехали попозже.",
-  "en": "I used to get so mad at them. Couldn’t they come a little later, just once?",
-  "en_shown": "I used to get so mad at them. Couldn’t they come a little later, just once?"
- },
- {
-  "key": "a0f7a8a0aa98",
-  "pack": "flat",
-  "scene": "bunker.gd:morning:1043",
-  "speaker": "Максим",
-  "voice": "male",
-  "source": "Максим: Пойдём под аркой с фотографии. За ней уже окружная.",
-  "ru": "Пойдём под аркой с фотографии. За ней уже окружная.",
-  "en": "Let’s go through the arch from the photo. The ring road is right behind it.",
-  "en_shown": "Let’s go through the arch from the photo. The ring road is right behind it."
- },
- {
-  "key": "bb2c3a66584b",
-  "pack": "flat",
-  "scene": "bunker.gd:morning:1043",
-  "speaker": "Максим",
-  "voice": "male",
-  "source": "Максим: Дойдём до края квартала. Оттуда должна быть видна окружная.",
-  "ru": "Дойдём до края квартала. Оттуда должна быть видна окружная.",
-  "en": "Let’s get to the edge of the block. We should be able to see the ring road from there.",
-  "en_shown": "Let’s get to the edge of the block. We should be able to see the ring road from there."
- },
- {
-  "key": "716f3e087a5b",
-  "pack": "tracks",
-  "scene": "bunker.gd:morning:1045",
-  "speaker": "narrator",
-  "voice": "male",
-  "source": "Со двора доносится скрип. Где-то за поворотом открывают и закрывают дверь.",
-  "ru": "Со двора доносится скрип. Где-то за поворотом открывают и закрывают дверь.",
-  "en": "A creak from the courtyard. Somewhere around the corner, a door swings open and shut.",
-  "en_shown": "A creak from the courtyard. Somewhere around the corner, a door swings open and shut."
- },
- {
-  "key": "18bf0c7f963f",
-  "pack": "tracks",
-  "scene": "bunker.gd:morning:1045",
-  "speaker": "Ирина",
-  "voice": "female",
-  "source": "Ирина: Слышал? В тех домах есть люди.",
-  "ru": "Слышал? В тех домах есть люди.",
-  "en": "Hear that? There are people in those buildings.",
-  "en_shown": "Hear that? There are people in those buildings."
- },
- {
-  "key": "fcb95dbe32eb",
-  "pack": "tracks",
-  "scene": "bunker.gd:morning:1045",
-  "speaker": "Максим",
-  "voice": "male",
-  "source": "Максим: Сначала найдём, что поесть. А потом решим, стоит ли к ним идти.",
-  "ru": "Сначала найдём, что поесть. А потом решим, стоит ли к ним идти.",
-  "en": "Let’s find something to eat first. Then we’ll decide if we should go and see them.",
-  "en_shown": "Let’s find something to eat first. Then we’ll decide if we should go and see them."
- },
- {
-  "key": "6e3dae59291b",
-  "pack": "night",
-  "scene": "bunker.gd:morning:1047",
-  "speaker": "narrator",
-  "voice": "male",
-  "source": "В кружках ещё осталась вода. У двери стоят две пары сухих ботинок.",
-  "ru": "В кружках ещё осталась вода. У двери стоят две пары сухих ботинок.",
-  "en": "There’s still water in the mugs. Two pairs of dry boots stand by the door.",
-  "en_shown": "There’s still water in the mugs. Two pairs of dry boots stand by the door."
- },
- {
-  "key": "93161e204d7b",
-  "pack": "night",
-  "scene": "bunker.gd:morning:1047",
-  "speaker": "Ирина",
-  "voice": "female",
-  "source": "Ирина: Мне всю ночь снился звонок трамвая. Я вспомнила, где была первая остановка. Давай посмотрим на карту.",
-  "ru": "Мне всю ночь снился звонок трамвая. Я вспомнила, где была первая остановка. Давай посмотрим на карту.",
-  "en": "I dreamed about that tram bell all night. I remember where the first stop was. Let’s check the map.",
-  "en_shown": "I dreamed about that tram bell all night. I remember where the first stop was. Let’s check the map."
  },
  {
   "key": "f1803b229130",

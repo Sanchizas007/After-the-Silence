@@ -37,10 +37,7 @@ func _run() -> void:
 		await _finish()
 		return
 	game = app.game
-	await _wait(100)
-	_check(game._voiced and not game._journey._portrait.visible, "The chapter opens with narration read aloud")
 	await _travel(Trip.Place.LANDING)
-	_check(not game._voiced, "Narration ends with its scene")
 	_check(game.trip.day == 5 and game.iryna.visible, "Direct chapter start")
 	if "--previous" in args:
 		_check(app.saves.read(3).get("place") == Trip.Place.MOTEL, "Direct start keeps manual slots")
@@ -185,8 +182,6 @@ func _run() -> void:
 	await _resume(1)
 	_check(game._journey._portrait.visible and game._journey._portrait.texture.resource_path.ends_with("ferry.png"), "On ferry with a working choice")
 	await _pick(&"other_bank")
-	await _wait(100)
-	_check(game._voiced, "The seventh morning is narrated")
 	await _travel(Trip.Place.BANK)
 	if failures:
 		await _finish()

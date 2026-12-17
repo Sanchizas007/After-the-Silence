@@ -99,16 +99,6 @@
    "generation_id": "f8UD0xxDGOJpsYAmXLWy"
   }
  },
- "18bf0c7f963f": {
-  "en": {
-   "duration": 3.28,
-   "generation_id": "ZxYPx5ZVQnQ5YqsJHu9E"
-  },
-  "ru": {
-   "duration": 2.72,
-   "generation_id": "ifQK7nTrAaF64FahEzt3"
-  }
- },
  "18ed9b7935ff": {
   "en": {
    "duration": 3.2,
@@ -137,16 +127,6 @@
   "ru": {
    "duration": 11.28,
    "generation_id": "9BxRCMaPW11VjFGQ4dCj"
-  }
- },
- "1d36b817081d": {
-  "en": {
-   "duration": 7.28,
-   "generation_id": "andC7XdOzfqtF09WKOxm"
-  },
-  "ru": {
-   "duration": 6.56,
-   "generation_id": "PbsPLJEsnMaVMHARUcJL"
   }
  },
  "22138489b66b": {
@@ -239,16 +219,6 @@
    "generation_id": "j0aIJkPvV7kU9A1YZzrk"
   }
  },
- "3067af35f1d2": {
-  "en": {
-   "duration": 6.0,
-   "generation_id": "baBgON33IqJBxBYq1kkc"
-  },
-  "ru": {
-   "duration": 5.44,
-   "generation_id": "Uhj6aWF8euzWphN0cWQw"
-  }
- },
  "3150ab056fee": {
   "en": {
    "duration": 6.24,
@@ -289,16 +259,6 @@
    "generation_id": "Q7FCyp8uNI1ykZfIPcA3"
   }
  },
- "3c7f771d3d41": {
-  "en": {
-   "duration": 4.88,
-   "generation_id": "wMLo9LEsdnOOUHOD5Wf2"
-  },
-  "ru": {
-   "duration": 4.0,
-   "generation_id": "qorCsd7CiMCIU6RI2xp5"
-  }
- },
  "3dc423d136de": {
   "en": {
    "duration": 7.76,
@@ -307,16 +267,6 @@
   "ru": {
    "duration": 7.68,
    "generation_id": "2B3AZEdLCOHpE7tcGL5G"
-  }
- },
- "472113421f57": {
-  "en": {
-   "duration": 4.88,
-   "generation_id": "y1BrgVBIEOSGSNZBiW5V"
-  },
-  "ru": {
-   "duration": 4.96,
-   "generation_id": "bbW8pg7dmVAuk02XHxXQ"
   }
  },
  "4dad867af7b1": {
@@ -339,16 +289,6 @@
    "generation_id": "cebuqhL6Mrpi7Dp2OHUc"
   }
  },
- "52d9b779e7a1": {
-  "en": {
-   "duration": 0.8,
-   "generation_id": "XAlj0fhe9iIIl1pm8SwQ"
-  },
-  "ru": {
-   "duration": 0.8,
-   "generation_id": "yxyBcIZ90b04FYp4Kj5y"
-  }
- },
  "5a3297cb4ca7": {
   "en": {
    "duration": 6.56,
@@ -367,16 +307,6 @@
   "ru": {
    "duration": 1.28,
    "generation_id": "Msx4tiZl8ExRjY77qMvW"
-  }
- },
- "5c873cdd31fa": {
-  "en": {
-   "duration": 5.92,
-   "generation_id": "vFRA89b9HX1JlIxpoNoT"
-  },
-  "ru": {
-   "duration": 4.24,
-   "generation_id": "rWCDSmjs1Y2EmzMOTzg4"
   }
  },
  "5e6dc9c46314": {
@@ -429,26 +359,6 @@
    "generation_id": "5y7dvC9EFekpZ7zvF3l1"
   }
  },
- "6e3dae59291b": {
-  "en": {
-   "duration": 4.8,
-   "generation_id": "4wT8TMJj8XLLdrFs0YXS"
-  },
-  "ru": {
-   "duration": 4.88,
-   "generation_id": "hUcASgPhf3iVgpca0ecb"
-  }
- },
- "716f3e087a5b": {
-  "en": {
-   "duration": 5.52,
-   "generation_id": "14vtrvMVkm1cTiCczHn4"
-  },
-  "ru": {
-   "duration": 5.44,
-   "generation_id": "kHPX2V0ptIZyN031Qwno"
-  }
- },
  "71b600e6194f": {
   "en": {
    "duration": 5.52,
@@ -457,16 +367,6 @@
   "ru": {
    "duration": 4.56,
    "generation_id": "1Re3y2NU4Tede9zUBNtR"
-  }
- },
- "73d803aa5d3a": {
-  "en": {
-   "duration": 8.08,
-   "generation_id": "e115NYmLRhSvnENr9u5f"
-  },
-  "ru": {
-   "duration": 8.08,
-   "generation_id": "Oy1E4WEPPfuN66yRjX8D"
   }
  },
  "744894449fa1": {
@@ -519,36 +419,6 @@
    "generation_id": "6DSEqrKYDUN1OHEvpSdP"
   }
  },
- "7bb3cf1ff5bc": {
-  "en": {
-   "duration": 4.48,
-   "generation_id": "aJ5Kp2LiBvhUD03jS3qZ"
-  },
-  "ru": {
-   "duration": 5.12,
-   "generation_id": "1Fq33gjCCI0nZ5qIHnV3"
-  }
- },
- "7bcaa93dab07": {
-  "en": {
-   "duration": 2.88,
-   "generation_id": "KwljFsR9wGg2nximcUAx"
-  },
-  "ru": {
-   "duration": 2.88,
-   "generation_id": "6ASAi2VFQqMbOrDj798d"
-  }
- },
- "7c6816aa3604": {
-  "en": {
-   "duration": 6.0,
-   "generation_id": "8Ur9IXF91NGURBdctv78"
-  },
-  "ru": {
-   "duration": 4.8,
-   "generation_id": "11hot5eXxhkPXpnKDby4"
-  }
- },
  "7cb349a81402": {
   "en": {
    "duration": 7.6,
@@ -557,16 +427,6 @@
   "ru": {
    "duration": 7.12,
    "generation_id": "xqEB0x5b1rWU0LcJQDhv"
-  }
- },
- "80f2429e8ace": {
-  "en": {
-   "duration": 2.88,
-   "generation_id": "396tQNCVClPKkHHVDHt7"
-  },
-  "ru": {
-   "duration": 2.88,
-   "generation_id": "QBgvc6mRvMDa5iA4Ue7b"
   }
  },
  "824115aa5c99": {
@@ -627,26 +487,6 @@
   "ru": {
    "duration": 5.28,
    "generation_id": "kkbVx0Vv8R0eEWWzEkfs"
-  }
- },
- "93161e204d7b": {
-  "en": {
-   "duration": 6.48,
-   "generation_id": "In1lAOHLpD0pVui8yFyB"
-  },
-  "ru": {
-   "duration": 7.2,
-   "generation_id": "qAsfdTrnMcWCxBoRE1ks"
-  }
- },
- "9397f2f7d578": {
-  "en": {
-   "duration": 1.36,
-   "generation_id": "HpLDKaH0ygfpby56RDuI"
-  },
-  "ru": {
-   "duration": 1.12,
-   "generation_id": "zGEZD3YW7kP6L8yQuToy"
   }
  },
  "96a29d76530b": {
@@ -719,16 +559,6 @@
    "generation_id": "vinJGC78FyjTgjDJelav"
   }
  },
- "a0f7a8a0aa98": {
-  "en": {
-   "duration": 4.32,
-   "generation_id": "s4lGxyFkJiloPfEGuW2G"
-  },
-  "ru": {
-   "duration": 3.44,
-   "generation_id": "a3gOTcKTAc0RMmZdX9oS"
-  }
- },
  "ad7e93cdeec8": {
   "en": {
    "duration": 6.8,
@@ -747,26 +577,6 @@
   "ru": {
    "duration": 6.48,
    "generation_id": "fUxpfpIxPS9sqkB8HOS6"
-  }
- },
- "afb1335b19f5": {
-  "en": {
-   "duration": 8.16,
-   "generation_id": "OGmsHmj8Krczm7IEtwRC"
-  },
-  "ru": {
-   "duration": 6.72,
-   "generation_id": "bdUn6Z83qCGNV995h2pH"
-  }
- },
- "b310225382d7": {
-  "en": {
-   "duration": 4.72,
-   "generation_id": "Zhd8Ak58HiDrhWIedlPL"
-  },
-  "ru": {
-   "duration": 4.4,
-   "generation_id": "ehYdU4Mm25t0WeyFkkyR"
   }
  },
  "b60f167863b5": {
@@ -789,16 +599,6 @@
    "generation_id": "WbYukE539eyDNc6NmHmU"
   }
  },
- "b91aa9286f90": {
-  "en": {
-   "duration": 6.56,
-   "generation_id": "7lqRYRNU1GESFVaTrdvK"
-  },
-  "ru": {
-   "duration": 6.32,
-   "generation_id": "oZEUV5pwH0N03qtNmd5b"
-  }
- },
  "b93995b184f4": {
   "en": {
    "duration": 4.8,
@@ -817,16 +617,6 @@
   "ru": {
    "duration": 5.04,
    "generation_id": "43nERyzZwfIYIX1EpHrf"
-  }
- },
- "bb2c3a66584b": {
-  "en": {
-   "duration": 4.16,
-   "generation_id": "rLMkVGl0rVSDYLjmgAjl"
-  },
-  "ru": {
-   "duration": 4.08,
-   "generation_id": "RGwhin7UhsWPlGBX5bXN"
   }
  },
  "bcb1789ad6f9": {
@@ -939,16 +729,6 @@
    "generation_id": "a5uDsm0rveRDCbZPReEL"
   }
  },
- "cf1f053c2562": {
-  "en": {
-   "duration": 3.6,
-   "generation_id": "zOhG02qDuK6QQOIbis7l"
-  },
-  "ru": {
-   "duration": 4.0,
-   "generation_id": "Vb2Klg1Lf01cFxKVwmRW"
-  }
- },
  "d846f1fd58d8": {
   "en": {
    "duration": 1.6,
@@ -1027,46 +807,6 @@
   "ru": {
    "duration": 2.16,
    "generation_id": "QzObkZ2sxq71NngNP7mT"
-  }
- },
- "f514514601f9": {
-  "en": {
-   "duration": 6.16,
-   "generation_id": "sIoKjU7roD3vB7Yx2uUa"
-  },
-  "ru": {
-   "duration": 5.44,
-   "generation_id": "aXAB3LJ2UEC2wgrTi3Uv"
-  }
- },
- "f521cfdf2b58": {
-  "en": {
-   "duration": 4.8,
-   "generation_id": "23hWNm4xJk52mhbatAEN"
-  },
-  "ru": {
-   "duration": 5.52,
-   "generation_id": "mbbbuaNbZArD5rV86PtS"
-  }
- },
- "fcb95dbe32eb": {
-  "en": {
-   "duration": 4.0,
-   "generation_id": "dygcU8wIcgc4McEvOlRq"
-  },
-  "ru": {
-   "duration": 4.64,
-   "generation_id": "zyPJK83y9uomQcAKCDNm"
-  }
- },
- "fe9c58720bed": {
-  "en": {
-   "duration": 6.4,
-   "generation_id": "7AdxHF35yyrDBkL1ORkM"
-  },
-  "ru": {
-   "duration": 6.08,
-   "generation_id": "B8RPZu0qoUNivyCfhuWA"
   }
  },
  "ffb4d7c07c4a": {
