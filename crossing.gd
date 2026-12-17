@@ -177,7 +177,7 @@ static func objective(room: String, n: Dictionary) -> String:
 			return "К сходням слева"
 		"bank":
 			if n.has(&"west"):
-				return "Конец главы II   ·   Переправа"
+				return "К санаторию по лесной тропе"
 			if not n.has(&"bench_fire"):
 				return "Передохните под навесом"
 			if not n.has(&"chime"):
@@ -492,9 +492,12 @@ static func _bank(id: StringName, n: Dictionary) -> Dictionary:
 			if not n.has_all([&"bench_fire",&"called"]):
 				return _say("У тропы",[objective("bank",n)])
 			if n.has(&"west"):
-				return _say("Конец главы II   ·   Переправа",[n[&"west"]])
+				return _say("Конец главы II   ·   Переправа",[n[&"west"]],{"К санаторию":&"to_sanatorium"})
 			return _say("К санаторию", ["На стрелке под снегом осталось одно слово. От столба в гору тянутся следы полозьев.", "Максим: Вера. Я иду за тетрадью."],{"Пойти на запад":&"head_west","Ещё осмотреться":&"cancel"})
 		&"head_west":
 			n[&"west"] = "Шапку Иры сунул под лямку. Иду за её тетрадью к санаторию."
-			return _say("Конец главы II   ·   Переправа",["У первой сосны Максим отходит в сторону. Ждёт, пока его догонят.", "Потом идёт дальше. По середине тропы."])
+			return _say("Конец главы II   ·   Переправа",["У первой сосны Максим отходит в сторону. Ждёт, пока его догонят.", "Потом идёт дальше. По середине тропы."],{"К санаторию":&"to_sanatorium"})
+		&"to_sanatorium":
+			if n.has(&"west"):
+				return {"to":"gate"}
 	return {}

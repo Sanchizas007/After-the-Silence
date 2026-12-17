@@ -26,9 +26,9 @@ OUT = ROOT / "tools" / "voice" / "catalog.json"
 
 # The script that shows a line splits off these names itself (bunker.gd,
 # _refresh_dialogue). Other prefixes stay inside the translated string.
-SPLIT_NAMES = ["Ирина", "Максим", "Нина", "Дежурная", "Семён", "Вера", "Лев"]
-FEMALE = {"Ирина", "Нина", "Дежурная", "Вера", "Женщина из окна", "Тамара"}
-MALE = {"Максим", "Семён", "Лев", "Мужчина"}
+SPLIT_NAMES = ["Ирина", "Максим", "Нина", "Дежурная", "Семён", "Вера", "Лев", "Матвей", "Остап", "Раиса", "Назар", "Галина", "Оксана", "Богдан", "Тамара", "Повар"]
+FEMALE = {"Ирина", "Нина", "Дежурная", "Вера", "Женщина из окна", "Тамара", "Раиса", "Галина", "Оксана", "Повар"}
+MALE = {"Максим", "Семён", "Лев", "Мужчина", "Матвей", "Остап", "Назар", "Богдан"}
 # Narration and unnamed voices use the male voice of the pair.
 NARRATOR = "narrator"
 
@@ -45,8 +45,11 @@ PACK_BY_FUNCTION = {
     ("crossing.gd", "_galley"): "galley",
     ("crossing.gd", "_jetty"): "jetty",
     ("expedition.gd", "_nina"): "shop",
+    ("sanatorium.gd", "arrive"): "gate",
+    ("sanatorium.gd", "_hall"): "hall",
+    ("sanatorium.gd", "_yard"): "yard",
 }
-NIGHT_PACKS = ["", "night", "tracks", "flat", "motel", "shelter"]
+NIGHT_PACKS = ["", "night", "tracks", "flat", "motel", "shelter", "hall"]
 
 # Numbers and times the speech model would read the wrong way.
 SPOKEN = {
@@ -166,7 +169,7 @@ def spoken(text, lang):
 
 def collect():
     items = []
-    for name in ["expedition.gd", "day_three.gd", "day_four.gd", "crossing.gd"]:
+    for name in ["expedition.gd", "day_three.gd", "day_four.gd", "crossing.gd", "sanatorium.gd"]:
         src = (ROOT / name).read_text(encoding="utf-8")
         lines = src.split("\n")
         funcs = functions(lines)

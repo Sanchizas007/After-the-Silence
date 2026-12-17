@@ -61,6 +61,16 @@ Select **English** in the upper right of the main menu or pause screen. Select *
 
 **The Crossing.** Choose **Continue** and leave the inn through the glass door on the left to carry over your decisions. For a fresh start on day five, choose **Chapter II · The Crossing** and confirm. This replaces the autosave and keeps all three manual slots.
 
+## Глава III · Санаторий · Дни 7–8
+
+**Со своими решениями.** Глава II завершается выбором «К санаторию» у указателя на западном берегу. Выбор попадает на ворота санатория автоматически.
+
+**Сразу к санаторию.** Выберите «Глава III · Санаторий», затем «Начать главу III». Максим один, Ирина погибла, шапку её он сохранил. Автосохранение обновится, три ручных слота останутся.
+
+Пять локаций: ворота, главный зал, медпункт, нижнее крыло и задний двор. В день 7 Максим называет себя сторожу, осматривает ленты на решётке, входит в зал, получает от Веры тетрадь Ирины (иллюстрированная озвученная сцена) и ночует у печки. На день 8 он носит бульон от фельдшера Галины вниз, узнаёт у колеса отопления и в зале, что совет закроет нижнее крыло после вечернего зова, берёт у Галины ключ от задней двери и предупреждает тех, кому доверяет. Зов у ворот (озвученная сцена с выбором «оставить без точки» или «поставить точку») даёт время открыть цепь. Люди уходят ночью через двор с тележкой. Вера остаётся у Книги и оставляет хлеб на три дня. Состав группы зависит от глав I и II: Тамара, Лев, Оксана с Маричкой, Богдан с Сашей.
+
+**Chapter III · The Sanatorium.** Choose **Chapter III · The Sanatorium** from the main menu, or carry on from the end of Chapter II. Five rooms, two days, four voiced cutscenes in Russian and English. Who walks out through the back yard depends on what you did and whom you warned.
+
 ## Продолжение игры
 
 Нажмите «Меню» → «Сохранить игру» и выберите один из трёх слотов. Для перезаписи требуется подтверждение. Можно сохраняться в движении, во время разговора, выбора ответа, чтения тетради и перехода. При загрузке переход ведёт в целевую локацию, а начатая ночная вставка может повториться.
@@ -133,6 +143,9 @@ godot --headless --path . --fixed-fps 60 --script tests/outing_smoke.gd -- --tou
 godot --headless --path . --fixed-fps 60 --script tests/story_smoke.gd
 godot --headless --path . --fixed-fps 60 --script tests/story_smoke.gd -- --touch-ui
 godot --headless --path . --fixed-fps 60 --script tests/third_day_smoke.gd
+godot --headless --path . --fixed-fps 60 --script tests/sanatorium_smoke.gd
+godot --headless --path . --fixed-fps 60 --script tests/sanatorium_smoke.gd -- --english
+godot --headless --path . --fixed-fps 60 --script tests/sanatorium_smoke.gd -- --touch-ui
 godot --headless --path . --fixed-fps 60 --script tests/third_day_smoke.gd -- --touch-ui
 godot --headless --path . --fixed-fps 60 --script tests/fourth_day_smoke.gd
 godot --headless --path . --fixed-fps 60 --script tests/fourth_day_smoke.gd -- --touch-ui

@@ -60,8 +60,13 @@ func _run() -> void:
 	_check(absf(153 * Scale.GALLEY / Scale.VERTICAL - 0.79) < 0.04, "Kitchen worktop height")
 	_check(absf(135 * Scale.JETTY / Scale.WIDTH - 0.91) < 0.07, "Gangway width")
 	_check(absf(219 * Scale.BANK / Scale.WIDTH - 1.86) < 0.07, "Forest bench width")
+	_check(absf(240 * Scale.GATE / Scale.VERTICAL - 2.2) < 0.08, "Watch hut door height")
+	_check(absf(220 * Scale.HALL / Scale.VERTICAL - 2.05) < 0.08, "Hall doorway height")
+	_check(absf(360 * Scale.SICKROOM / Scale.VERTICAL - 1.9) < 0.08, "Medicine cabinet height")
+	_check(absf(235 * Scale.WARD / Scale.VERTICAL - 2.05) < 0.08, "Ward door height")
+	_check(absf(227 * Scale.YARD / Scale.VERTICAL - 2.05) < 0.08, "Yard door height")
 	for area in range(1, Trip.PACK_KEYS.size()):
-		g.trip.day = [1,1,1,2,3,3,4,4,5,5,6,6,6,7][area]
+		g.trip.day = [1,1,1,2,3,3,4,4,5,5,6,6,6,7,7,7,8,8,8][area]
 		g._enter_area(area, &"home", true)
 		await _frames(3)
 		var factor := g.trip.scale_factor()

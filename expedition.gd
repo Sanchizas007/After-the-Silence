@@ -3,9 +3,10 @@ extends RefCounted
 const WorldScale = preload("res://world_scale.gd")
 # Story choices and observations persist across doors and overnight stops.
 # Location IDs are persisted. Only append new values.
-enum Place { BUNKER, COURT, SHOP, TRACKS, DISTRICT, FLAT, CONVOY, MOTEL, LANDING, SHELTER, CELLAR, GALLEY, JETTY, BANK }
-const PACK_KEYS := ["", "court", "shop", "tracks", "district", "flat", "convoy", "motel", "landing", "shelter", "cellar", "galley", "jetty", "bank"]
+enum Place { BUNKER, COURT, SHOP, TRACKS, DISTRICT, FLAT, CONVOY, MOTEL, LANDING, SHELTER, CELLAR, GALLEY, JETTY, BANK, GATE, HALL, SICKROOM, WARD, YARD }
+const PACK_KEYS := ["", "court", "shop", "tracks", "district", "flat", "convoy", "motel", "landing", "shelter", "cellar", "galley", "jetty", "bank", "gate", "hall", "sickroom", "ward", "yard"]
 const Crossing = preload("res://crossing.gd")
+const Sanatorium = preload("res://sanatorium.gd")
 const DayThree = preload("res://day_three.gd")
 const DayFour = preload("res://day_four.gd")
 const COURT_SCALE := WorldScale.COURT
@@ -43,13 +44,31 @@ var travelled := false
 var day := 1
 
 
+# Rooms of chapters II and III share one lookup, so the engine never cares
+# which module a location belongs to.
+static func room(key: String) -> Dictionary:
+	return Crossing.ROOMS[key] if Crossing.ROOMS.has(key) else Sanatorium.ROOMS[key]
+
+
+static func point(id: StringName) -> Array:
+	if Crossing.POINTS.has(id):
+		return Crossing.POINTS[id]
+	return Sanatorium.POINTS.get(id, [])
+
+
+func arrive() -> Dictionary:
+	if place >= Place.GATE:
+		return Sanatorium.arrive(PACK_KEYS[place], notes)
+	return Crossing.arrive(PACK_KEYS[place], notes)
+
+
 func separated() -> bool:
 	return place >= Place.CELLAR
 
 
 func scale_factor() -> float:
 	if place >= Place.LANDING:
-		return Crossing.ROOMS[PACK_KEYS[place]].scale
+		return room(PACK_KEYS[place]).scale
 	if place == Place.BUNKER:
 		return 1.0
 	if place == Place.CONVOY:
@@ -82,6 +101,8 @@ func blizzard() -> bool:
 
 
 func objective() -> String:
+	if place >= Place.GATE:
+		return Sanatorium.objective(PACK_KEYS[place], notes)
 	if place >= Place.LANDING:
 		return Crossing.objective(PACK_KEYS[place], notes)
 	if place in [Place.CONVOY, Place.MOTEL]:
@@ -126,6 +147,8 @@ func objective() -> String:
 
 
 func targets(companion: Vector2) -> Dictionary:
+	if place >= Place.GATE:
+		return Sanatorium.targets(PACK_KEYS[place], notes, companion, false)
 	if place >= Place.LANDING:
 		return Crossing.targets(PACK_KEYS[place], notes, companion, not separated())
 	if place in [Place.CONVOY, Place.MOTEL]:
@@ -188,7 +211,7 @@ func interact(id: StringName) -> Dictionary:
 		if id == &"to_bridge":
 			return {"travel": Place.LANDING, "via": id}
 	if place >= Place.LANDING:
-		var result := Crossing.interact(PACK_KEYS[place], id, notes)
+		var result := Sanatorium.interact(PACK_KEYS[place], id, notes) if place >= Place.GATE else Crossing.interact(PACK_KEYS[place], id, notes)
 		if result.has("to"):
 			return {"travel": PACK_KEYS.find(result.to), "via": id}
 		return result

@@ -142,9 +142,13 @@ func open_journal(notes: Dictionary, objective: String) -> void:
 		day = 5
 	if notes.has(&"sixth"):
 		day = 6
-	if notes.has(&"bank"):
+	if notes.has(&"bank") or notes.has(&"gate"):
 		day = 7
-	if notes.has(&"landing"):
+	if notes.has(&"eighth"):
+		day = 8
+	if notes.has(&"gate"):
+		_list.add_child(_label(tr("ГЛАВА III    /    САНАТОРИЙ    /    ДЕНЬ %d") % day, 17, AMBER))
+	elif notes.has(&"landing"):
 		_list.add_child(_label(tr("ГЛАВА II    /    ПЕРЕПРАВА    /    ДЕНЬ %d") % day, 17, AMBER))
 	else:
 		_list.add_child(_label(tr("ХАРЬКОВ    /    ЗИМА 2030    /    ДЕНЬ %d") % day, 17, AMBER))
@@ -268,7 +272,7 @@ func transition(caption: String, change: Callable, done: Callable, prepare := Ca
 func _sleep_scene(night: int) -> void:
 	var still := TextureRect.new()
 	still.size = Vector2(1280,720)
-	var scenes := ["", "night", "night_tracks", "third_night", "night_motel", "night_shelter"]
+	var scenes := ["", "night", "night_tracks", "third_night", "night_motel", "night_shelter", "", "night_hall"]
 	still.texture = load("res://art/" + scenes[night] + ".png")
 	still.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	still.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -283,6 +287,8 @@ func _sleep_scene(night: int) -> void:
 		caption = "Ирина впервые за год написала в тетради, где их самих можно найти."
 	elif night == 5:
 		caption = "Ирина задремала у него на плече. Внизу дважды стукнули по трубе."
+	elif night == 7:
+		caption = "Максим уснул у печки с тетрадью на колене. Кто-то накрыл его платком и не тронул шапку."
 	var subtitle := _label(caption, 24, PAPER)
 	subtitle.position = Vector2(0,607)
 	subtitle.size = Vector2(1280,80)
@@ -299,7 +305,7 @@ func _sleep_scene(night: int) -> void:
 	# The still stays up until the spoken caption ends, plus a breath.
 	var spoken: float = voice.say(caption) if voice else 0.0
 	fade.tween_interval(maxf(3.7, spoken + 0.15))
-	var mornings := ["", "День 2   ·   Трамвайные пути", "День 3   ·   На рассвете", "День 4   ·   У окна", "Конец главы I   ·   Люк", "День 6   ·   До рассвета"]
+	var mornings := ["", "День 2   ·   Трамвайные пути", "День 3   ·   На рассвете", "День 4   ·   У окна", "Конец главы I   ·   Люк", "День 6   ·   До рассвета", "", "День 8   ·   Санаторий"]
 	fade.tween_callback(func(): _title.text = mornings[night])
 	fade.tween_property(still, "modulate:a", 0.0, 0.85)
 	await fade.finished

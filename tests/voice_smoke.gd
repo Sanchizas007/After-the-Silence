@@ -34,7 +34,11 @@ func _initialize() -> void:
 				return _fail("Cannot decode " + path)
 			var spoken: String = line[language]
 			var rate := spoken.length() / stream.get_length()
-			if stream.get_length() < 0.6 or rate < 5.0 or rate > 26.0:
+			# One-word replies ("Да.") have a natural floor of about half a second, so the
+			# characters-per-second floor only means something for real sentences.
+			var short_reply := spoken.length() < 8
+			if stream.get_length() < 0.6 or (short_reply and stream.get_length() > 2.0) \
+					or (not short_reply and rate < 5.0) or rate > 26.0:
 				return _fail("%s lasts %.1f s for %d characters" % [path, stream.get_length(), spoken.length()])
 	for pack: String in Voices.BY_PACK:
 		if not LevelStream.PACKS.has(pack):

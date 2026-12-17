@@ -63,7 +63,7 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	var motel := trip.place == Trip.Place.MOTEL
 	outside = trip.place != Trip.Place.SHOP and not flat and not motel
 	var crossing := trip.place >= Trip.Place.LANDING
-	var scene: Dictionary = Trip.Crossing.ROOMS[Trip.PACK_KEYS[trip.place]] if crossing else {}
+	var scene: Dictionary = Trip.room(Trip.PACK_KEYS[trip.place]) if crossing else {}
 	if crossing:
 		outside = scene.outside
 	factor = trip.scale_factor()
@@ -152,7 +152,7 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	room.add_child(_wind_layer)
 	# Every surface has a few recorded footfalls that take turns, so the steps
 	# do not repeat one sample.
-	var surface := "snow" if outside else ("wood" if flat or motel or trip.place == Trip.Place.SHELTER else "concrete")
+	var surface := "snow" if outside else ("wood" if flat or motel or trip.place in [Trip.Place.SHELTER, Trip.Place.HALL, Trip.Place.SICKROOM, Trip.Place.WARD] else "concrete")
 	if trip.place == Trip.Place.JETTY:
 		surface = "planks"
 	for number in range(1, 9):
@@ -208,7 +208,7 @@ func restore_weather(data: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
-	var squall := _trip.blizzard() or (_trip.place == Trip.Place.JETTY and not _trip.notes.has(&"safe"))
+	var squall := _trip.blizzard() or (_trip.place == Trip.Place.JETTY and not _trip.notes.has(&"safe")) or _trip.place == Trip.Place.YARD or (_trip.place == Trip.Place.GATE and _trip.notes.has(&"order"))
 	_storm = move_toward(_storm, 1.0 if squall else 0.0, delta * 0.48)
 	_wind_layer.queue_redraw()
 	if outside and not _prints.is_empty():
@@ -223,7 +223,7 @@ func update_actor(actor: Person, index: int) -> void:
 	if _trip.place == Trip.Place.MOTEL and chest.distance_to(STOVE * factor) < chest.distance_to(source):
 		source = STOVE * factor
 	if _trip.place >= Trip.Place.LANDING:
-		var second: Vector2 = Trip.Crossing.ROOMS[Trip.PACK_KEYS[_trip.place]].get("fire", Vector2.ZERO) * factor
+		var second: Vector2 = Trip.room(Trip.PACK_KEYS[_trip.place]).get("fire", Vector2.ZERO) * factor
 		if second != Vector2.ZERO and chest.distance_to(second) < chest.distance_to(source):
 			source = second
 	var light := 1.0 - smoothstep(45.0, 250.0, chest.distance_to(source))
@@ -303,7 +303,7 @@ func _exit_arrow(anchor: Vector2, t: float) -> void:
 
 
 func _river_effects(t: float, flame: float) -> void:
-	var scene: Dictionary = Trip.Crossing.ROOMS[Trip.PACK_KEYS[_trip.place]]
+	var scene: Dictionary = Trip.room(Trip.PACK_KEYS[_trip.place])
 	if scene.has("fire"):
 		var center: Vector2 = scene.fire * factor
 		_wind_layer.draw_texture_rect(_glow, Rect2(center - Vector2(152,134), Vector2(304,268)), false, Color(1,.4,.08,flame*1.8))

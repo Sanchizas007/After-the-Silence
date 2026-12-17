@@ -5,6 +5,7 @@ extends RefCounted
 const Person = preload("res://person.gd")
 const DayThree = preload("res://day_three.gd")
 const Crossing = preload("res://crossing.gd")
+const Sanatorium = preload("res://sanatorium.gd")
 const DayFour = preload("res://day_four.gd")
 const CELL := Vector2(16, 16 * Person.DIAGONAL_SLOPE)
 const AREAS := {
@@ -46,7 +47,8 @@ static func pick(point: Vector2, targets: Dictionary, scale_factor: float) -> St
 			return &"register"
 	# A companion standing in front of the item must not block taps on it.
 	for key in targets:
-		if Crossing.POINTS.has(key) and Crossing.POINTS[key][1].has_point(point / scale_factor):
+		var spot: Array = Crossing.POINTS.get(key, Sanatorium.POINTS.get(key, []))
+		if not spot.is_empty() and spot[1].has_point(point / scale_factor):
 			return key
 	if targets.has(&"iryna") and Rect2(targets[&"iryna"][0] - Vector2(46,198), Vector2(92,204)).has_point(point):
 		return &"iryna"

@@ -6,6 +6,7 @@ macOS only (it decodes MP3 with `afconvert`); needs NumPy.
     python3 tools/audio_build.py ambience RAW_DIR   # sound/amb_*.wav and sound/wind.wav
     python3 tools/audio_build.py steps RAW_DIR      # sound/{snow,wood,concrete,planks}_N.wav
     python3 tools/audio_build.py intro RAW_DIR      # sound/intro_*.wav for the opening film
+    python3 tools/audio_build.py chapter3 RAW_DIR   # sound/amb_{gate,hall,sickroom,ward,yard}.wav, gong, chain, calling
     python3 tools/audio_build.py voice              # voice_index.gd from voice/ + catalog.json
 
 RAW_DIR holds the downloaded MP3s named amb_<place>.mp3, trial_wind.mp3 and
@@ -157,6 +158,30 @@ def intro(raw):
     print("intro_drone  %5.1fs loop  rms %.3f  peak %.2f" % (len(y) / RATE, rms(y), np.abs(y).max()))
 
 
+def chapter3(raw):
+    """Chapter III: the five room beds, and the one-shots of the gate, the chain and the call."""
+    target = 0.10
+    for place in ["gate", "hall", "sickroom", "ward", "yard"]:
+        x = decode(raw / ("amb_%s.mp3" % place))
+        x = x - x.mean()
+        crest = float(np.abs(x).max()) / rms(x)
+        if crest > 5:
+            x = compress(x, 1.8 * rms(x), 6.0, 0.002)
+        y = make_loop(x, 2.0)
+        y = soft_limit(y * target / rms(y))
+        save("amb_" + place, y)
+        print("%-14s %5.1fs loop  crest %4.1f -> %4.1f  rms %.3f  peak %.2f" % (
+            "amb_" + place, len(y) / RATE, crest, np.abs(y).max() / rms(y), rms(y), np.abs(y).max()))
+    for name, peak in [("gong", 0.8), ("chain", 0.8), ("calling", 0.55)]:
+        x = decode(raw / (name + ".mp3"))
+        x = x - x.mean()
+        y = soft_limit(x * peak / np.abs(x).max(), 0.6, 0.92)
+        fade = int(0.3 * RATE)
+        y[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2
+        save(name, y)
+        print("%-14s %5.1fs  peak %.2f  rms %.3f" % (name, len(y) / RATE, np.abs(y).max(), rms(y)))
+
+
 def speech_level(x):
     """RMS over the frames that actually carry speech, ignoring pauses."""
     frame = int(0.05 * RATE)
@@ -204,6 +229,8 @@ if __name__ == "__main__":
         steps(Path(sys.argv[2]))
     elif len(sys.argv) >= 3 and sys.argv[1] == "intro":
         intro(Path(sys.argv[2]))
+    elif len(sys.argv) >= 3 and sys.argv[1] == "chapter3":
+        chapter3(Path(sys.argv[2]))
     elif len(sys.argv) == 2 and sys.argv[1] == "voice":
         voice()
     else:

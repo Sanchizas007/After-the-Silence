@@ -216,13 +216,14 @@ func _home() -> void:
 		_button("В главное меню", _leave)
 	else:
 		var last := saves.latest()
-		_heading("home","", "Главы I и II    /    Люк и Переправа" if last.is_empty() else tr("День %d    /    %s") % [last.day,tr(Saves.PLACES[last.place])])
+		_heading("home","", "Главы I–III    /    Люк, Переправа и Санаторий" if last.is_empty() else tr("День %d    /    %s") % [last.day,tr(Saves.PLACES[last.place])])
 		if not last.is_empty():
 			# Leave the day and location below the fifth menu row.
 			_rows.position.y = 31
 			_button("Продолжить", _start.bind(last), false, true)
 		_button("Новая игра", _new_game, false, last.is_empty())
 		_button("Глава II   ·   Переправа", _select_crossing)
+		_button("Глава III   ·   Санаторий", _select_sanatorium)
 		_button("Загрузить игру", _slots.bind(false), last.is_empty())
 		_button("Настройки", _settings)
 
@@ -235,7 +236,19 @@ func _select_crossing() -> void:
 		_text("В начале новой истории обновится автосохранение.",23,DIM)
 		_text("Три ручных слота останутся на месте.",23,DIM)
 	_space(12)
-	_button("Начать главу II", _start.bind({}, true), false, true)
+	_button("Начать главу II", _start.bind({}, 2), false, true)
+	_button("Назад", _home)
+
+
+func _select_sanatorium() -> void:
+	_heading("confirm","Сразу к санаторию?")
+	_text("День 7. Максим один. Тетрадь Иры ждёт за решёткой.",23,PAPER)
+	if not saves.latest().is_empty():
+		_text("Решения из глав I и II переносятся через «Продолжить».",23,PAPER)
+		_text("В начале новой истории обновится автосохранение.",23,DIM)
+		_text("Три ручных слота останутся на месте.",23,DIM)
+	_space(12)
+	_button("Начать главу III", _start.bind({}, 3), false, true)
 	_button("Назад", _home)
 
 
@@ -281,7 +294,7 @@ func _dispose() -> void:
 	_loaded = {}
 
 
-func _start(state: Dictionary, crossing := false) -> void:
+func _start(state: Dictionary, chapter := 0) -> void:
 	_dispose()
 	game = GAME.instantiate()
 	game.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -289,7 +302,15 @@ func _start(state: Dictionary, crossing := false) -> void:
 	game.autosave.connect(_auto)
 	_apply_text_size()
 	_play()
-	if crossing:
+	if chapter == 3:
+		game.trip.day = 7
+		game.trip.finished = true
+		game.trip.notes[&"loss"] = "Иры больше нет. Шапку её я сохранил."
+		game.trip.notes[&"rescue"] = "Лев и Тамара ушли на лодке."
+		game.trip.notes[&"sailed"] = "Перешёл реку на последнем пароме."
+		game.trip.notes[&"west"] = "Шапку Иры сунул под лямку. Иду за её тетрадью к санаторию."
+		game._travel(Session.Trip.Place.GATE, &"to_sanatorium")
+	elif chapter == 2:
 		game.trip.day = 5
 		game.trip.finished = true
 		game.trip.notes[&"fifth"] = "День 5. Мы ушли из гостиницы. С нами тетрадь и номер рейса 3072."

@@ -193,12 +193,15 @@ func _run() -> void:
 	await _visit(&"trail_sign")
 	await _pick(&"head_west")
 	await _lines()
+	_check(game._journey.choosing() and game._journey._ids.has(&"to_sanatorium"), "Chapter II hands over to the sanatorium")
+	await _pick(&"to_sanatorium")
+	await _travel(Trip.Place.GATE)
 	game._toggle_journal()
 	await _resume(2)
 	var notes := game.trip.notes
 	_check(notes.has_all([&"float" if "--english" in args else &"runner",&"loss",&"rescue",&"aboard",&"called",&"west"]), "Full rescue %s" % [notes.keys()])
 	_check(game._journey.journal.visible and game._journey._list.get_child(0).text.ends_with("7"),"Day seven memories")
-	_check(game.trip.day == 7 and not game.iryna.visible, "Maxim on the west bank with no follower")
+	_check(game.trip.day == 7 and not game.iryna.visible, "Maxim at the sanatorium gate with no follower")
 	_branches()
 	await _finish()
 

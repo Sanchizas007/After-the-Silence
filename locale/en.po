@@ -3580,3 +3580,1088 @@ msgstr "Skip"
 
 msgid "Не удалось загрузить вступление. Проверьте соединение."
 msgstr "Couldn’t load the intro. Check your connection."
+
+# Chapter III
+
+msgid "Матвей"
+msgstr "Matvei"
+
+msgid "Остап"
+msgstr "Ostap"
+
+msgid "Раиса"
+msgstr "Raisa"
+
+msgid "Назар"
+msgstr "Nazar"
+
+msgid "Галина"
+msgstr "Halyna"
+
+msgid "Оксана"
+msgstr "Oksana"
+
+msgid "Богдан"
+msgstr "Bohdan"
+
+msgid "Тамара"
+msgstr "Tamara"
+
+msgid "Повар"
+msgstr "Cook"
+
+msgid "Главный зал   ·   Ночь"
+msgstr "The main hall   ·   Night"
+
+msgid "День 8. Проснулся в зале у печки. Вера оставила записку: Галина просит зайти. Красная дверь слева."
+msgstr "Day 8. Woke by the stove in the hall. Vera left a note: Halyna wants to see me. The red door on the left."
+
+msgid "День 8"
+msgstr "Day 8"
+
+msgid "В зале пахнет хлебом и мокрой шерстью. Платок сполз с плеч на скамью. Рядом стоит кружка, ещё тёплая."
+msgstr "The hall smells of bread and wet wool. The shawl has slid off his shoulders onto the bench. A mug stands beside him, still warm."
+
+msgid "На скамье под кружкой записка рукой Веры: «Галина просит зайти. Красная дверь слева»."
+msgstr "Under the mug lies a note in Vera’s hand: “Halyna asks you to come by. The red door on the left.”"
+
+msgid "Максим кладёт тетрадь под рубашку. Шапку Иры осторожно вправляет под лямку, на прежнее место."
+msgstr "Maxim tucks the notebook inside his shirt. He eases Ira’s hat back under his strap, where it belongs."
+
+msgid "Ворота санатория"
+msgstr "The sanatorium gate"
+
+msgid "Главный зал"
+msgstr "The main hall"
+
+msgid "Медпункт"
+msgstr "The infirmary"
+
+msgid "Нижнее крыло"
+msgstr "The lower wing"
+
+msgid "Задний двор"
+msgstr "The back yard"
+
+msgid "К санаторию по лесной тропе"
+msgstr "To the sanatorium along the forest path"
+
+msgid "Максим уснул у печки с тетрадью на колене. Кто-то накрыл его платком и не тронул шапку."
+msgstr "Maxim fell asleep by the stove with the notebook on his knee. Someone covered him with a shawl and left the hat alone."
+
+msgid "День 8   ·   Санаторий"
+msgstr "Day 8   ·   The sanatorium"
+
+msgid "Главы I–III    /    Люк, Переправа и Санаторий"
+msgstr "Chapters I–III    /    The Hatch, the Crossing and the Sanatorium"
+
+msgid "Глава III   ·   Санаторий"
+msgstr "Chapter III   ·   The Sanatorium"
+
+msgid "Сразу к санаторию?"
+msgstr "Straight to the sanatorium?"
+
+msgid "День 7. Максим один. Тетрадь Иры ждёт за решёткой."
+msgstr "Day 7. Maxim is alone. Ira’s notebook waits behind the gate."
+
+msgid "Решения из глав I и II переносятся через «Продолжить»."
+msgstr "Decisions from Chapters I and II carry over through “Continue”."
+
+msgid "Начать главу III"
+msgstr "Begin Chapter III"
+
+msgid "Иры больше нет. Шапку её я сохранил."
+msgstr "Ira is gone. I kept her hat."
+
+msgid "Лев и Тамара ушли на лодке."
+msgstr "Lev and Tamara left in the boat."
+
+msgid "Перешёл реку на последнем пароме."
+msgstr "Crossed the river on the last ferry."
+
+msgid "День 7   ·   Ворота санатория"
+msgstr "Day 7   ·   The sanatorium gate"
+
+msgid "День 7   ·   Главный зал"
+msgstr "Day 7   ·   The main hall"
+
+msgid "День 8   ·   Медпункт"
+msgstr "Day 8   ·   The infirmary"
+
+msgid "День 8   ·   Нижнее крыло"
+msgstr "Day 8   ·   The lower wing"
+
+msgid "Ночь 8   ·   Задний двор"
+msgstr "Night 8   ·   The back yard"
+
+msgid "Назваться сторожу"
+msgstr "Give your name to the watchman"
+
+msgid "Рассмотреть ленты"
+msgstr "Look at the ribbons"
+
+msgid "Завязать ленту"
+msgstr "Tie a ribbon"
+
+msgid "В санаторий"
+msgstr "Into the sanatorium"
+
+msgid "Осмотреть столб"
+msgstr "Examine the post"
+
+msgid "Заговорить с Верой"
+msgstr "Speak to Vera"
+
+msgid "Взять еду на кухне"
+msgstr "Take food from the kitchen"
+
+msgid "Прочесть доску"
+msgstr "Read the board"
+
+msgid "Осмотреть склад"
+msgstr "Examine the storeroom"
+
+msgid "Подойти к столу совета"
+msgstr "Approach the council table"
+
+msgid "В медпункт"
+msgstr "To the infirmary"
+
+msgid "Вниз, в нижнее крыло"
+msgstr "Down to the lower wing"
+
+msgid "Выйти к воротам"
+msgstr "Out to the gate"
+
+msgid "Посидеть у печки"
+msgstr "Sit by the stove"
+
+msgid "Поговорить с Галиной"
+msgstr "Talk to Halyna"
+
+msgid "Подойти к мальчику"
+msgstr "Approach the boy"
+
+msgid "Прочесть расчёт на стене"
+msgstr "Read the figures on the wall"
+
+msgid "Взять бульон"
+msgstr "Take the broth"
+
+msgid "Осмотреть шкаф"
+msgstr "Examine the cabinet"
+
+msgid "В зал"
+msgstr "To the hall"
+
+msgid "Подойти к Оксане"
+msgstr "Approach Oksana"
+
+msgid "Поговорить с Богданом"
+msgstr "Talk to Bohdan"
+
+msgid "Прочесть имена на дверях"
+msgstr "Read the names on the doors"
+
+msgid "Осмотреть колесо"
+msgstr "Examine the wheel"
+
+msgid "К двери на двор"
+msgstr "To the yard door"
+
+msgid "Подойти к больной"
+msgstr "Approach the sick woman"
+
+msgid "Наверх, в зал"
+msgstr "Up to the hall"
+
+msgid "Осмотреть дверь"
+msgstr "Examine the door"
+
+msgid "Погреться у топки"
+msgstr "Warm up at the furnace"
+
+msgid "Осмотреть колоду"
+msgstr "Examine the block"
+
+msgid "Взять тележку"
+msgstr "Take the handcart"
+
+msgid "Уйти на запад"
+msgstr "Walk west"
+
+msgid "Поговорить с Матвеем"
+msgstr "Talk to Matvei"
+
+msgid "В дом"
+msgstr "Into the house"
+
+msgid "Поговорить с Верой"
+msgstr "Talk to Vera"
+
+msgid "Спросить повара"
+msgstr "Ask the cook"
+
+msgid "Поговорить с Раисой"
+msgstr "Talk to Raisa"
+
+msgid "Лечь у печки"
+msgstr "Lie down by the stove"
+
+msgid "Поговорить с Галиной о ключе"
+msgstr "Talk to Halyna about the key"
+
+msgid "Открыть цепь"
+msgstr "Unlock the chain"
+
+msgid "Поговорить с Тамарой"
+msgstr "Talk to Tamara"
+
+msgid "Осмотреть тележку"
+msgstr "Examine the cart"
+
+msgid "Уйти на запад с тележкой"
+msgstr "Walk west with the cart"
+
+msgid "Зов начинается. Встаньте у ворот со всеми"
+msgstr "The calling is about to begin. Join everyone at the gate"
+
+msgid "Вернитесь в дом по тропе"
+msgstr "Go back to the house along the path"
+
+msgid "Назовитесь сторожу слева"
+msgstr "Give your name to the watchman on the left"
+
+msgid "Осмотрите ленты на решётке"
+msgstr "Look at the ribbons on the railing"
+
+msgid "Осмотрите столб справа"
+msgstr "Examine the post on the right"
+
+msgid "Идите в дом по тропе"
+msgstr "Go into the house along the path"
+
+msgid "Спуститесь в нижнее крыло: все наверху у ворот"
+msgstr "Go down to the lower wing: everyone is up at the gate"
+
+msgid "Выведите людей через заднюю дверь"
+msgstr "Lead the people out through the back door"
+
+msgid "Зайдите к Галине за красной дверью"
+msgstr "Go to Halyna behind the red door"
+
+msgid "Возьмите бульон у Галины"
+msgstr "Take the broth from Halyna"
+
+msgid "Отнесите бульон вниз по лестнице справа"
+msgstr "Carry the broth down the stairs on the right"
+
+msgid "Выскажите совету, что вы видели внизу"
+msgstr "Tell the council what you saw downstairs"
+
+msgid "Попросите у Галины ключ от задней двери"
+msgstr "Ask Halyna for the back-door key"
+
+msgid "Предупредите тех, кто внизу"
+msgstr "Warn the people downstairs"
+
+msgid "Идите к воротам: скоро зов"
+msgstr "Go to the gate: the calling is soon"
+
+msgid "Подойдите к женщине у печки"
+msgstr "Go to the woman by the stove"
+
+msgid "Возьмите миску у кухни слева"
+msgstr "Take a bowl from the kitchen on the left"
+
+msgid "Отдохните у печки"
+msgstr "Rest by the stove"
+
+msgid "Возьмите бульон на столике у окна"
+msgstr "Take the broth from the table by the window"
+
+msgid "Отнесите бульон вниз, в зал и по лестнице"
+msgstr "Carry the broth down through the hall and the stairs"
+
+msgid "Идите к совету в главный зал"
+msgstr "Go to the council in the main hall"
+
+msgid "Поговорите с Галиной о ключе"
+msgstr "Talk to Halyna about the key"
+
+msgid "Вернитесь в зал"
+msgstr "Go back to the hall"
+
+msgid "Откройте цепь на двери справа"
+msgstr "Unlock the chain on the door at right"
+
+msgid "Осмотрите колесо на стене справа"
+msgstr "Examine the wheel on the wall at right"
+
+msgid "Поднимитесь к совету в главный зал"
+msgstr "Go up to the council in the main hall"
+
+msgid "Предупредите Оксану и Богдана"
+msgstr "Warn Oksana and Bohdan"
+
+msgid "Дождитесь зова: наверху все будут у ворот"
+msgstr "Wait for the calling: everyone will be at the gate upstairs"
+
+msgid "Возьмите тележку в сарае справа"
+msgstr "Take the handcart from the shed on the right"
+
+msgid "К калитке на западе"
+msgstr "To the gate in the west"
+
+msgid "Вашу ленту я видела. Мы читаем и по лентам."
+msgstr "I saw your ribbon. We read by ribbons too."
+
+msgid "Мы зовём тех, кто в пути. Каждого по имени, дважды. Так записано в Книге."
+msgstr "We call those who are still on the road. Each by name, twice. It’s written in the Book."
+
+msgid "Зов у ворот"
+msgstr "The calling at the gate"
+
+msgid "К закату метель выходит из леса. Люди идут к воротам без слов, с лампами, и встают полукругом. Ленты на решётке почти не видны под снегом."
+msgstr "By dusk the blizzard comes out of the forest. People walk to the gate without a word, carrying lamps, and stand in a half circle. The ribbons on the railing are barely visible under the snow."
+
+msgid "Назар трижды бьёт в железный треугольник. Звук тонет в снегу, не дойдя до леса."
+msgstr "Nazar strikes the iron triangle three times. The sound sinks into the snow before it reaches the trees."
+
+msgid "Кто это придумал?"
+msgstr "Who thought of this?"
+
+msgid "Никто. В первую зиму люди вышли на крыльцо и стали читать вслух списки пропавших. Просто чтобы не молчать. Потом кто-то сказал, что на голос можно выйти. Один человек действительно вышел. Остальное мы дописали сами."
+msgstr "No one. In the first winter people went out onto the porch and began reading the lists of the missing aloud. Just so as not to sit in silence. Then someone said you could follow a voice out. One person really did come out. We wrote the rest ourselves."
+
+msgid "Люди называют имена. Одни ровно, как фамилии в классе. Другие шёпотом, держа лампу обеими руками."
+msgstr "People say the names. Some flatly, like surnames in a classroom. Others in a whisper, holding the lamp in both hands."
+
+msgid "Ветер никого не слушает. Но мы не умеем иначе. Назовите её вслух, при всех. Я запишу."
+msgstr "The wind listens to no one. But we don’t know any other way. Say her name aloud, in front of everyone. I’ll write it down."
+
+msgid "Раиса пишет имя в Книгу и оставляет рядом пустое место. «Точку ставит тот, кто зовёт. Когда решит, что ждать больше нечего»."
+msgstr "Raisa writes the name in the Book and leaves an empty space beside it. “The one who calls puts the full stop. When they decide there’s nothing left to wait for.”"
+
+msgid "Оставить без точки"
+msgstr "Leave it without a full stop"
+
+msgid "Поставить точку"
+msgstr "Put a full stop"
+
+msgid "День 7. Дошёл до санатория. У ворот будка сторожа и сотни лент на решётке."
+msgstr "Day 7. Reached the sanatorium. At the gate there’s a watchman’s hut and hundreds of ribbons on the railing."
+
+msgid "К сумеркам тропа выходит из леса. За чугунной решёткой большой дом, в окнах свет, из двух труб тянется дым."
+msgstr "By dusk the path comes out of the forest. Behind a cast-iron railing stands a big house, lights in the windows, smoke rising from two chimneys."
+
+msgid "На каждом пруте белая лента. Лент сотни. Ветер их не колышет: снег прибил их к железу."
+msgstr "A white ribbon is tied to every bar. There are hundreds. The wind doesn’t stir them: the snow has pressed them to the iron."
+
+msgid "Из будки слева за Максимом наблюдает человек. Он ничего не спрашивает, пока тот не подойдёт ближе."
+msgstr "A man in the hut on the left watches Maxim. He asks nothing until Maxim comes closer."
+
+msgid "В зале никого. Миски стоят на столах, лампы горят. Все у ворот."
+msgstr "No one in the hall. Bowls stand on the tables, the lamps are lit. Everyone is at the gate."
+
+msgid "Пустой зал"
+msgstr "The empty hall"
+
+msgid "В зале никого. Миски на столах, лампы горят. Из-за стёкол доносится гул: у ворот называют имена."
+msgstr "No one in the hall. Bowls on the tables, lamps burning. A hum comes through the glass: at the gate they are calling out names."
+
+msgid "Над кухонным столом ещё держится пар. Повар ушла вместе со всеми."
+msgstr "Steam still hangs over the kitchen table. The cook went out with everyone else."
+
+msgid "В зале тепло. У печки меня ждала Вера."
+msgstr "The hall is warm. Vera was waiting for me by the stove."
+
+msgid "Внутри тепло и пахнет овсянкой и мокрой шерстью. Люди сидят вдоль столов и говорят вполголоса. Кто-то поднимает глаза и тут же отводит."
+msgstr "It is warm inside and smells of oatmeal and wet wool. People sit along the tables talking in low voices. Someone looks up and looks away at once."
+
+msgid "У печки на скамье женщина с книжкой на коленях. Увидев Максима, она встаёт."
+msgstr "On the bench by the stove sits a woman with a book on her lap. Seeing Maxim, she stands."
+
+msgid "Медпункт. Врач здесь Галина. Её внук Ромка болен, она не отходит от его кровати."
+msgstr "The infirmary. Halyna is the doctor here. Her grandson Romka is ill, and she won’t leave his bed."
+
+msgid "Закройте дверь, тянет. Вы тот самый, из Харькова? Вера говорила."
+msgstr "Shut the door, there’s a draught. You’re the one from Kharkiv? Vera told me."
+
+msgid "У стены на кровати спит мальчик лет восьми. В руках у него потёртый плюшевый заяц без одного уха."
+msgstr "A boy of about eight sleeps on the bed by the wall. In his hands is a worn plush hare with one ear missing."
+
+msgid "Ромка. Мой внук. Ночью дышит тяжело, поэтому я здесь."
+msgstr "Romka. My grandson. He breathes hard at night, that’s why I’m here."
+
+msgid "Внизу слышен только гул от ворот. Нижнее крыло ждёт."
+msgstr "Downstairs there is only the hum from the gate. The lower wing waits."
+
+msgid "Звук от ворот сюда почти не доходит. Нижнее крыло слушает его, как соседи слушают чужой праздник."
+msgstr "The sound from the gate hardly reaches here. The lower wing listens to it the way neighbours listen to someone else’s party."
+
+msgid "Нижнее крыло. Холодно на десять шагов раньше, чем дойдёшь до двери. Люди лежат в одежде."
+msgstr "The lower wing. It gets cold ten steps before you reach the door. People lie in their clothes."
+
+msgid "Здесь холоднее. Пар изо рта виден уже у двери. На кроватях лежат одетыми, под всеми одеялами сразу."
+msgstr "It’s colder here. Your breath shows already at the door. People lie dressed, under every blanket at once."
+
+msgid "Старуха в платке читает вслух девочке. Мужчина у соседней кровати кормит с ложки мальчика. Увидев кастрюлю, он встаёт."
+msgstr "An old woman in a headscarf reads aloud to a little girl. A man by the next bed feeds a boy with a spoon. Seeing the pot, he gets up."
+
+msgid "Ночь 8. Вышли через заднюю дверь. Во дворе метёт, у котельной горит огонь."
+msgstr "Night 8. We went out through the back door. It’s blowing in the yard, a fire burns by the boiler house."
+
+msgid "Дверь распахивается в метель. За ней двор, кирпичная котельная, дрова под навесом."
+msgstr "The door swings open onto the blizzard. Beyond it lies the yard, a brick boiler house, firewood under a lean-to."
+
+msgid "Из котельной выходит Вера с фонарём. Она не удивлена."
+msgstr "Vera comes out of the boiler house with a lantern. She isn’t surprised."
+
+msgid "В метель зовут по именам, и ворота я не открываю. К закату выходят все. Запомните."
+msgstr "In a blizzard we call by name, and I don’t open the gate. At dusk everyone goes out. Remember that."
+
+msgid "Сторож Матвей пропустил без записи. Вера просила: высокий, жёлтая шапка под ремнём."
+msgstr "Watchman Matvei let me in without a record. Vera had asked: a tall man, a yellow hat under his strap."
+
+msgid "У будки"
+msgstr "At the hut"
+
+msgid "С реки? Паромщика Семёна знаете?"
+msgstr "From the river? Do you know the ferryman, Semen?"
+
+msgid "Знаю."
+msgstr "I do."
+
+msgid "Вы Максим? Женщина с тетрадью второй день сидит у окна и спрашивает про высокого, с жёлтой шапкой под ремнём. Велела пускать без записи."
+msgstr "You’re Maxim? A woman with a notebook has been sitting by the window for two days asking about a tall man with a yellow hat under his strap. She said to let him in without a record."
+
+msgid "Сегодня тихо. Завтра обещают метель. В метель мы зовём по именам. Это у нас каждый вечер, и ворота при этом закрыты."
+msgstr "It’s quiet today. They promise a blizzard tomorrow. In a blizzard we call by name. We do it every evening, and the gate stays shut while we do."
+
+msgid "На лентах имена и даты. Самые старые выцвели до серого. Лент больше, чем окон в доме."
+msgstr "The ribbons carry names and dates. The oldest have faded to grey. There are more ribbons than windows in the house."
+
+msgid "Ленты на решётке"
+msgstr "The ribbons on the railing"
+
+msgid "На лентах мелкими буквами имена и даты, чтобы поместилось."
+msgstr "The ribbons carry names and dates in tiny letters, so that everything fits."
+
+msgid "Некоторые новые, другие давно побелели от соли и снега. Часть узелков развязана. Одну ленту, аккуратно сложенную, кто-то пристроил на верхней перекладине."
+msgstr "Some are new, others have long since gone white from salt and snow. Some of the knots have come undone. Someone has neatly folded one ribbon and left it on the top rail."
+
+msgid "Сначала посмотрю, что это за ленты."
+msgstr "First I’ll see what these ribbons are."
+
+msgid "У прута"
+msgstr "At the bar"
+
+msgid "Один прут свободен. К нему на верёвке привязан огрызок карандаша: висит для таких, как он."
+msgstr "One bar is free. A stub of pencil hangs from it on a string: left for people like him."
+
+msgid "Максим достаёт из кармана клочок белой ткани. Фамилию писать не станет: слишком долго пришлось бы объяснять, чья она."
+msgstr "Maxim takes a scrap of white cloth from his pocket. He won’t write a surname: it would take too long to explain whose it is."
+
+msgid "Завязать"
+msgstr "Tie it"
+
+msgid "Не сейчас"
+msgstr "Not now"
+
+msgid "Завязал ленту с одним словом. Узел затянул так, чтобы не слетел в метель."
+msgstr "Tied a ribbon with a single word on it. Pulled the knot tight so the blizzard won’t take it."
+
+msgid "У сосны на реке он тоже назвал её. Тогда в лесу кто-то повторил."
+msgstr "At the pine by the river he had named her too. Back then someone in the forest repeated it."
+
+msgid "У сосны на реке он не смог произнести её имя. Здесь рука справилась сама."
+msgstr "At the pine by the river he couldn’t say her name. Here his hand managed on its own."
+
+msgid "Он затягивает узел двумя пальцами. Лента сразу прилипает к железу снегом."
+msgstr "He tightens the knot with two fingers. The snow glues the ribbon to the iron at once."
+
+msgid "У ворот столб с железным треугольником. Три удара, и зовут по именам тех, кто ещё в пути. В сильный снег так делают каждый вечер."
+msgstr "By the gate stands a post with an iron triangle. Three strikes, and they call by name those who are still on the road. In heavy snow they do it every evening."
+
+msgid "Столб у ворот"
+msgstr "The post by the gate"
+
+msgid "На столбе висит железный треугольник и колотушка на цепи. Ниже три фонаря."
+msgstr "An iron triangle hangs on the post, and a mallet on a chain. Three lanterns below."
+
+msgid "Не трогайте. Бьют только на зов."
+msgstr "Don’t touch it. It’s struck only for the calling."
+
+msgid "Сначала скажу сторожу, кто я."
+msgstr "First I’ll tell the watchman who I am."
+
+msgid "У ворот"
+msgstr "At the gate"
+
+msgid "Узкая тропа поднимается к крыльцу. На верхней ступеньке кто-то оставил фонарь."
+msgstr "A narrow path climbs to the porch. Someone has left a lantern on the top step."
+
+msgid "Зов у ворот. Все собрались у решётки. В доме остались только лежачие."
+msgstr "The calling at the gate. Everyone has gathered at the railing. Only the bedridden are left in the house."
+
+msgid "Он закрывает глаза. Рядом с её именем в Книге остаётся пустое место для точки."
+msgstr "He closes his eyes. Beside her name in the Book an empty space is left for the full stop."
+
+msgid "Раиса ставит точку сама, когда он кивает. Чернила сразу застывают на морозе."
+msgstr "Raisa puts the full stop in herself when he nods. The ink freezes at once in the cold."
+
+msgid "Оставил в Книге пустое место у её имени. Дописать он сможет в любой день."
+msgstr "Left an empty space by her name in the Book. He can finish it any day."
+
+msgid "Поставил точку у её имени. Не потому что поверил, а чтобы можно было идти."
+msgstr "Put a full stop by her name. Not because I believed it, but so that I could go on."
+
+msgid "Назар поднимает лампу над головой. Начинается второй круг имён."
+msgstr "Nazar raises the lamp over his head. The second round of names begins."
+
+msgid "Максим отходит от толпы шаг за шагом. Никто не оборачивается: на ресницах у всех снег."
+msgstr "Maxim backs away from the crowd step by step. No one turns around: everyone has snow on their lashes."
+
+msgid "Вера вернула мне тетрадь Иры. Последняя запись в ней одно слово, «Макс». Точки в конце нет."
+msgstr "Vera gave me Ira’s notebook back. The last entry in it is one word, “Max”. There is no full stop at the end."
+
+msgid "Вера сидит у печки с книжкой в руках. Когда Максим входит, она вскакивает и смотрит на жёлтую шапку у него под лямкой."
+msgstr "Vera sits by the stove with a book in her hands. When Maxim comes in she jumps up and looks at the yellow hat under his strap."
+
+msgid "Значит, ты один."
+msgstr "So you’re alone."
+
+msgid "Да."
+msgstr "Yes."
+
+msgid "Она в ту ночь сказала, что стыков сорок два. Ты поймёшь. И что тетрадь отдать только тебе в руки."
+msgstr "That night she said there were forty-two joints. You’ll understand. And that the notebook was to go only into your hands."
+
+msgid "Вера протягивает тетрадь двумя руками. Они так дрожат, что завязка разматывается."
+msgstr "Vera holds out the notebook in both hands. They shake so much that the tie comes unwound."
+
+msgid "Бумага тёплая от печки. Страницы заполнены ровным почерком: имена, даты, рядом места, где она кого встретила. В конце каждой строки точка."
+msgstr "The paper is warm from the stove. The pages are filled in an even hand: names, dates, and beside them the places where she met each person. A full stop ends every line."
+
+msgid "Между листами резинка, под ней четыре маленькие фотографии. Людей на них Максим не знает."
+msgstr "Between the pages is an elastic band, and under it four small photographs. Maxim doesn’t know the people in them."
+
+msgid "Она записывала всех, кто попадался по дороге. Говорила, что имя без записи это просто звук."
+msgstr "She wrote down everyone she came across on the road. She said a name that isn’t written down is just a sound."
+
+msgid "На последней странице одно слово: «Макс». Точки в конце нет."
+msgstr "On the last page there is one word: “Max”. There is no full stop at the end."
+
+msgid "Садись. Суп горячий. Остальное утром."
+msgstr "Sit. The soup is hot. The rest can wait till morning."
+
+msgid "Я знала только слово «пересчёт». Раиса обмолвилась вчера, я не поняла."
+msgstr "I only know the word “recount”. Raisa let it slip yesterday and I didn’t understand."
+
+msgid "Если уйдёте, я ничего не видела. Кто-то должен остаться у Книги."
+msgstr "If you leave, I saw nothing. Someone has to stay with the Book."
+
+msgid "Я тут второй день. Спрашивай осторожно: у каждого своя потеря. Всё держится на Раисе и Книге."
+msgstr "I’ve only been here two days. Ask carefully: everyone has lost someone. It all rests on Raisa and the Book."
+
+msgid "Поешь. Потом поспи. Я никуда не денусь."
+msgstr "Eat. Then sleep. I’m not going anywhere."
+
+msgid "Дали миску овсянки и ломоть хлеба. Хлеб здесь режут тонко, миску наливают до краёв."
+msgstr "Given a bowl of oatmeal and a slice of bread. Bread is cut thin here, bowls are filled to the brim."
+
+msgid "У кухни"
+msgstr "At the kitchen"
+
+msgid "Садись у печки. Миска полная, хлеб по счёту."
+msgstr "Sit by the stove. The bowl is full, the bread is counted."
+
+msgid "По какому счёту?"
+msgstr "Counted how?"
+
+msgid "По числу ртов. Нас шестьдесят один. С тобой шестьдесят два."
+msgstr "By the number of mouths. There are sixty-one of us. Sixty-two with you."
+
+msgid "Повар считает хлеб на девять дней. Склад на цепи. Ключ у Назара."
+msgstr "The cook counts the bread at nine days. The storeroom is chained. Nazar has the key."
+
+msgid "Девять дней. Это если больше никто не придёт."
+msgstr "Nine days. That’s if no one else comes."
+
+msgid "Склад на цепи. Ключ у Назара. Открываем при мне, дважды в день."
+msgstr "The storeroom is chained. Nazar has the key. We open it in my presence, twice a day."
+
+msgid "На доске два столбца. Слева имена тех, кто в доме. Справа ленты с именами тех, кого ждут. Правый длиннее."
+msgstr "The board has two columns. On the left, the names of those in the house. On the right, ribbons with the names of those awaited. The right one is longer."
+
+msgid "Доска у стены"
+msgstr "The board by the wall"
+
+msgid "Слева листки с именами тех, кто живёт в доме. Справа ленты с именами тех, кого ещё ждут."
+msgstr "On the left, slips with the names of those who live in the house. On the right, ribbons with the names of those still awaited."
+
+msgid "Правый столбец длиннее левого. Рядом стоит карандаш на верёвке."
+msgstr "The right column is longer than the left. A pencil hangs beside it on a string."
+
+msgid "Склад"
+msgstr "The storeroom"
+
+msgid "Стальная дверь. Цепь, на цепи бирка с одним словом «Совет». Петли смазаны."
+msgstr "A steel door. A chain, and on the chain a tag with a single word: “Council”. The hinges are oiled."
+
+msgid "Из-под двери тянет подвалом: мукой и мышами."
+msgstr "A smell of cellar comes from under the door: flour and mice."
+
+msgid "Придите к закату. Это не просьба совета. Моя."
+msgstr "Come at dusk. It isn’t a request from the council. It’s mine."
+
+msgid "Раиса просила прийти на закате к воротам. Там я увижу, откуда всё пошло."
+msgstr "Raisa asked me to come to the gate at dusk. There I’ll see where all this began."
+
+msgid "Остап и Назар склонились над бумагами. Раиса говорит вполголоса, не поднимая головы."
+msgstr "Ostap and Nazar bend over their papers. Raisa speaks in a low voice without lifting her head."
+
+msgid "Приходите на закате к воротам. Это не просьба совета. Моя."
+msgstr "Come to the gate at dusk. It isn’t a request from the council. It’s mine."
+
+msgid "Хотите уйти раньше, я не стану вас искать."
+msgstr "If you want to leave earlier, I won’t come looking for you."
+
+msgid "Совет"
+msgstr "The council"
+
+msgid "Трое за столом замолкают, когда Максим проходит мимо. Одно слово он всё-таки слышит: «пересчёт»."
+msgstr "The three at the table fall silent as Maxim walks past. One word he does catch: “recount”."
+
+msgid "Завтра, гость. Вы устали, а разговор не для усталого."
+msgstr "Tomorrow, guest. You’re tired, and this isn’t a talk for a tired man."
+
+msgid "Потом, гость. Мы считаем. Если у вас есть вопрос, сначала посмотрите, как мы живём. Дом открыт."
+msgstr "Later, guest. We’re counting. If you have a question, first see how we live. The house is open."
+
+msgid "Совет решил закрыть нижнее крыло после вечернего зова. Тепло и хлеб туда больше не пойдут. Раиса голосовала против."
+msgstr "The council has decided to close the lower wing after the evening calling. Neither heat nor bread will go there any more. Raisa voted against."
+
+msgid "Большой стол"
+msgstr "The big table"
+
+msgid "Трое за столом поднимают головы. Остап закрывает гроссбух, но не прячет его."
+msgstr "The three at the table raise their heads. Ostap closes the ledger but doesn’t hide it."
+
+msgid "Внизу батареи холодные. Колесо перекрыто. На нём бирка «Совет»."
+msgstr "Downstairs the radiators are cold. The wheel has been shut off. It has a tag: “Council”."
+
+msgid "Верно. С сегодняшнего вечера тепло идёт только в зал. Мы посчитали."
+msgstr "True. From tonight the heat goes only to the hall. We did the sums."
+
+msgid "Сколько человек внизу?"
+msgstr "How many people are down there?"
+
+msgid "Семнадцать. Хлеба в доме на девять дней, ртов шестьдесят два. Если делить на всех, не доживёт никто. Это не злость, гость. Это арифметика."
+msgstr "Seventeen. There is bread in the house for nine days, and sixty-two mouths. Divide it among everyone and no one lives. It isn’t malice, guest. It’s arithmetic."
+
+msgid "Я голосовала против."
+msgstr "I voted against."
+
+msgid "Остальные проголосовали «за». Решение принято."
+msgstr "The rest voted for. The decision is made."
+
+msgid "Что будет с ними?"
+msgstr "What will happen to them?"
+
+msgid "После зова на закате дверь на лестнице закроют. Тепло и хлеб туда больше не пойдут. Мы никого не выгоняем. Мы просто перестаём отвечать на стук."
+msgstr "After the calling at dusk the stair door will be shut. Neither heat nor bread will go down there any more. We drive no one out. We simply stop answering the knocking."
+
+msgid "Назар молчит и разглядывает фонарь. Ключ от лестничной двери висит у него на поясе."
+msgstr "Nazar says nothing and studies the lantern. The key to the stair door hangs at his belt."
+
+msgid "Придите на закате к воротам. Хотите, уходите до него. Но вам стоит увидеть, откуда всё это пошло."
+msgstr "Come to the gate at dusk. Or leave before it, if you like. But you ought to see where all this came from."
+
+msgid "Из-за красной двери"
+msgstr "From behind the red door"
+
+msgid "За красной дверью тихий голос. «Утром, утром. Он только уснул»."
+msgstr "Behind the red door a quiet voice. “In the morning, in the morning. He’s only just fallen asleep.”"
+
+msgid "Это нижнее крыло. Утром. Сегодня я не дойду до лестницы."
+msgstr "That’s the lower wing. In the morning. I won’t make it to the stairs today."
+
+msgid "На лестнице"
+msgstr "On the stairs"
+
+msgid "Вниз только с бульоном от Галины. Заглянуть без дела нельзя. Там больные."
+msgstr "Down only with broth from Halyna. No looking in without reason. The sick are down there."
+
+msgid "Не время. Каждая минута, пока все у ворот, нужна внизу."
+msgstr "Not now. Every minute, while everyone is at the gate, is needed down there."
+
+msgid "Тепло. Максим держит руки над чугуном, пока не перестают ныть. Потом идёт дальше."
+msgstr "Warm. Maxim holds his hands over the cast iron until they stop aching. Then he moves on."
+
+msgid "Прежде чем ложиться, надо хотя бы поесть и поговорить с Верой."
+msgstr "Before lying down, at least eat something and talk to Vera."
+
+msgid "Ложись. Я посижу, пока ты не уснёшь. Никто не тронет."
+msgstr "Lie down. I’ll sit here until you fall asleep. No one will touch you."
+
+msgid "Бульон на столике у окна, для нижнего крыла. Четвёртая кровать слева, запомнили?"
+msgstr "The broth is on the table by the window, for the lower wing. Fourth bed on the left, remember?"
+
+msgid "Почему не вы?"
+msgstr "Why not you?"
+
+msgid "Ромку не оставить. А Назар меня вниз пускает по часам. Идите, пока горячее."
+msgstr "I can’t leave Romka. And Nazar lets me down there only by the clock. Go, while it’s hot."
+
+msgid "Остынет. Идите."
+msgstr "It’ll go cold. Go."
+
+msgid "Видели? Не спрашивайте меня. Спросите совет. Они в зале."
+msgstr "Did you see? Don’t ask me. Ask the council. They’re in the hall."
+
+msgid "Раиса была против. Я тоже. Но я сидела с ними и считала, потому что отказаться значило, что Ромку у меня заберут."
+msgstr "Raisa was against it. So was I. But I sat with them and counted, because refusing meant they’d take Romka from me."
+
+msgid "Верхний ящик не заперт. Ключ от задней двери там же, он у меня всегда: через неё выносят умерших. Я пойду к мальчику и ничего не увижу."
+msgstr "The top drawer isn’t locked. The back-door key is in there, I always keep it: the dead are carried out through that door. I’ll go to the boy and see nothing."
+
+msgid "Взять ключ"
+msgstr "Take the key"
+
+msgid "Идите. Я ничего не видела. Берегите себя."
+msgstr "Go. I saw nothing. Take care of yourself."
+
+msgid "Галина оставила в ящике ключ от задней двери нижнего крыла. Она сама сказала, что ничего не видела."
+msgstr "Halyna left the lower wing’s back-door key in the drawer. She said herself that she saw nothing."
+
+msgid "Верхний ящик"
+msgstr "The top drawer"
+
+msgid "В ящике под бумагами тяжёлый ключ с латунной биркой. Максим кладёт его под рубашку."
+msgstr "Under the papers in the drawer lies a heavy key with a brass tag. Maxim slips it inside his shirt."
+
+msgid "Галина не поднимает головы. Её рука лежит на лбу Ромки."
+msgstr "Halyna doesn’t look up. Her hand rests on Romka’s forehead."
+
+msgid "Внук Галины Ромка спит у печки. Дышит ровнее, чем кашляет."
+msgstr "Halyna’s grandson Romka sleeps by the stove. He breathes more evenly than he coughs."
+
+msgid "Ромка"
+msgstr "Romka"
+
+msgid "Мальчик во сне прижимает зайца к щеке. Дыхание булькает, но ровное."
+msgstr "In his sleep the boy presses the hare to his cheek. His breathing gurgles, but it is steady."
+
+msgid "Максим вспоминает слова Ирины: «Дети в больнице спали не так. Они спали, прислушиваясь»."
+msgstr "Maxim remembers Iryna’s words: “The children in the hospital didn’t sleep like this. They slept listening.”"
+
+msgid "Таблица с фамилиями и числами. Рядом карандашные пометки. Без нужного вопроса не понять."
+msgstr "A table of surnames and numbers, with pencil marks beside it. Impossible to follow without the right question."
+
+msgid "На стене расчёт: «Нижнее крыло. 17 человек. Тепло до восьмого вечера. Хлеб с восьмого не выдавать»."
+msgstr "A calculation on the wall: “Lower wing. 17 people. Heat until the evening of the eighth. No bread issued from the eighth.”"
+
+msgid "«Нижнее крыло. 17 человек. Тепло до вечера восьмого дня. Хлеб с восьмого не выдавать». Рядом столбик фамилий, часть уже вычеркнута карандашом."
+msgstr "“Lower wing. 17 people. Heat until the evening of the eighth day. No bread issued from the eighth.” Beside it a column of surnames, some already crossed out in pencil."
+
+msgid "Это не опечатка. Это расчёт."
+msgstr "That’s not a typo. That’s a calculation."
+
+msgid "Бульон у меня. Остынет, пока думаю."
+msgstr "I have the broth. It’ll go cold while I think."
+
+msgid "Галина дала бульон для нижнего крыла. Четвёртая кровать слева."
+msgstr "Halyna gave me broth for the lower wing. Fourth bed on the left."
+
+msgid "Бульон"
+msgstr "Broth"
+
+msgid "Максим переливает бульон в кастрюлю с крышкой. Крышка плотная, тепло держит."
+msgstr "Maxim pours the broth into a lidded pot. The lid fits tightly and keeps the heat in."
+
+msgid "Скажите им, что от меня."
+msgstr "Tell them it’s from me."
+
+msgid "Шкаф"
+msgstr "The cabinet"
+
+msgid "Стеклянный шкаф на замке. Внутри бинты, несколько ампул и шприц. На стекле бирка «Совет»."
+msgstr "A locked glass cabinet. Inside are bandages, a few ampoules and a syringe. A tag on the glass says “Council”."
+
+msgid "Даже это записано."
+msgstr "Even this is recorded."
+
+msgid "Скажите когда. Я помню про тележку."
+msgstr "Tell me when. I haven’t forgotten about the cart."
+
+msgid "Оксана внимательно смотрит на Максима. Маричка дремлет у неё на плече."
+msgstr "Oksana looks closely at Maxim. Marichka dozes on her shoulder."
+
+msgid "У вас лицо человека, который что-то узнал. Говорите, я не упаду."
+msgstr "You look like someone who has found something out. Say it, I won’t faint."
+
+msgid "Рассказать"
+msgstr "Tell her"
+
+msgid "Промолчать"
+msgstr "Say nothing"
+
+msgid "Вы из верхних? Тогда сначала к Галине: она обещала бульон."
+msgstr "You’re from upstairs? Then go to Halyna first: she promised broth."
+
+msgid "Отдал бульон Оксане. Маричка слушает, как она читает про лето."
+msgstr "Gave the broth to Oksana. Marichka listens as she reads about summer."
+
+msgid "От Галины? Хорошо, что дошли. Здесь с вечера холоднее."
+msgstr "From Halyna? Good that you made it. It’s been colder down here since evening."
+
+msgid "Максим ставит кастрюлю на тумбочку. Девочка с зайцем тут же тянет ложку."
+msgstr "Maxim sets the pot on the bedside table. The little girl with the hare reaches for a spoon at once."
+
+msgid "Я Оксана Петровна. Была учителем. Это Маричка, ей шесть. Мы читаем про лето. Другие книги в доме закончились."
+msgstr "I’m Oksana Petrivna. I was a teacher. This is Marichka, she’s six. We read about summer. The other books in the house are finished."
+
+msgid "Вы тоже заметили, что трубы холодные? Нам сказали, что чинят."
+msgstr "Have you noticed the pipes are cold too? They told us they were being repaired."
+
+msgid "Спасибо за бульон. Остальное потом."
+msgstr "Thank you for the broth. The rest later."
+
+msgid "Оксана и Маричка уйдут со мной. Нужна тележка."
+msgstr "Oksana and Marichka will leave with me. We need a cart."
+
+msgid "Оксана слушает, не перебивая. Девочка засыпает у неё на плече."
+msgstr "Oksana listens without interrupting. The girl falls asleep on her shoulder."
+
+msgid "Я знала. Потому и пишем имена мелом. Мы не хотели быть цифрами в расчёте."
+msgstr "I knew. That’s why we write the names in chalk. We didn’t want to become numbers in a calculation."
+
+msgid "Пойдём. Только скажите когда. И нужна тележка: я свои ноги знаю."
+msgstr "We’ll go. Just tell me when. And we need a cart: I know my own legs."
+
+msgid "Я готов. Саша спит, но я его разбужу."
+msgstr "I’m ready. Sasha is asleep, but I’ll wake him."
+
+msgid "Богдан сидит на краю кровати и держит сына за руку."
+msgstr "Bohdan sits on the edge of the bed holding his son’s hand."
+
+msgid "Вы со стороны совета? Или сами по себе?"
+msgstr "Are you from the council’s side? Or on your own?"
+
+msgid "Мне пайку на Сашу срезали втрое: «ребёнок мало ест». Терплю, пока не вижу, что делать."
+msgstr "They cut Sasha’s ration to a third: “a child eats little”. I put up with it until I see what to do."
+
+msgid "Богдан с Сашей уйдут со мной. Он помнит западную станцию и дежурного там."
+msgstr "Bohdan and Sasha will leave with me. He remembers the western station and the duty man there."
+
+msgid "Максим рассказывает быстро и тихо. Богдан смотрит на спящего сына."
+msgstr "Maxim tells it quickly and quietly. Bohdan looks at his sleeping son."
+
+msgid "Куда?"
+msgstr "Where to?"
+
+msgid "На запад, к станции. Вера говорит, там дежурный записывал, кто куда ушёл."
+msgstr "West, to the station. Vera says the duty man there wrote down who went where."
+
+msgid "Дежурный на западной? Я его знал. Он не из тех, кто бросает. Идём."
+msgstr "The duty man at the western station? I knew him. He’s not one to abandon people. Let’s go."
+
+msgid "На четырёх дверях мелом имена, по два-три на каждую. Детским почерком «Саша» и «Маричка». Чтобы утром сосчитать, все ли живы."
+msgstr "Names in chalk on four of the doors, two or three on each. In a child’s hand, “Sasha” and “Marichka”. So that in the morning they can count whether everyone is alive."
+
+msgid "Двери палат"
+msgstr "The ward doors"
+
+msgid "На дверях мелом имена, по два-три на каждую. Детским почерком «Саша» и «Маричка»."
+msgstr "Names in chalk on the doors, two or three on each. In a child’s hand, “Sasha” and “Marichka”."
+
+msgid "Это Богдан придумал. Чтобы утром сосчитать, все ли живы. И чтобы нас назвали, если придут искать."
+msgstr "Bohdan thought of it. So we can count in the morning whether everyone is alive. And so that we’re named if anyone comes looking."
+
+msgid "Колесо отопления нижнего крыла закручено на три четверти. На нём бирка «Совет. Не открывать». Тепла хватит до вечера."
+msgstr "The heating wheel of the lower wing is turned down three quarters. A tag on it reads “Council. Do not open.” The heat will last until evening."
+
+msgid "Колесо на стене"
+msgstr "The wheel on the wall"
+
+msgid "Круглый люк в стене, на нём вентильное колесо с биркой: «Совет. Не открывать». Ржавчина на резьбе стёрта: крутили недавно."
+msgstr "A round hatch in the wall with a valve wheel and a tag: “Council. Do not open.” The rust on the thread has been rubbed away: it was turned recently."
+
+msgid "Максим кладёт ладонь на трубу рядом. Холодная. Соседняя ещё тёплая, но остывает."
+msgstr "Maxim lays his palm on the pipe beside it. Cold. The next one is still warm, but cooling."
+
+msgid "Дверь на двор"
+msgstr "The yard door"
+
+msgid "Цепь продета через две петли, замок новый. На замке нет ржавчины: его смазывали. Ключ Максим уже держит в руке."
+msgstr "The chain runs through two loops, and the padlock is new. There is no rust on it: it has been oiled. Maxim already holds the key in his hand."
+
+msgid "Открыть"
+msgstr "Open"
+
+msgid "Дверь на двор на цепи. Замок смазан. Оксана говорит, что ключ у Галины. Через неё выносят умерших."
+msgstr "The yard door is chained. The padlock is oiled. Oksana says Halyna has the key. The dead are carried out through it."
+
+msgid "Тяжёлая дверь, цепь, замок. Ни капли ржавчины: смазывали недавно."
+msgstr "A heavy door, a chain, a padlock. Not a speck of rust: oiled recently."
+
+msgid "Через неё выносят умерших. Ключ у Галины."
+msgstr "The dead are carried out through it. Halyna has the key."
+
+msgid "Открыл цепь. Люди собираются у двери, одеяла уже в тележке."
+msgstr "Unlocked the chain. People are gathering at the door, the blankets already in the cart."
+
+msgid "Тележку нашёл в сарае. Тамару я донесу. Иди первым."
+msgstr "I found the cart in the shed. I’ll carry Tamara. Go first."
+
+msgid "Из-за двери тянет метелью. Тележка должна стоять во дворе, у сарая справа."
+msgstr "A draught of blizzard comes from behind the door. The cart should be in the yard, by the shed on the right."
+
+msgid "Цепь"
+msgstr "The chain"
+
+msgid "Звено за звеном цепь ложится в снег у порога. Замок Максим кладёт в карман."
+msgstr "Link by link the chain settles into the snow at the threshold. Maxim puts the padlock in his pocket."
+
+msgid "Тамара уйдёт с нами. Лежа считать умеет."
+msgstr "Tamara will come with us. She can count lying down."
+
+msgid "Лев пошёл за водой. Каждый час спрашивает у Галины, не пора ли. Скажи, когда, я лёжа считать умею."
+msgstr "Lev went for water. Every hour he asks Halyna if it’s time. Tell me when, I can count lying down."
+
+msgid "Лев умер в лодке, не доехав до берега. Сказал, что согрелся. Скажи, когда пойдём. Я лёжа считать умею."
+msgstr "Lev died in the boat before reaching the shore. He said he’d warmed up. Tell me when we go. I can count lying down."
+
+msgid "Сегодня вечером. Соберись."
+msgstr "Tonight. Get ready."
+
+msgid "Женщина в жару зовёт кого-то по имени. Её не унести: уходить придётся без неё."
+msgstr "A woman in a fever calls someone by name. She can’t be carried: they will have to leave without her."
+
+msgid "Женщина в жару"
+msgstr "The woman in the fever"
+
+msgid "Женщина в бреду зовёт кого-то по имени. На табуретке чашка с водой."
+msgstr "The woman in delirium calls someone by name. There’s a cup of water on the stool."
+
+msgid "Максим подносит чашку. Она называет его чужим именем и благодарит."
+msgstr "Maxim holds the cup to her. She calls him by someone else’s name and thanks him."
+
+msgid "Дарья. Три дня не встаёт. Ей не дойти."
+msgstr "Daria. She hasn’t got up for three days. She can’t make it."
+
+msgid "Дверь крыла"
+msgstr "The ward door"
+
+msgid "Дверь осталась приоткрытой. Изнутри тянет теплом чужого дыхания и слабым светом свечей."
+msgstr "The door has been left ajar. From inside comes the warmth of other people’s breath and the faint light of candles."
+
+msgid "Топка котельной ещё держит жар. Ладони отогрелись на минуту."
+msgstr "The boiler furnace still holds some heat. His palms thawed for a minute."
+
+msgid "Котельная"
+msgstr "The boiler house"
+
+msgid "Максим подставляет ладони к топке. На минуту пальцы снова становятся пальцами."
+msgstr "Maxim holds his palms to the furnace. For a minute his fingers are fingers again."
+
+msgid "Не задерживайтесь. Надо успеть до второго круга."
+msgstr "Don’t linger. We have to be done before the second round."
+
+msgid "Колода"
+msgstr "The block"
+
+msgid "Топор уже у тележки."
+msgstr "The axe is already by the cart."
+
+msgid "Взял топор: пригодится на растопку по дороге."
+msgstr "Took the axe: it will do for kindling on the way."
+
+msgid "Топор воткнут в колоду. Рукоятка влажная от снега. Максим кладёт его в тележку, под одеяла."
+msgstr "The axe is stuck in the block. The handle is damp with snow. Maxim lays it in the cart, under the blankets."
+
+msgid "Тележка"
+msgstr "The cart"
+
+msgid "Тележка тяжёлая: одеяла, чайник, чьи-то валенки. Колёса смазаны."
+msgstr "The cart is heavy: blankets, a kettle, someone’s felt boots. The wheels are oiled."
+
+msgid "Взял тележку из сарая. Колёса смазаны: Вера готовилась заранее."
+msgstr "Took the cart from the shed. The wheels are oiled: Vera had prepared."
+
+msgid "Тележка стоит у самой стены. Колёса смазаны: кто-то готовил заранее."
+msgstr "The cart stands against the wall. The wheels are oiled: someone prepared it ahead."
+
+msgid "Под ворохом одеял на дне что-то твёрдое. Максим не заглядывает."
+msgstr "Something hard lies at the bottom under a heap of blankets. Maxim doesn’t look."
+
+msgid "Без тележки они не пройдут и сотни шагов. Возьму из сарая справа."
+msgstr "Without a cart they won’t get a hundred steps. I’ll take the one from the shed on the right."
+
+msgid "Тележка скрипит так, что Максим на каждом шаге ждёт окрика. Лев тянет рядом, ему не легче."
+msgstr "The cart creaks so loudly that Maxim waits for a shout at every step. Lev pulls beside him, and it’s no easier for him."
+
+msgid "Тележка скрипит так, что Максим на каждом шаге ждёт окрика. Тянет он один."
+msgstr "The cart creaks so loudly that Maxim waits for a shout at every step. He pulls it alone."
+
+msgid "За ним идут те, кого он успел предупредить. Старуха в платке ведёт за руку девочку, мужчина несёт сонного мальчика."
+msgstr "Those he managed to warn follow him. An old woman in a headscarf leads a little girl by the hand, and a man carries a sleepy boy."
+
+msgid "За ним идут те, кого он успел предупредить. Старуха в платке ведёт за руку девочку."
+msgstr "Those he managed to warn follow him. An old woman in a headscarf leads a little girl by the hand."
+
+msgid "За ним идут те, кого он успел предупредить. Мужчина несёт сонного мальчика."
+msgstr "Those he managed to warn follow him. A man carries a sleepy boy."
+
+msgid "На тележке под брезентом лежит Тамара. Она считает вслух удары колеса, чтобы не слушать метель."
+msgstr "Tamara lies on the cart under a tarpaulin. She counts the wheel’s knocks aloud so she doesn’t have to listen to the blizzard."
+
+msgid "На тележке одеяла, чайник и чьи-то валенки."
+msgstr "On the cart are blankets, a kettle and someone’s felt boots."
+
+msgid "Через задний двор"
+msgstr "Through the back yard"
+
+msgid "Хлеб на три дня, на дне, под одеялами. Не спрашивай, откуда."
+msgstr "Bread for three days, at the bottom, under the blankets. Don’t ask where from."
+
+msgid "Пойдёшь с нами?"
+msgstr "Will you come with us?"
+
+msgid "Кто-то должен остаться у Книги. Если никто не вернётся к воротам, ленты перестанут что-то значить. А утром я скажу, что ты ушёл до зова."
+msgstr "Someone has to stay with the Book. If no one comes back to the gate, the ribbons will stop meaning anything. And in the morning I’ll say you left before the calling."
+
+msgid "Западная станция. Три перехода по путям, дальше лес. Там дежурный записывал, кто куда уходил."
+msgstr "The western station. Three hops along the tracks, then forest. The duty man there wrote down who went where."
+
+msgid "Максим оглядывается один раз. Вера стоит в дверях котельной с фонарём и не машет."
+msgstr "Maxim looks back once. Vera stands in the boiler-house doorway with a lantern and doesn’t wave."
+
+msgid "От ворот до первой сосны сорок два шага. Максим считает вслух, пока метель не заглушает счёт."
+msgstr "From the gate to the first pine is forty-two steps. Maxim counts aloud until the blizzard drowns the count."
+
+msgid "Идти на запад"
+msgstr "Walk west"
+
+msgid "Конец главы III. Ушли ночью через задний двор. Хлеб на три дня, станция на западе."
+msgstr "End of Chapter III. We left at night through the back yard. Bread for three days, the station in the west."
+
+msgid "День 8   ·   Ворота санатория"
+msgstr "Day 8   ·   The sanatorium gate"
+
+msgid "День 8   ·   Главный зал"
+msgstr "Day 8   ·   The main hall"
+
+msgid "Конец главы III   ·   Санаторий"
+msgstr "End of Chapter III   ·   The Sanatorium"
+
+msgid "Метель закрывает калитку за последним. К утру следов не останется."
+msgstr "The blizzard closes the gate behind the last of them. By morning there will be no tracks."
+
+msgid "Дальше только рельсы на запад и станция, где кто-то оставил запись."
+msgstr "Ahead are only the rails going west, and a station where someone left a record."
+
+msgid "ГЛАВА III    /    САНАТОРИЙ    /    ДЕНЬ %d"
+msgstr "CHAPTER III    /    THE SANATORIUM    /    DAY %d"
