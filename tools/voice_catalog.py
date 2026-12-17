@@ -2,8 +2,9 @@
 """Build the list of cutscene lines that get a voice-over.
 
 Voice-over exists only in cutscenes: the full-screen illustrated dialogue
-scenes (`_say(..., true)`) and the captions of the five night stills.
-Everything else stays text only.
+scenes (`_say(..., true)`), the captions of the five night stills and the
+narrated chapter and day openings (`_open(...)`, and the morning scenes in
+bunker.gd that pass `voiced`). Everything else stays text only.
 
 The game finds a recording by the SHA-1 of the Russian source line exactly as
 it is stored in the script (the same string Godot keeps in `_lines`), so the
@@ -46,6 +47,8 @@ PACK_BY_FUNCTION = {
     ("expedition.gd", "_nina"): "shop",
 }
 NIGHT_PACKS = ["", "night", "tracks", "flat", "motel", "shelter"]
+# A morning scene plays after the night before it, so it rides in that night's pack.
+MORNING_PACKS = {"День 2": "night", "День 3": "tracks", "День 4": "flat", "Глава I   ·   Люк": "motel", "День 6": "shelter"}
 
 # Numbers and times the speech model would read the wrong way.
 SPOKEN = {
@@ -169,14 +172,24 @@ def collect():
         src = (ROOT / name).read_text(encoding="utf-8")
         lines = src.split("\n")
         funcs = functions(lines)
-        for m in re.finditer(r"_say\(", src):
+        for m in re.finditer(r"_(say|open)\(", src):
+            if src[max(0, m.start() - 5):m.start()].endswith("func "):
+                continue
             args, _ = split_args(src, m.end())
-            if len(args) < 4 or args[3].strip() != "true":
+            narrated = m.group(1) == "open"
+            if not narrated and (len(args) < 4 or args[3].strip() != "true"):
                 continue
             line = src.count("\n", 0, m.start()) + 1
             func = enclosing(funcs, line)
             who = literals(args[0])[0] if literals(args[0]) else ""
             pack = PACK_BY_FUNCTION.get((name, func))
+            if (name, func) == ("crossing.gd", "arrive"):
+                # The room is the `"landing":` style label above the call.
+                for back in range(line - 1, 0, -1):
+                    room = re.match(r'\t\t"(\w+)":\s*$', lines[back - 1])
+                    if room:
+                        pack = room.group(1)
+                        break
             if name == "expedition.gd" and func == "interact":
                 # The dispatcher booth is on the tram tracks, the "give" case is in the shop.
                 pack = "tracks" if "Диспетчерская" in args[0] else "shop"
@@ -195,6 +208,24 @@ def collect():
                         texts.extend(literals(found.group(1)))
             for text in texts:
                 items.append({"scene": f"{name}:{func}:{line}", "pack": pack, "who": who, "full": text})
+    game = (ROOT / "bunker.gd").read_text(encoding="utf-8")
+    game_lines = game.split("\n")
+    for m in re.finditer(r"_show_lines\(", game):
+        args, _ = split_args(game, m.end())
+        if len(args) < 6 or args[5].strip() != "true":
+            continue
+        line = game.count("\n", 0, m.start()) + 1
+        who = literals(args[0])[0]
+        for item in array_items(args[1]):
+            if item.startswith('"'):
+                texts = [literals(item)[0]]
+            else:
+                window = "\n".join(game_lines[max(0, line - 14):line])
+                found = re.search(r"var %s\s*:?=\s*(.+)" % re.escape(item), window)
+                assert found, f"bunker.gd:{line} cannot resolve {item}"
+                texts = literals(found.group(1))
+            for text in texts:
+                items.append({"scene": f"bunker.gd:morning:{line}", "pack": MORNING_PACKS[who], "who": who, "full": text})
     sleep = (ROOT / "journey_ui.gd").read_text(encoding="utf-8")
     captions = re.findall(r'caption (?::=|=) "((?:[^"\\]|\\.)*)"', sleep)
     for number, text in enumerate(captions, 1):

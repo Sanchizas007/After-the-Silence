@@ -208,6 +208,7 @@ func _second_day() -> void:
 	await _wait(416)
 	_check(game.trip.day == 2 and not game.trip.can_sleep(), "One night advances exactly one day")
 	_check(not game.hatch_open and game._dialogue.visible, "The hatch was shut for the night")
+	_check(game._voiced and not game._journey._portrait.visible, "A new day opens with narration read aloud")
 	_check(game.trip.notes.has(&"food") and game.trip.has_water(), "Preserve decisions and supplies")
 	await _checkpoint(2)
 	game._interact()

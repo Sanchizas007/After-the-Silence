@@ -743,15 +743,15 @@ msgstr "Day 2. Split the water. Iryna took out the evacuation map and asked me t
 
 #: bunker.gd
 msgid "Про ваш вагон уже спрашивали. Я им показала, где вы написали. Плакали оба."
-msgstr "Someone’s already asked about your tram. I showed them what you wrote. Both of them cried."
+msgstr "Someone’s already asked about your tram. I showed them where you wrote. Both of them cried."
 
 #: bunker.gd
 msgid "Ночью двое из города про больницу спрашивали. Я им сказала, что в книге только номер комнаты."
-msgstr "Two people from the city came by last night asking about the hospital. I told them all I had was a room number."
+msgstr "Two people from the city came by last night asking about the hospital. I told them the register only has a room number."
 
 #: bunker.gd
 msgid "В дверях брат дежурной стряхивает с чемодана снег. Уже под крышкой видны сухие уголки открыток."
-msgstr "In the doorway, the innkeeper’s brother brushes snow off the suitcase. The corners of the postcards inside are dry."
+msgstr "In the doorway the innkeeper’s brother brushes the snow off a suitcase. Under the lid you can already see the dry corners of postcards."
 
 #: bunker.gd
 msgid "Дежурная вешает ключ на крючок и тянется за керосином."
@@ -779,11 +779,11 @@ msgstr "In the morning the knocking starts up again in the radiator. This time I
 
 #: bunker.gd
 msgid "Утром Максим нащупывает на подоконнике ложку. После долгой паузы кладёт её обратно."
-msgstr "In the morning Maxim feels around for the spoon on the windowsill. After a long pause, he puts it back."
+msgstr "In the morning Maxim’s fingers find a spoon on the windowsill. After a long pause, he puts it back."
 
 #: bunker.gd
 msgid "Пойдём под аркой с фотографии. За ней уже окружная."
-msgstr "Let’s take the arch from the photo. The ring road’s just past it."
+msgstr "Let’s go through the arch from the photo. The ring road is right behind it."
 
 #: bunker.gd
 msgid "Дойдём до края квартала. Оттуда должна быть видна окружная."
@@ -795,7 +795,7 @@ msgstr "Day 4"
 
 #: bunker.gd
 msgid "Вспомнил. По утрам нас будил фургон. Внизу у магазина разгружали хлеб."
-msgstr "I remember. It was the van that woke us up. They’d unload the bread outside the shop downstairs."
+msgstr "I remember. A van used to wake us up in the mornings. They unloaded bread at the shop downstairs."
 
 #: bunker.gd
 msgid "А я всё злилась на них. Хоть бы раз приехали попозже."
@@ -2685,7 +2685,7 @@ msgid "К полудню дорога обрывается. За рекой зв
 msgstr "By noon the road breaks off. A bell rings across the river. The wind carries only the first toll and half of the second."
 
 msgid "Помнишь, ты боялась здесь ехать? Всё время считала стыки."
-msgstr "Remember how you hated driving over this bridge? You used to count the joints."
+msgstr "Remember how scared you were of crossing here? You counted the joints the whole way."
 
 msgid "Сорок два. Я и сейчас помню."
 msgstr "Forty-two. I still remember."
@@ -2754,7 +2754,7 @@ msgid "Максим просыпается, протягивает руку вп
 msgstr "Maxim wakes up, reaches to his right and finds the edge of a plank."
 
 msgid "До рассвета он лежал на самом краю скамьи. Вторую половину оставил свободной."
-msgstr "He’s slept on the very edge of the bench, leaving the other half free."
+msgstr "Until dawn he lay on the very edge of the bench, leaving the other half free."
 
 msgid "Лёд крошится у опор. Ниже по течению ходит ручной паром."
 msgstr "Ice breaks up around the piers. There’s a hand-operated ferry downstream."
@@ -3501,13 +3501,13 @@ msgid "День 6"
 msgstr "Day 6"
 
 msgid "Под утро стук повторяется. Из-за железной двери слышно, как женщина просит принести воды."
-msgstr "The knocking starts again before dawn. A woman behind the steel door is asking for water."
+msgstr "The knocking starts again before dawn. Behind the steel door a woman is asking someone to bring water."
 
 msgid "Слышишь, как она дышит? Подержи кружку. Я только зашнуруюсь."
-msgstr "Hear her breathing? Hold the mug while I tie my boots."
+msgstr "Can you hear how she’s breathing? Hold the mug. I just need to lace up."
 
 msgid "Пойдём вместе."
-msgstr "We’ll go together."
+msgstr "Let’s go together."
 
 msgid "Из памяти Максима"
 msgstr "Maxim’s memories"
