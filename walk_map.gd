@@ -4,9 +4,11 @@ extends RefCounted
 # Coordinates below are in the original, unscaled paintings.
 const Person = preload("res://person.gd")
 const DayThree = preload("res://day_three.gd")
+const Crossing = preload("res://crossing.gd")
 const DayFour = preload("res://day_four.gd")
 const CELL := Vector2(16, 16 * Person.DIAGONAL_SLOPE)
 const AREAS := {
+	&"river_door": Rect2(142,22,284,268),
 	&"photos": Rect2(414, 91, 113, 136),
 	&"shelf": Rect2(257, 92, 154, 250),
 	&"phone": Rect2(863, 213, 72, 118),
@@ -42,6 +44,10 @@ static func pick(point: Vector2, targets: Dictionary, scale_factor: float) -> St
 		var head := DayFour.KEEPER_FEET * scale_factor - Vector2(0, Person.WorldScale.SEATED_KEEPER)
 		if Rect2(head - Vector2(38,0), Vector2(76,DayFour.COUNTER_TOP * scale_factor - head.y)).has_point(point):
 			return &"register"
+	# A companion standing in front of the item must not block taps on it.
+	for key in targets:
+		if Crossing.POINTS.has(key) and Crossing.POINTS[key][1].has_point(point / scale_factor):
+			return key
 	if targets.has(&"iryna") and Rect2(targets[&"iryna"][0] - Vector2(46,198), Vector2(92,204)).has_point(point):
 		return &"iryna"
 	for id in targets:

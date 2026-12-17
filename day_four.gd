@@ -35,7 +35,7 @@ const AREAS := {
 
 static func objective(notes: Dictionary, indoors: bool) -> String:
 	if notes.has(&"fifth"):
-		return "Конец главы I   ·   Люк"
+		return "К переправе через дверь слева"
 	if indoors:
 		if not notes.has(&"register"):
 			return "Загляните в журнал на стойке"
@@ -53,6 +53,8 @@ static func targets(notes: Dictionary, indoors: bool, companion: Vector2) -> Dic
 	var positions := MOTEL if indoors else CONVOY
 	var scale := MOTEL_SCALE if indoors else CONVOY_SCALE
 	var result := {&"iryna": [companion, "Поговорить с Ириной"]}
+	if indoors and notes.has(&"fifth"):
+		result[&"river_door"] = [Vector2(188,689) * scale, "Выйти к переправе"]
 	for id in positions:
 		var label: String = positions[id][1]
 		if id == &"register" and not notes.has(id):

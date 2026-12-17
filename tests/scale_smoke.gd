@@ -53,8 +53,14 @@ func _run() -> void:
 	_check(absf(346 * Scale.MOTEL / Scale.VERTICAL - 2.00) < 0.08, "Room six door height")
 	_check(absf(96 * Scale.MOTEL / Scale.WIDTH - 0.42) < 0.05, "Open register width")
 	_check(absf(89 * Scale.MOTEL / Scale.DEPTH - 0.62) < 0.06, "Counter depth")
+	_check(absf(103 * Scale.LANDING / Scale.WIDTH - 0.86) < 0.06, "Shelter entry width")
+	_check(absf(441 * Scale.SHELTER / Scale.WIDTH - 2.04) < 0.08, "Cot length")
+	_check(absf(213 * Scale.CELLAR / Scale.WIDTH - 1.03) < 0.07, "Cell doorway width")
+	_check(absf(153 * Scale.GALLEY / Scale.VERTICAL - 0.79) < 0.04, "Kitchen worktop height")
+	_check(absf(135 * Scale.JETTY / Scale.WIDTH - 0.91) < 0.07, "Gangway width")
+	_check(absf(219 * Scale.BANK / Scale.WIDTH - 1.86) < 0.07, "Forest bench width")
 	for area in range(1, Trip.PACK_KEYS.size()):
-		g.trip.day = [1,1,1,2,3,3,4,4][area]
+		g.trip.day = [1,1,1,2,3,3,4,4,5,5,6,6,6,7][area]
 		g._enter_area(area, &"home", true)
 		await _frames(3)
 		var factor := g.trip.scale_factor()
@@ -67,6 +73,9 @@ func _run() -> void:
 			var path := WalkMap.route(g._street, g._trip_art.extent, g.maxim.position, goal)
 			_check(not path.is_empty() and path.back().distance_to(goal) <= g.TARGET_DISTANCE,
 				"Reach %s in %s" % [key,area])
+		# Only chapter one was shipped before world_scale was recorded.
+		if area >= Trip.Place.LANDING:
+			continue
 		var old := g.snapshot()
 		old.erase("world_scale")
 		var ratio: float = Scale.LEGACY[area] / factor
@@ -78,6 +87,9 @@ func _run() -> void:
 			"Old positions in %s" % area)
 		_check(migrated.weather.prints[0][0].is_equal_approx(g.maxim.position), "Footprint position in %s" % area)
 		_check(g._rescale_save(migrated).maxim == migrated.maxim, "No second conversion in %s" % area)
+	g.trip.day = 4
+	g._enter_area(Trip.Place.MOTEL, &"sign", true)
+	await _frames(3)
 	g._finish_travel()
 	await _frames(3)
 	var keeper := g._street.get_node_or_null("Innkeeper") as Sprite2D
@@ -104,7 +116,7 @@ func _run() -> void:
 	await _frames(6)
 	OS.delay_msec(150)
 	if not failures:
-		print("All eight locations, distances, legacy coordinates and innkeeper passed.")
+		print("All locations, distances, legacy coordinates and innkeeper passed.")
 	quit(failures)
 
 

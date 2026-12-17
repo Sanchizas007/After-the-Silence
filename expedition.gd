@@ -3,8 +3,9 @@ extends RefCounted
 const WorldScale = preload("res://world_scale.gd")
 # Story choices and observations persist across doors and overnight stops.
 # Location IDs are persisted. Only append new values.
-enum Place { BUNKER, COURT, SHOP, TRACKS, DISTRICT, FLAT, CONVOY, MOTEL }
-const PACK_KEYS := ["", "court", "shop", "tracks", "district", "flat", "convoy", "motel"]
+enum Place { BUNKER, COURT, SHOP, TRACKS, DISTRICT, FLAT, CONVOY, MOTEL, LANDING, SHELTER, CELLAR, GALLEY, JETTY, BANK }
+const PACK_KEYS := ["", "court", "shop", "tracks", "district", "flat", "convoy", "motel", "landing", "shelter", "cellar", "galley", "jetty", "bank"]
+const Crossing = preload("res://crossing.gd")
 const DayThree = preload("res://day_three.gd")
 const DayFour = preload("res://day_four.gd")
 const COURT_SCALE := WorldScale.COURT
@@ -42,7 +43,13 @@ var travelled := false
 var day := 1
 
 
+func separated() -> bool:
+	return place >= Place.CELLAR
+
+
 func scale_factor() -> float:
+	if place >= Place.LANDING:
+		return Crossing.ROOMS[PACK_KEYS[place]].scale
 	if place == Place.BUNKER:
 		return 1.0
 	if place == Place.CONVOY:
@@ -75,6 +82,8 @@ func blizzard() -> bool:
 
 
 func objective() -> String:
+	if place >= Place.LANDING:
+		return Crossing.objective(PACK_KEYS[place], notes)
 	if place in [Place.CONVOY, Place.MOTEL]:
 		return DayFour.objective(notes, place == Place.MOTEL)
 	if day >= 3:
@@ -117,6 +126,8 @@ func objective() -> String:
 
 
 func targets(companion: Vector2) -> Dictionary:
+	if place >= Place.LANDING:
+		return Crossing.targets(PACK_KEYS[place], notes, companion, not separated())
 	if place in [Place.CONVOY, Place.MOTEL]:
 		return DayFour.targets(notes, place == Place.MOTEL, companion)
 	if place in [Place.DISTRICT, Place.FLAT]:
@@ -171,6 +182,16 @@ func _enter(through: StringName, knock: bool) -> Dictionary:
 
 
 func interact(id: StringName) -> Dictionary:
+	if place == Place.MOTEL and notes.has(&"fifth"):
+		if id == &"river_door":
+			return Crossing.leave_inn(notes)
+		if id == &"to_bridge":
+			return {"travel": Place.LANDING, "via": id}
+	if place >= Place.LANDING:
+		var result := Crossing.interact(PACK_KEYS[place], id, notes)
+		if result.has("to"):
+			return {"travel": PACK_KEYS.find(result.to), "via": id}
+		return result
 	if place == Place.FLAT and day == 4:
 		if id == &"peephole":
 			return DayFour.leave_flat(notes)

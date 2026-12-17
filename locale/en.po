@@ -2451,3 +2451,1081 @@ msgstr "The browser couldn’t save this checkpoint. You can keep playing until 
 
 msgid "Поговорить с дежурной"
 msgstr "Talk to the innkeeper"
+
+# The Crossing
+msgid "Глава II   ·   Переправа"
+msgstr "Chapter II   ·   The Crossing"
+
+msgid "День 5   ·   Пункт обогрева"
+msgstr "Day 5   ·   The warming shelter"
+
+msgid "День 6   ·   Под настилом"
+msgstr "Day 6   ·   Below the deck"
+
+msgid "День 6   ·   Последний паром"
+msgstr "Day 6   ·   The last ferry"
+
+msgid "День 7   ·   Западный берег"
+msgstr "Day 7   ·   The west bank"
+
+msgid "Осмотреть пролёт"
+msgstr "Inspect the span"
+
+msgid "Прочитать списки"
+msgstr "Read the lists"
+
+msgid "Проверить трос"
+msgstr "Check the line"
+
+msgid "Осмотреть санки"
+msgstr "Inspect the sled"
+
+msgid "В пункт обогрева"
+msgstr "Enter the shelter"
+
+msgid "Рассмотреть варежку"
+msgstr "Examine the mitten"
+
+msgid "Присесть на койку"
+msgstr "Sit on the cot"
+
+msgid "Налить кипяток"
+msgstr "Pour hot water"
+
+msgid "Проверить бирки"
+msgstr "Check the tags"
+
+msgid "Спросить про рейс"
+msgstr "Ask about the transfer"
+
+msgid "Заглянуть в отдушину"
+msgstr "Look through the vent"
+
+msgid "Прислушаться к трубе"
+msgstr "Listen at the pipe"
+
+msgid "Подойти к решётке"
+msgstr "Approach the bars"
+
+msgid "За синюю дверь"
+msgstr "Beyond the blue door"
+
+msgid "Подняться к причалу"
+msgstr "Climb to the jetty"
+
+msgid "Заглянуть под матрас"
+msgstr "Look under the mattress"
+
+msgid "Подойти к скамье"
+msgstr "Go to the bench"
+
+msgid "Прочесть записи"
+msgstr "Read the ledger"
+
+msgid "Заглянуть под крышку"
+msgstr "Lift the lid"
+
+msgid "Осмотреть мойку"
+msgstr "Inspect the sink"
+
+msgid "Прислушаться у стока"
+msgstr "Listen at the drain"
+
+msgid "Обратно в насосную"
+msgstr "Return to the pump room"
+
+msgid "Осмотреть лодку"
+msgstr "Check the boat"
+
+msgid "Осмотреть круг"
+msgstr "Check the life ring"
+
+msgid "Проверить швартов"
+msgstr "Check the mooring line"
+
+msgid "Проверить лебёдку"
+msgstr "Inspect the winch"
+
+msgid "Взойти на паром"
+msgstr "Board the ferry"
+
+msgid "Перевести дух"
+msgstr "Catch your breath"
+
+msgid "Осмотреть колокольчик"
+msgstr "Examine the bell"
+
+msgid "К лесной тропе"
+msgstr "Take the forest path"
+
+msgid "Осмотреть причал"
+msgstr "Inspect the landing"
+
+msgid "Заночевать у печки"
+msgstr "Stay by the fire"
+
+msgid "Освободить людей"
+msgstr "Free the prisoners"
+
+msgid "К западному берегу"
+msgstr "To the west bank"
+
+msgid "Заглянуть в глазок"
+msgstr "Look through the peephole"
+
+msgid "Поговорить с Семёном"
+msgstr "Talk to Semyon"
+
+msgid "Осмотреть койку"
+msgstr "Inspect the cot"
+
+msgid "Осмотрите мост слева"
+msgstr "Inspect the bridge on the left"
+
+msgid "Найдите список у перил"
+msgstr "Find the list on the railing"
+
+msgid "К двери с красным крестом"
+msgstr "Go to the door with the red cross"
+
+msgid "К железной двери"
+msgstr "Go to the steel door"
+
+msgid "Согрейтесь у печки"
+msgstr "Warm up by the stove"
+
+msgid "Спросите у Семёна о троих"
+msgstr "Ask Semyon about the three patients"
+
+msgid "Отдохните на койке слева"
+msgstr "Rest on the cot on the left"
+
+msgid "Решите, открыть ли камеру"
+msgstr "Decide whether to open the cell"
+
+msgid "К лестнице справа"
+msgstr "Go to the ladder on the right"
+
+msgid "Загляните в отдушину слева"
+msgstr "Look through the vent on the left"
+
+msgid "Узнайте, куда увели Ирину"
+msgstr "Find out where they took Iryna"
+
+msgid "Подайте сигнал по трубе"
+msgstr "Send a signal through the pipe"
+
+msgid "По мокрым следам к синей двери"
+msgstr "Follow the wet tracks to the blue door"
+
+msgid "На скамье что-то жёлтое"
+msgstr "Something yellow on the bench"
+
+msgid "Сверьте запись у весов"
+msgstr "Check the ledger by the scales"
+
+msgid "Загляните в глазок двери"
+msgstr "Look through the peephole"
+
+msgid "Вернитесь в насосную"
+msgstr "Return to the pump room"
+
+msgid "На паром слева"
+msgstr "Take the ferry on the left"
+
+msgid "Проверьте лебёдку на пароме"
+msgstr "Inspect the ferry winch"
+
+msgid "Проверьте синий швартов"
+msgstr "Check the blue mooring line"
+
+msgid "Укройтесь в сарае справа"
+msgstr "Take shelter in the shed on the right"
+
+msgid "К сходням слева"
+msgstr "Go to the gangway on the left"
+
+msgid "Конец главы II   ·   Переправа"
+msgstr "End of Chapter II   ·   The Crossing"
+
+msgid "Передохните под навесом"
+msgstr "Rest under the shelter"
+
+msgid "Осмотрите ленту на сосне"
+msgstr "Examine the ribbon on the pine"
+
+msgid "Брат понёс открытки к реке. Найдёте, куда их передать, скажите Семёну."
+msgstr "My brother took the postcards down to the river. If you know where to send one, tell Semyon."
+
+msgid "У моста приглядитесь к окнам. Если горит лампа, Семён на месте."
+msgstr "Look at the windows by the bridge. If the lamp’s on, Semyon’s there."
+
+msgid "У стеклянной двери"
+msgstr "At the glass door"
+
+msgid "Дай ещё секунду. Я хочу запомнить, как здесь пахнет."
+msgstr "Give me a second. I want to remember how this place smells."
+
+msgid "Мокрыми носками."
+msgstr "Wet socks."
+
+msgid "И яблоками. У неё под столом целый ящик сушёных."
+msgstr "And apples. She’s got a whole crate of dried apples under that desk."
+
+msgid "К переправе"
+msgstr "To the crossing"
+
+msgid "Задержаться"
+msgstr "Stay a little longer"
+
+msgid "День 5. У реки пахнет дымом. На том берегу в лесу слышен колокол."
+msgstr "Day 5. Woodsmoke by the river. A bell in the woods on the far bank."
+
+msgid "К полудню дорога обрывается. За рекой звонит колокол. Ветер доносит только первый удар и половину второго."
+msgstr "By noon the road ends in midair. A bell rings across the river. The wind lets one peal through and half of the next."
+
+msgid "Помнишь, ты боялась здесь ехать? Всё время считала стыки."
+msgstr "Remember how you hated driving over this bridge? You used to count the joints."
+
+msgid "Сорок два. Я и сейчас помню."
+msgstr "Forty-two. I still remember."
+
+msgid "Семён пускает всех, кто дошёл до моста. Бесплатно. Еду сюда давно не привозят."
+msgstr "Semyon lets everyone who makes it to the bridge come in for free. Food deliveries stopped ages ago."
+
+msgid "Пожилой мужчина передаёт кому-то за дверью свёрток сухого белья. Садится дописывать строчку."
+msgstr "An older man passes a bundle of dry clothes to someone outside, then sits down to finish a line."
+
+msgid "Кружки справа. Сколько угодно, только оставьте мне на бритьё."
+msgstr "Mugs on the right. Help yourselves. Just leave me enough for a shave."
+
+msgid "Мы из больницы. Ищем троих."
+msgstr "We’re from the hospital. We’re looking for three people."
+
+msgid "Я Семён. Вы сперва отогрейтесь. У вас губы белые."
+msgstr "Semyon. Warm up first. Your lips are white."
+
+msgid "Снова внизу"
+msgstr "Back downstairs"
+
+msgid "Внизу тихо. Сквозь люк над лестницей на пол сыплется снег."
+msgstr "Silence below. Snow sifts through the hatch above the ladder."
+
+msgid "Нас разделили у лестницы. Когда я очнулся, за стеной шептала женщина."
+msgstr "They separated us on the stairs. When I came to, a woman was whispering behind the wall."
+
+msgid "Насосная"
+msgstr "Pump Room"
+
+msgid "Максим приходит в себя на сыром матрасе. Руки стянуты спереди. Кружки рядом нет."
+msgstr "Maxim comes to on a damp mattress, wrists bound in front. The mug is gone."
+
+msgid "Эй. Слева, под окном. Сунь руки к дыре, у меня ножницы."
+msgstr "Hey. Left, under the window. Put your hands through the gap. I’ve got scissors."
+
+msgid "Кухня"
+msgstr "Kitchen"
+
+msgid "У дверной ручки оттаяло пятно от ладони. В комнате пахнет лавровым листом."
+msgstr "A palm print has thawed by the handle. The room smells of bay leaves."
+
+msgid "Снова на воздухе. Трос парома уходит в темноту."
+msgstr "Out in the open again. The ferry cable runs off into the dark."
+
+msgid "Я с Тамарой в сарае. Ей на ногу не встать. Посмотри, паром ходит?"
+msgstr "I’ve got Tamara in the shed. She can’t stand. See if the ferry still works."
+
+msgid "Голоса внизу заглушает ветер. Дверь сарая стучит о стену."
+msgstr "The wind drowns out the voices below. The shed door bangs against the wall."
+
+msgid "Причал"
+msgstr "Jetty"
+
+msgid "К тому берегу натянут стальной трос. На пароме ещё цела рукоятка."
+msgstr "A steel cable runs to the far bank. The crank is still on the ferry."
+
+msgid "День 7. Ночь провёл под навесом на западном берегу. Проснулся оттого, что замёрзла правая рука."
+msgstr "Day 7. Spent the night under a shelter on the west bank. Woke up because my right hand had gone numb."
+
+msgid "Седьмое утро"
+msgstr "The seventh morning"
+
+msgid "Максим просыпается, протягивает руку вправо и нащупывает край доски."
+msgstr "Maxim wakes up, reaches to his right and finds the edge of a plank."
+
+msgid "До рассвета он лежал на самом краю скамьи. Вторую половину оставил свободной."
+msgstr "He’s slept on the very edge of the bench, leaving the other half free."
+
+msgid "Лёд крошится у опор. Ниже по течению ходит ручной паром."
+msgstr "Ice breaks up around the piers. There’s a hand-operated ferry downstream."
+
+msgid "Край моста"
+msgstr "The broken span"
+
+msgid "С другого берега тянут плоскодонку с носилками. На середине реки люди на палубе поднимают руки. Им машут в ответ."
+msgstr "A flat-bottomed ferry carrying a stretcher is being hauled across. Midstream, everyone on deck waves. People wave back."
+
+msgid "Видишь? Ходит. И носилки берут."
+msgstr "See? It runs. They even take stretchers."
+
+msgid "Тогда где-то отмечали, кого приняли. Глянь на доске."
+msgstr "Then someone must’ve kept a record. Check that board."
+
+msgid "Отсюда не видно, куда кончается дорога. Давай сперва к мосту."
+msgstr "I can’t see where the road ends. Let’s check the bridge first."
+
+msgid "Утром из гостиницы пришли трое. Одна ходячая, двое на носилках. Внизу подпись Семёна."
+msgstr "Three arrived from the inn that morning. One walking, two on stretchers. Signed by Semyon."
+
+msgid "Кто-то обвёл наш рейс. Тем самым синим карандашом из гостиницы."
+msgstr "Someone circled our run. Same blue pencil as the one at the inn."
+
+msgid "Сверь по дате в тетради. Утро после гостиницы."
+msgstr "Check the date in my notebook. The morning after the inn."
+
+msgid "На обороте списка"
+msgstr "On the back of the list"
+
+msgid "Две лежачих, одна сама дошла. Подписал Семён. Где он?"
+msgstr "Two on stretchers, one on foot. Signed by Semyon. Where’s he?"
+
+msgid "«Дежурный по обогреву». Вон дым справа."
+msgstr "“Warming shelter attendant.” Look, smoke on the right."
+
+msgid "На перилах синий трос. Под ним два обрывка красной шерсти и кусок стропы."
+msgstr "Blue line on the railing. Two strands of red wool and a length of webbing underneath."
+
+msgid "Под тросом"
+msgstr "Under the line"
+
+msgid "Возьму обрезок стропы. Как раз на полоз хватит."
+msgstr "I’ll take this offcut. Just enough to bind a runner."
+
+msgid "А тут красная нитка. И ещё одна, подо льдом."
+msgstr "There’s a red thread here. Another one under the ice."
+
+msgid "Красная нитка так и осталась подо льдом."
+msgstr "The red thread’s still frozen in."
+
+msgid "Санки"
+msgstr "The sled"
+
+msgid "На обороте одеяла вышито «Причал». Один полоз отходит от рамы."
+msgstr "“Jetty” is stitched into the back of the blanket. One runner’s coming away."
+
+msgid "Нужна стропа. Посмотрю у синего троса на перилах."
+msgstr "Needs a strap. I’ll look by that blue line on the railing."
+
+msgid "У нас в больнице на таких возили от ворот до приёмного. Давай, я подержу."
+msgstr "We used these to move patients from the gate to admissions. Here, I’ll hold it still."
+
+msgid "Починить полоз"
+msgstr "Repair the runner"
+
+msgid "Позже"
+msgstr "Later"
+
+msgid "Стянули полоз стропой. Санки с синим одеялом оттащили к сараю у парома."
+msgstr "We bound the runner with webbing and dragged the sled and blue blanket down to the ferry shed."
+
+msgid "До сарая и обратно минут десять. На обратном пути Ирина шагает точно по следам Максима."
+msgstr "Ten minutes to the shed and back. On the way back Iryna steps exactly in Maxim’s footprints."
+
+msgid "Смотри. Будто один человек ходил."
+msgstr "Look. As if only one of us went."
+
+msgid "Если я найду хоть одну фамилию, я перестану их считать. Двое, трое… Как будто я мешки принимала."
+msgstr "If I find even one name I can stop counting them. Two, three… Like I was taking delivery of sacks."
+
+msgid "Подожди. Поищем тут следы рейса, пока снегом не забило."
+msgstr "Wait. Let’s look for some trace of that run before it snows over."
+
+msgid "На ступенях"
+msgstr "On the steps"
+
+msgid "Сквозь стекло видно, как мужчина в оранжевом жилете наклоняется, чтобы завязать кому-то шнурки."
+msgstr "Through the glass they see a man in an orange vest bending down to tie someone’s boot."
+
+msgid "Войти"
+msgstr "Go inside"
+
+msgid "Осмотреть берег"
+msgstr "Look around"
+
+msgid "За дверью"
+msgstr "Behind the door"
+
+msgid "Дверь открывается на лестницу. Снизу доносится женский голос. «Пожалуйста. Ей только смочить губы»."
+msgstr "The door opens onto stairs. A woman calls up. “Please. Just enough to wet her lips.”"
+
+msgid "Спуститься вместе"
+msgstr "Go down together"
+
+msgid "Оглядеться"
+msgstr "Look around"
+
+msgid "Максим узнаёт ржавую застёжку третьей куртки. На ступеньках их уже двое."
+msgstr "Maxim recognises the rusty clasp on coat three. Two men are already on the steps."
+
+msgid "На повороте из темноты выходят двое в рабочих куртках."
+msgstr "At the turn two men in work coats step out of the dark."
+
+msgid "Между этажами"
+msgstr "Between floors"
+
+msgid "Один встаёт между ними. Второй хватает Ирину под локти. Максим успевает ухватиться за её рукав."
+msgstr "One gets between them. The other grabs Iryna by the elbows. Maxim catches her sleeve."
+
+msgid "Макс, отпусти! Руку сломаешь!"
+msgstr "Max, let go! You’ll break my arm!"
+
+msgid "Он разжимает пальцы. Удар сбоку. По ступеням, всё тише, катится кружка."
+msgstr "His fingers open. A blow from the side. The mug clatters down the steps, quieter and quieter."
+
+msgid "Прийти в себя"
+msgstr "Come to"
+
+msgid "Я за дровами, через двор и обратно. Если вода нужна, в чайнике ещё есть."
+msgstr "I’m off for firewood. Just across the yard. There’s still water in the kettle."
+
+msgid "Дай мне левую руку. Тут ступеньки крутые."
+msgstr "Give me your left hand. The steps are steep."
+
+msgid "Под утро"
+msgstr "Just before dawn"
+
+msgid "За дверью опять зовут. Ирина уже стоит с кружкой."
+msgstr "Another call from behind the door. Iryna has the mug ready."
+
+msgid "Себе я уже налил. Оставлю ему на утро."
+msgstr "I’ve had mine. I’ll leave him some for morning."
+
+msgid "Согрелись. Ира попросила запомнить одну глупость про чай."
+msgstr "We warmed up. Ira asked me to remember something silly about tea."
+
+msgid "Две кружки"
+msgstr "Two mugs"
+
+msgid "Тебе с чем?"
+msgstr "What would you like in yours?"
+
+msgid "Как всегда. С лимоном. Две ложки сахара."
+msgstr "The usual. Lemon. Two sugars."
+
+msgid "Оба пьют кипяток. Максим невольно придерживает губой воображаемый ломтик."
+msgstr "They drink the hot water. Out of habit Maxim holds back an imaginary slice of lemon with his lip."
+
+msgid "Вот это запомни. Как ты сейчас сделал."
+msgstr "Remember that. What you just did."
+
+msgid "Давайте-ка по кружке, а я пока найду прошлый декабрь."
+msgstr "Have a mug each while I find last December."
+
+msgid "До утра не пущу на воду. Канат обмерзает. На койке вдвоём поместитесь."
+msgstr "I won’t let you cross tonight. The cable’s icing up. You’ll both fit on the cot."
+
+msgid "Соня Коваль пришла из шестого номера с двумя больными. На пароме она сама расписалась за Зою. Год назад они добрались до западного берега."
+msgstr "Sonya Koval brought two patients from Room Six. She signed for Zoya on the ferry. A year ago they made it to the west bank."
+
+msgid "Рейс без номера"
+msgstr "An unnumbered run"
+
+msgid "Вот ваша третья. Ходячая. Расписалась сама за себя и за Зою. Соня Коваль."
+msgstr "Here’s your third. The one who could walk. Signed for herself and Zoya. Sonya Koval."
+
+msgid "Это где она подписала?"
+msgstr "Where did she sign?"
+
+msgid "На той стороне. Мы тогда журнал туда и обратно возили. Красную варежку её вон с перил сняли."
+msgstr "On the far bank. The book went back and forth then. We took her red mitten off the railing. There it is."
+
+msgid "Год я эту девочку в том вагоне оставляла. Каждую ночь."
+msgstr "For a year I’ve been leaving that girl on the tram. Every night."
+
+msgid "Дальше я за них не скажу. А на тот берег отвёз сам."
+msgstr "I can’t tell you what came after. But I took them across myself."
+
+msgid "Большой палец заштопан белым. Спрошу, откуда она."
+msgstr "White darning on the thumb. I’ll ask where they found it."
+
+msgid "Для Нины"
+msgstr "For Nina"
+
+msgid "От гостиницы принесли почту. Одну открытку перевернём, место ещё есть."
+msgstr "The mail came from the inn. Turn a card over. There’s room."
+
+msgid "Бумаги мало. Я вам край ведомости оторву."
+msgstr "Paper’s scarce. I can tear off the edge of this form."
+
+msgid "Нина уже знает, где искать вторую. Теперь надо сказать ей, что мы нашли."
+msgstr "Nina knows where to look for the other mitten. Now we need to tell her what we found."
+
+msgid "В аптеке Нина Коваль ищет дочь. Можно передать ей весточку?"
+msgstr "Nina Koval is looking for her daughter at the pharmacy. Could we get a message to her?"
+
+msgid "Белые стежки"
+msgstr "White stitches"
+
+msgid "Написать Нине"
+msgstr "Write to Nina"
+
+msgid "Отложить"
+msgstr "Maybe later"
+
+msgid "Семён обещал передать в аптеку дату и подпись Сони. Где она сейчас, мы не знаем."
+msgstr "Semyon promised to send the date and Sonya’s signature to the pharmacy. We don’t know where she is now."
+
+msgid "Ирина выводит буквы печатно. В конце долго держит карандаш над бумагой. Дописывает «Я видела её подпись сама»."
+msgstr "Iryna writes in block letters. She holds the pencil over the paper for a long time. Adds, “I saw her signature myself.”"
+
+msgid "На стене три куртки. В кармане третьей связка номерков от одежды. Их больше сорока."
+msgstr "Three coats on the wall. Over forty cloakroom tags in the pocket of the third."
+
+msgid "Третий крючок"
+msgstr "Hook three"
+
+msgid "Три куртки, две пары ботинок. А номерков в кармане на целую раздевалку."
+msgstr "Three coats, two pairs of boots. Enough tags in the pocket for a whole cloakroom."
+
+msgid "Это снизу ребята. Кто без сил дойдёт, тех на руках выносят."
+msgstr "Those belong to the men downstairs. They carry people who can’t walk."
+
+msgid "Из-под двери пахнет супом. Сквозь стекло видно, как по лестнице несут человека в одеяле."
+msgstr "Soup smells drift under the door. Through the glass, someone wrapped in a blanket is being carried downstairs."
+
+msgid "Завтра я сяду на пароме спиной к воде. Сядешь напротив? Мне так легче."
+msgstr "Tomorrow I’ll sit with my back to the water. Will you sit facing me? It helps."
+
+msgid "Давай сперва узнаем про рейс. Я всё равно не усну."
+msgstr "Let’s ask about the transfer first. I won’t sleep otherwise."
+
+msgid "Ложись. Сяду с краю."
+msgstr "Lie down. I’ll sit on the edge."
+
+msgid "Сядь к стене. Ты тёплый."
+msgstr "Sit against the wall. You’re warm."
+
+msgid "Запястья перетянуты. Женщина под окном что-то говорит про ножницы."
+msgstr "My wrists are tied. The woman under the window said something about scissors."
+
+msgid "Отдушина"
+msgstr "The vent"
+
+msgid "За стеной скребёт по камню пустая труба. Веры больше не слышно."
+msgstr "A loose pipe scrapes against stone. There’s no sound from Vera."
+
+msgid "Вера срезала путы. Ира передала ей тетрадь с именами. За стеной есть старый водосток к реке."
+msgstr "Vera cut me loose. Ira gave her the notebook with the names. An old storm drain leads to the river behind the wall."
+
+msgid "Несколькими часами раньше"
+msgstr "A few hours earlier"
+
+msgid "Руку ниже. Вот так. Я Вера. Это я звала, когда у Тамары жар начался. Прости."
+msgstr "Lower your hand. There. I’m Vera. I called for help when Tamara’s fever started. I’m sorry."
+
+msgid "Где моя жена?"
+msgstr "Where’s my wife?"
+
+msgid "Её здесь держали, по твою сторону. Она мне тетрадку сунула. Велела донести до санатория."
+msgstr "They kept her where you are now. She passed me her notebook. Told me to get it to the sanatorium."
+
+msgid "Сказала, ты узнаешь по фотографиям внутри. Там у тебя на каждой глаза закрыты."
+msgstr "Said you’d know it by the photos inside. Your eyes are shut in every one."
+
+msgid "Она на последней тоже моргнула."
+msgstr "She blinked in the last one too."
+
+msgid "Меня отсюда через сток тянут. Дальше по реке есть вторая лодка. Спроси Льва за железной дверью, он видел, куда её повели."
+msgstr "They’re pulling me out through the drain. There’s another boat downstream. Ask Lev behind the steel door. He saw where she went."
+
+msgid "Под матрасом обрывок объявления. Два удара вызывают смену к верхнему котлу."
+msgstr "A scrap under the mattress. Two knocks call the shift upstairs to the boiler."
+
+msgid "Под матрасом"
+msgstr "Under the mattress"
+
+msgid "Точно такой стук разбудил Максима ночью."
+msgstr "The exact sound that woke Maxim in the night."
+
+msgid "Я придержу дверь, пока ты проверишь лестницу. Тамара, обопрись на меня."
+msgstr "I’ll hold the door while you check the ladder. Lean on me, Tamara."
+
+msgid "За решёткой"
+msgstr "Behind the bars"
+
+msgid "Нас двое. Я её подниму. У парома сарай, там подождём тебя."
+msgstr "There are two of us. I’ll get her up. We’ll wait for you in the ferry shed."
+
+msgid "Ключ входит в замок. Вверху хлопает дверь."
+msgstr "The key fits. A door slams upstairs."
+
+msgid "Повернуть ключ"
+msgstr "Turn the key"
+
+msgid "Пока подождать"
+msgstr "Wait for now"
+
+msgid "Связка на кухне, у мойки. За синей дверью."
+msgstr "Keys are in the kitchen by the sink. Through the blue door."
+
+msgid "Лев и Тамара за решёткой. Иру увели на кухню. Ключи у мойки. На стук охрана уходит наверх."
+msgstr "Lev and Tamara are locked up. They took Ira to the kitchen. Keys by the sink. A signal sends the guards upstairs."
+
+msgid "Она просила передать, что у неё рука целая. Я не понял, какая рука."
+msgstr "She said to tell you her arm’s fine. I don’t know which arm."
+
+msgid "Куда её?"
+msgstr "Where did they take her?"
+
+msgid "На кухню, давно уже. За синей дверью двое дежурят. По трубе стучат, когда зовут их наверх. Сколько раз, не помню."
+msgstr "To the kitchen. Hours ago. Two men guard the blue door. A knock on the pipe calls them upstairs. I forget how many."
+
+msgid "Там, у мойки, ключ от нас. У меня жена с переломом. Я её вытащу, только открой."
+msgstr "Our key’s by the sink. My wife’s got a broken leg. I can carry her. Just open up."
+
+msgid "Открыл камеру. Лев с Тамарой поднимутся к сараю, когда я дам знак."
+msgstr "I unlocked the cell. Lev and Tamara will go up to the shed on my signal."
+
+msgid "Первый оборот"
+msgstr "The first turn"
+
+msgid "Дверь подаётся на ладонь. Лев ловит её, чтобы петли не скрипнули. За ним женщина туго завязывает шнурок на одном ботинке."
+msgstr "The door gives an inch. Lev catches it before the hinges squeal. Behind him a woman ties the lace of her one boot."
+
+msgid "У трубы"
+msgstr "By the pipe"
+
+msgid "За спиной тихо окликают. В прорези железной двери видны пальцы."
+msgstr "Someone calls softly from behind him. Fingers curl around the bars."
+
+msgid "Дальше тихо. Их шаги уже наверху."
+msgstr "Quiet now. Their footsteps are upstairs."
+
+msgid "Пальцы сами вспоминают, как ответили соседям в восьмом подъезде."
+msgstr "His fingers remember answering the neighbours at Entrance Eight."
+
+msgid "У края матраса торчит клочок бумаги."
+msgstr "A scrap of paper sticks out from the edge of the mattress."
+
+msgid "Один удар"
+msgstr "Once"
+
+msgid "Прислушаться"
+msgstr "Listen"
+
+msgid "Под потолком"
+msgstr "Overhead"
+
+msgid "Один удар тонет в гуле. Из-за двери слышно, как кто-то отвечает двумя короткими ударами."
+msgstr "One tap vanishes in the hum. Behind the door somebody answers with two quick knocks."
+
+msgid "Два удара. Оба ушли к котлу. Синяя дверь осталась открытой."
+msgstr "Two knocks. They both left for the boiler. The blue door is open."
+
+msgid "По трубе"
+msgstr "Through the pipe"
+
+msgid "Один бросает на ходу «Опять кипит». В коридоре грохочет стул. Шаги уходят вверх."
+msgstr "“Boiling over again,” one of them mutters. A chair clatters in the corridor. Footsteps climb the stairs."
+
+msgid "В щели видны две пары тяжёлых ботинок."
+msgstr "Two pairs of heavy boots are visible through the gap."
+
+msgid "Я ещё не нашёл Иру."
+msgstr "I haven’t found Ira yet."
+
+msgid "У люка"
+msgstr "At the hatch"
+
+msgid "Снаружи воет ветер. Под его шум можно подняться всем троим."
+msgstr "Wind howls outside. It’ll cover the sound of all three climbing out."
+
+msgid "Дать знак Льву"
+msgstr "Signal Lev"
+
+msgid "Подождать"
+msgstr "Wait"
+
+msgid "Если я уйду сейчас, Лев и Тамара останутся взаперти. Вернуться с причала не получится."
+msgstr "If I leave now, Lev and Tamara stay locked up. I can’t come back from the jetty."
+
+msgid "Остаться"
+msgstr "Stay"
+
+msgid "Уйти одному"
+msgstr "Leave alone"
+
+msgid "Оставил двоих за железной дверью."
+msgstr "I left two people behind the steel door."
+
+msgid "У скамьи"
+msgstr "By the bench"
+
+msgid "Шапку заберу, когда пойду. Куртку не унесу."
+msgstr "I’ll take the hat when I leave. I can’t carry the coat."
+
+msgid "На скамье куртка Иры. На рукаве картонная тройка."
+msgstr "Ira’s coat on the bench. A cardboard three on the sleeve."
+
+msgid "Шапка вывернута швом наружу. Ирина так сушит её, чтобы потом не чесался лоб."
+msgstr "The hat is inside out. Iryna dries it this way so her forehead won’t itch."
+
+msgid "К синему рукаву приколота тройка. Такой же номер обведён у весов."
+msgstr "A three is pinned to the blue sleeve. The same number is circled by the scales."
+
+msgid "Рядом с весами"
+msgstr "By the scales"
+
+msgid "Вместо фамилий номера. У окна на скамье лежит знакомая шапка."
+msgstr "Numbers in place of names. A familiar hat lies under the window."
+
+msgid "У тройки время смерти. Шесть десять. В графе выдачи стоит вес."
+msgstr "Beside number three, a time of death. Six ten. A weight in the column marked Issued."
+
+msgid "Верх страницы выдран. Остались графы. «Поступление. Время смерти. Выдано в котёл»."
+msgstr "The top is torn off. The columns remain. “Intake. Time of death. Issued to kitchen.”"
+
+msgid "Напротив тройки — шесть десять. В углу страницы мелко приписано «Личные вещи сжечь»."
+msgstr "Next to number three, 6:10. In tiny writing in the corner, “Burn personal effects.”"
+
+msgid "Куртки могли перепутать. Там же висят чужие. Я сам видел."
+msgstr "They could’ve mixed the coats up. There were other people’s coats. I saw them."
+
+msgid "У плиты"
+msgstr "At the stove"
+
+msgid "Он не может коснуться крышки."
+msgstr "He can’t touch the lid."
+
+msgid "На поверхности плавает лавровый лист. Между кусками мяса поблёскивает маленькая металлическая скоба."
+msgstr "A bay leaf floats on the surface. A tiny metal staple glints between the chunks of meat."
+
+msgid "На большом зубце метка, как на замке внизу."
+msgstr "A mark on the long tooth. Same as the lock downstairs."
+
+msgid "За связкой на кране нашёл запасной ключ. Должен подойти к камере Льва."
+msgstr "Found a spare key behind the bunch on the tap. It should fit Lev’s cell."
+
+msgid "Два ключа"
+msgstr "Two keys"
+
+msgid "Максим снимает запасной ключ, придерживая остальные, чтобы не звякнули."
+msgstr "Maxim slips the spare key free, cupping the others in his glove to keep them quiet."
+
+msgid "Через сток слышно, как Веру сажают в лодку. Её зовут по имени."
+msgstr "I heard them help Vera into a boat through the drain. They called her by name."
+
+msgid "Над стоком"
+msgstr "At the drain"
+
+msgid "Из стока тянет рекой. «Вера, держись за борт. Книжку за пазуху, промокнет». Потом стучат уключины."
+msgstr "The drain smells of river water. “Vera, hold the side. Tuck the book inside your coat. It’ll get wet.” Then the knock of oarlocks."
+
+msgid "Холодная дверь"
+msgstr "The cold door"
+
+msgid "За этой дверью ещё одна. В глазок видна цифра 3. Слева у весов раскрыт журнал."
+msgstr "Another door beyond this one. A three through the peephole. The book lies open by the scales."
+
+msgid "Иру убили в шесть десять. Я узнал её. Часть мяса уже съели те двое со смены."
+msgstr "They killed Ira at six ten. I recognised her. The two men on shift had already eaten some of the meat."
+
+msgid "Шесть десять"
+msgstr "Six ten"
+
+msgid "В глазок видно, как сквозняк приподнимает край простыни на каталке. Максим узнаёт лицо Ирины."
+msgstr "Through the peephole he sees a draught lift the edge of a sheet on a trolley. Maxim recognises Iryna’s face."
+
+msgid "Из-за перегородки доносится голос. «Третью сами зарезали, сами и съели. А тем наверху что я дам?»"
+msgstr "A voice behind the partition. “You killed number three and ate her yourselves. What am I supposed to give the people upstairs?”"
+
+msgid "Второй отвечает с полным ртом. «Кашу вари. Семён туда всё равно не ходит»."
+msgstr "The other answers with his mouth full. “Make porridge. Semyon never comes down here anyway.”"
+
+msgid "Максим садится. Прижимает шапку к лицу. В шерсти ещё остался запах яблок."
+msgstr "Maxim sits down. Presses the hat to his face. The wool still smells of apples."
+
+msgid "С лимоном. Две ложки."
+msgstr "Lemon. Two sugars."
+
+msgid "К выходу"
+msgstr "On the way out"
+
+msgid "У мойки звякнул металл. Максим вспоминает, что обещал Льву."
+msgstr "Metal rattles by the sink. Maxim remembers Lev’s request."
+
+msgid "Посмотреть"
+msgstr "Look for the keys"
+
+msgid "Вернуться без ключей"
+msgstr "Go back without them"
+
+msgid "Лебёдка цела. На тросе корка льда. До темноты есть время на один переход."
+msgstr "The winch works. Ice on the cable. Time for one crossing before dark."
+
+msgid "Лебёдка"
+msgstr "The winch"
+
+msgid "Сначала отдать синий конец. А то я так и причал на ту сторону увезу."
+msgstr "Blue line off first. Or I’ll take the whole jetty with me."
+
+msgid "Снимать рано. Надо проверить, чем тянуть паром. Вон рукоятка слева."
+msgstr "Too soon to cast off. I need to check the winch. There’s the crank to the left."
+
+msgid "Сбил лёд со швартова. Последнюю петлю сниму с палубы."
+msgstr "Knocked the ice off the line. I’ll slip the last loop from the deck."
+
+msgid "Синий швартов"
+msgstr "The blue line"
+
+msgid "Снег забивает глаза. У открытой двери сарая на досках ещё сухо."
+msgstr "Snow stings his eyes. The boards by the open shed are still dry."
+
+msgid "За спасательным кругом нашёл брезентовые носилки."
+msgstr "Found a canvas stretcher behind the life ring."
+
+msgid "На стене сарая"
+msgstr "On the shed wall"
+
+msgid "Лямки целы. На одной выведены чернилами две буквы. Приёмное отделение."
+msgstr "The straps are sound. Two letters in ink. Emergency admissions."
+
+msgid "Сарай"
+msgstr "The shed"
+
+msgid "В лодке по щиколотку льда. Остаётся паром. Его трос виден даже отсюда."
+msgstr "Ankle-deep ice in the boat. It’ll have to be the ferry. Even from here he can see the cable."
+
+msgid "Переждал порыв в пустом сарае. На причал никто не вышел."
+msgstr "Waited out the gust in the empty shed. No one came onto the jetty."
+
+msgid "За спиной затихает стук двери."
+msgstr "The door stops banging behind him."
+
+msgid "Санки наши, а стропа новая. Ты, что ли, починил?"
+msgstr "That’s our sled, but the strap’s new. Did you fix it?"
+
+msgid "Носилки! Давай ты за ноги, я под плечи."
+msgstr "A stretcher! You take her feet. I’ve got her shoulders."
+
+msgid "Под крышей"
+msgstr "Under the roof"
+
+msgid "Тамара беззвучно шевелит губами. Лев наклоняется к ней. «Да, на всех хватит места»."
+msgstr "Tamara mouths something. Lev leans close. “Yes. There’s room for everyone.”"
+
+msgid "Отнести к парому"
+msgstr "Get them aboard"
+
+msgid "Укрыть в сарае"
+msgstr "Hide them here"
+
+msgid "На лестнице я её на себе тащил. По льду не донесу, упаду. Где-то тут носилки были, у красного круга."
+msgstr "I carried her up the ladder. I’ll slip on the ice. There was a stretcher somewhere by the red life ring."
+
+msgid "Поищу носилки"
+msgstr "I’ll look for it"
+
+msgid "Тамара и Лев на пароме, за брезентом."
+msgstr "Tamara and Lev are on the ferry under the tarp."
+
+msgid "Вовремя починили полоз. Санки сами скользнули на сходни."
+msgstr "Good thing we fixed that runner. The sled slid straight up the gangway."
+
+msgid "До парома донесли на носилках. Тамара всю дорогу считала шаги."
+msgstr "We carried her on the stretcher. Tamara counted every step."
+
+msgid "Укрыл Льва и Тамару за лодкой. Лев дождётся второй лодки из протоки."
+msgstr "I hid Lev and Tamara behind the boat. Lev will wait for the boat from the side channel."
+
+msgid "Затишье"
+msgstr "A lull"
+
+msgid "Ветер слабеет. Пора."
+msgstr "The wind is easing. Time to go."
+
+msgid "У сходней"
+msgstr "At the gangway"
+
+msgid "Лев укутывает Тамару брезентом. «Я буду крутить, ты только считай»."
+msgstr "Lev tucks the tarp around Tamara. “I’ll turn the handle. You just count.”"
+
+msgid "Максим ждёт, пока кто-нибудь ещё ступит на сходни. Считает до сорока двух."
+msgstr "Maxim waits for someone else to step onto the gangway. He counts to forty-two."
+
+msgid "Отчалить"
+msgstr "Cast off"
+
+msgid "Перешёл реку на последнем пароме. Руки не разжимаются."
+msgstr "I crossed on the last ferry. My hands won’t open."
+
+msgid "Посреди реки"
+msgstr "Midstream"
+
+msgid "На середине Максим по привычке поворачивается, чтобы заслонить Ирину от ветра."
+msgstr "Halfway across, Maxim turns out of habit to shield Iryna from the wind."
+
+msgid "Рукоятка бьёт по запястью. Он ловит её обеими руками. До фонаря остаётся ещё полреки."
+msgstr "The crank strikes his wrist. He grips it with both hands. Half a river to the light."
+
+msgid "Тянуть дальше"
+msgstr "Keep pulling"
+
+msgid "Дважды тянулся за вторым концом. Всю жизнь его подавала Ира."
+msgstr "Reached twice for the second line. Ira always used to hand it to me."
+
+msgid "У лебёдки"
+msgstr "By the winch"
+
+msgid "Под навесом"
+msgstr "Under the shelter"
+
+msgid "На рассвете двое из леса унесли Тамару на носилках. Лев пошёл с ними. Оба живы."
+msgstr "At dawn two people from the woods carried Tamara away on a stretcher. Lev went with them. Both alive."
+
+msgid "Вторая лодка забрала Льва и Тамару из сарая. Тамару довезли живой. Лев умер от холода ещё в пути."
+msgstr "The second boat picked up Lev and Tamara from the shed. Tamara made it. Lev froze to death on the way."
+
+msgid "Расспросил лодочника. Никто из насосной к нему не вышел. Я так и не повернул ключ."
+msgstr "I asked the boatman. Nobody came out of the pump room. I never turned the key."
+
+msgid "Перед уходом лодочник оставил у скамьи одеяло. Максим вспоминает их разговор на рассвете."
+msgstr "The boatman left a blanket by the bench. Maxim remembers their conversation at dawn."
+
+msgid "Веру видели на лесной дороге с тетрадью за пазухой. Сказала, что ждёт человека из Харькова."
+msgstr "Vera was seen on the forest road with a notebook inside her coat. She said she was waiting for a man from Kharkiv."
+
+msgid "У сосны"
+msgstr "By the pine"
+
+msgid "У сосны белая лента. Когда метёт, здесь звонят и вслух называют тех, кто ещё в пути."
+msgstr "A white ribbon on the pine. In a storm they ring the bell and call out the names of those still on the road."
+
+msgid "На белой ленте"
+msgstr "On the white ribbon"
+
+msgid "На ленте химическим карандашом выведено «Назови тех, кого ждёшь»."
+msgstr "Indelible pencil on the ribbon. “Name the ones you’re waiting for.”"
+
+msgid "Максим берётся за язык колокольчика. Рядом с ним на коре десятки имён."
+msgstr "Maxim takes hold of the clapper. Dozens of names on the bark."
+
+msgid "Назвать Ирину"
+msgstr "Say Iryna’s name"
+
+msgid "Отпустить"
+msgstr "Let go"
+
+msgid "Назвал её по имени. В лесу кто-то повторил. Мужской голос, потом женский."
+msgstr "I said her name. Someone in the woods repeated it. A man, then a woman."
+
+msgid "Ирина."
+msgstr "Iryna."
+
+msgid "Не смог произнести её имя. Держал колокольчик, пока ладонь не онемела."
+msgstr "I couldn’t say her name. I held the bell until my palm went numb."
+
+msgid "У тропы"
+msgstr "On the path"
+
+msgid "К санаторию"
+msgstr "To the sanatorium"
+
+msgid "На стрелке под снегом осталось одно слово. От столба в гору тянутся следы полозьев."
+msgstr "One word survives under the snow on the sign. Runner tracks lead uphill."
+
+msgid "Вера. Я иду за тетрадью."
+msgstr "Vera. I’m coming for the notebook."
+
+msgid "Пойти на запад"
+msgstr "Head west"
+
+msgid "Шапку Иры сунул под лямку. Иду за её тетрадью к санаторию."
+msgstr "Tucked Ira’s hat under my pack strap. I’m going to the sanatorium for her notebook."
+
+msgid "У первой сосны Максим отходит в сторону. Ждёт, пока его догонят."
+msgstr "At the first pine Maxim steps aside. Waits for her to catch up."
+
+msgid "Потом идёт дальше. По середине тропы."
+msgstr "Then he walks on. Down the middle of the path."
+
+msgid "Вера"
+msgstr "Vera"
+
+msgid "Семён"
+msgstr "Semyon"
+
+msgid "Лев"
+msgstr "Lev"
+
+msgid "Разрушенный мост"
+msgstr "Broken Bridge"
+
+msgid "Пункт обогрева"
+msgstr "Warming Shelter"
+
+msgid "Западный берег"
+msgstr "West Bank"
+
+msgid "К переправе через дверь слева"
+msgstr "Take the left door to the crossing"
+
+msgid "Выйти к переправе"
+msgstr "Leave for the crossing"
+
+msgid "У реки   ·   Ночь"
+msgstr "At the river   ·   Night"
+
+msgid "На рассвете Семён собирался за дровами. За дверью кто-то просит о помощи."
+msgstr "Semyon was about to fetch firewood at dawn. Someone is calling for help behind the door."
+
+msgid "День 6"
+msgstr "Day 6"
+
+msgid "Под утро стук повторяется. Из-за железной двери слышно, как женщина просит принести воды."
+msgstr "The knocking starts again before dawn. A woman behind the steel door is asking for water."
+
+msgid "Слышишь, как она дышит? Подержи кружку. Я только зашнуруюсь."
+msgstr "Hear her breathing? Hold the mug while I tie my boots."
+
+msgid "Пойдём вместе."
+msgstr "We’ll go together."
+
+msgid "Из памяти Максима"
+msgstr "Maxim’s memories"
+
+msgid "Память"
+msgstr "Memory"
+
+msgid "J   Память"
+msgstr "J   Memory"
+
+msgid "ГЛАВА II    /    ПЕРЕПРАВА    /    ДЕНЬ %d"
+msgstr "CHAPTER II    /    THE CROSSING    /    DAY %d"
+
+msgid "Ирина задремала у него на плече. Внизу дважды стукнули по трубе."
+msgstr "Iryna dozed on his shoulder. Two knocks sounded on the pipe downstairs."
+
+msgid "День 6   ·   До рассвета"
+msgstr "Day 6   ·   Before dawn"
+
+msgid "Сразу к переправе?"
+msgstr "Start at the crossing?"
+
+msgid "Начать главу II"
+msgstr "Start Chapter II"
+
+msgid "День 5. Максим и Ирина ищут троих из больницы."
+msgstr "Day 5. Maxim and Iryna are looking for three hospital patients."
+
+msgid "Решения из главы I переносятся через «Продолжить»."
+msgstr "Use Continue to carry over your choices from Chapter I."
+
+msgid "День 5. Мы ушли из гостиницы. С нами тетрадь и номер рейса 3072."
+msgstr "Day 5. We left the inn with our notebook and the number 3072."
+
+msgid "Главы I и II    /    Люк и Переправа"
+msgstr "Chapters I and II    /    The Hatch and The Crossing"
+
+msgid "Главы I и II · Люк и Переправа"
+msgstr "Chapters I and II · The Hatch and The Crossing"

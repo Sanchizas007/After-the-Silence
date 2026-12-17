@@ -132,9 +132,10 @@ func _physics_process(delta: float) -> void:
 		if reached_surface and (iryna.position.y < 100 or _iryna_waypoint == IRYNA_PATH.size()):
 			_travel(Trip.Place.COURT, &"home")
 	else:
-		_follow(delta, paused)
+		if not trip.separated():
+			_follow(delta, paused)
+			_trip_art.update_actor(iryna, 1)
 		_trip_art.update_actor(maxim, 0)
-		_trip_art.update_actor(iryna, 1)
 		_track_camera()
 	_update_prompt()
 
@@ -357,6 +358,11 @@ func _update_prompt() -> void:
 			_prompt_panel.reset_size()
 		var anchor: Vector2 = targets[_target][0]
 		var width := _prompt_panel.get_combined_minimum_size().x
+		if trip.place >= Trip.Place.LANDING:
+			# The prison vent, valve and door are close together. Keep their
+			# tap areas clear, even when a different prompt is active.
+			_prompt_panel.position = Vector2(640 - width * 0.5, 628)
+			return
 		# Keep the action above both the artwork and the player's head.
 		var lifts := {&"iryna": 222, &"map": 184, &"shelf": 256, &"phone": 130, &"hatch": 226}
 		var screen := get_canvas_transform()
@@ -464,7 +470,8 @@ func _open_hatch() -> void:
 func _show_lines(speaker: String, lines: Array, options := {}, portrait := false) -> void:
 	_lines.assign(lines)
 	_options = options
-	var paintings := {Trip.Place.SHOP: "nina", Trip.Place.TRACKS: "booth", Trip.Place.DISTRICT: "strangers", Trip.Place.CONVOY: "manifest", Trip.Place.MOTEL: "keeper"}
+	var paintings := {Trip.Place.SHOP: "nina", Trip.Place.TRACKS: "booth", Trip.Place.DISTRICT: "strangers", Trip.Place.CONVOY: "manifest", Trip.Place.MOTEL: "keeper",
+		Trip.Place.CELLAR: "handover", Trip.Place.GALLEY: "scarf", Trip.Place.JETTY: "ferry" if trip.notes.has(&"sailed") else "boathouse"}
 	_journey.set_portrait(portrait, paintings.get(trip.place, ""))
 	_journey.journal_button.disabled = true
 	_line_index = 0
@@ -491,7 +498,7 @@ func refresh_language() -> void:
 func _refresh_dialogue() -> void:
 	_speaker.text = _scene_title
 	_line.text = _lines[_line_index]
-	for name_tag in ["Ирина", "Максим", "Нина", "Дежурная"]:
+	for name_tag in ["Ирина", "Максим", "Нина", "Дежурная", "Семён", "Вера", "Лев"]:
 		if _line.text.begins_with(name_tag + ": "):
 			_speaker.text = name_tag
 			_line.text = _line.text.trim_prefix(name_tag + ": ")
@@ -523,15 +530,16 @@ func _sleep() -> void:
 	var booth := trip.day == 2 and trip.place == Trip.Place.TRACKS and trip.notes.has(&"sheltered")
 	var flat := trip.day == 3 and trip.place == Trip.Place.FLAT and trip.notes.has_all([&"pantry", &"answer"])
 	var motel := trip.day == 4 and trip.place == Trip.Place.MOTEL and trip.notes.has_all([&"register", &"rack"])
-	if not trip.can_sleep() and not booth and not flat and not motel:
+	var shelter := trip.day == 5 and trip.place == Trip.Place.SHELTER and trip.notes.has_all([&"kettle", &"keeper"])
+	if not trip.can_sleep() and not booth and not flat and not motel and not shelter:
 		return
 	_pending = {"night": trip.day}
 	_passing = true
 	_touch.hide()
 	_prompt_panel.hide()
 	_wind.volume_db = -37
-	var titles := ["", "Бункер   ·   Ночь", "Диспетчерская   ·   Ночь", "Восьмой подъезд   ·   Ночь", "Номер шесть   ·   Ночь"]
-	var packs := ["", "night", "tracks", "flat", "motel"]
+	var titles := ["", "Бункер   ·   Ночь", "Диспетчерская   ·   Ночь", "Восьмой подъезд   ·   Ночь", "Номер шесть   ·   Ночь", "У реки   ·   Ночь"]
+	var packs := ["", "night", "tracks", "flat", "motel", "shelter"]
 	_journey.transition(titles[trip.day], _wake_up, _morning_dialogue, _levels.ensure.bind(packs[trip.day], _journey), trip.day)
 
 
@@ -653,9 +661,13 @@ func _toggle_journal() -> void:
 
 
 func _trip_action(id: StringName) -> void:
+	if trip.place >= Trip.Place.LANDING and Trip.Crossing.POINTS.has(id):
+		var area: Rect2 = Trip.Crossing.POINTS[id][1]
+		maxim.facing = maxim.position.direction_to(area.get_center() * trip.scale_factor())
 	if id == &"stock":
 		_play_knock()
-	var milestones := [&"sheltered", &"van", &"answer", &"transfer", &"register", &"mail"]
+	var milestones := [&"sheltered", &"van", &"answer", &"transfer", &"register", &"mail",
+		&"runner", &"sent", &"keeper", &"parted", &"handover", &"quiet", &"loss", &"keys", &"rescue", &"safe", &"sailed", &"west"]
 	var reached := milestones.filter(func(key): return trip.notes.has(key))
 	var result := trip.interact(id)
 	if trip.place == Trip.Place.DISTRICT and id in [&"baker", &"van"]:
@@ -667,6 +679,8 @@ func _trip_action(id: StringName) -> void:
 		_wind.volume_db = -8 if trip.blizzard() else -15
 		if id == &"booth":
 			_wind.volume_db = -28
+	if result.has("sound"):
+		_play_sound(result.sound, -10)
 	if result.has("travel"):
 		_travel(result.travel, result.via)
 		return
@@ -712,7 +726,9 @@ func _track_camera() -> void:
 	var half := Vector2(640,360) / _camera.zoom
 	# Frame each painting independently of its scale in the game world.
 	var look_ahead := 132.0
-	if trip.place == Trip.Place.COURT:
+	if trip.place >= Trip.Place.LANDING:
+		look_ahead = Trip.Crossing.ROOMS[Trip.PACK_KEYS[trip.place]].ahead
+	elif trip.place == Trip.Place.COURT:
 		look_ahead = 258.0 if not trip.entered or trip.day == 2 else 104.0
 	elif trip.place == Trip.Place.TRACKS:
 		look_ahead = 245.0
@@ -737,7 +753,9 @@ func _travel(destination: Trip.Place, via: StringName) -> void:
 	_touch.hide()
 	_prompt_panel.hide()
 	var caption := "Харьков   ·   Первый снег"
-	if destination == Trip.Place.CONVOY:
+	if destination >= Trip.Place.LANDING:
+		caption = Trip.Crossing.ROOMS[Trip.PACK_KEYS[destination]].title
+	elif destination == Trip.Place.CONVOY:
 		caption = "День 4   ·   За окружной"
 	elif destination == Trip.Place.MOTEL:
 		caption = "Придорожная гостиница   ·   Сумерки"
@@ -766,6 +784,11 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 	if not restoring and destination == Trip.Place.SHOP and trip.signalled and not _knock.stream:
 		_play_knock()
 	trip.place = destination
+	if destination == Trip.Place.BANK:
+		trip.day = 7
+	iryna.visible = not trip.separated()
+	iryna.collision_layer = 2 if iryna.visible else 0
+	_journey.set_companion(not trip.separated())
 	trip.travelled = true
 	reached_surface = false
 	_shelter.visible = destination == Trip.Place.BUNKER
@@ -790,7 +813,16 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 		var framing: float
 		var start: Vector2
 		var face := Vector2.UP
-		if destination == Trip.Place.CONVOY:
+		if destination >= Trip.Place.LANDING:
+			var room: Dictionary = Trip.Crossing.ROOMS[Trip.PACK_KEYS[destination]]
+			framing = room.zoom
+			_wind.volume_db = room.wind
+			start = room.start
+			face = room.face
+			if destination == Trip.Place.CELLAR and via == &"back_down":
+				start = Vector2(1084,505)
+				face = Vector2.LEFT
+		elif destination == Trip.Place.CONVOY:
 			framing = 0.951
 			_wind.volume_db = -14
 			start = Vector2(253,601)
@@ -848,7 +880,14 @@ func _finish_travel() -> void:
 	_pending = {}
 	_passing = false
 	_touch.visible = _touch_mode
-	if trip.place == Trip.Place.CONVOY and not trip.notes.has(&"convoy"):
+	if trip.place >= Trip.Place.LANDING:
+		var welcome := Trip.Crossing.arrive(Trip.PACK_KEYS[trip.place], trip.notes)
+		_objective.text = trip.objective()
+		if welcome.has("lines"):
+			_show_lines(welcome.who, welcome.lines, welcome.choices, welcome.portrait)
+		if welcome.has("sound"):
+			_play_sound(welcome.sound, -11)
+	elif trip.place == Trip.Place.CONVOY and not trip.notes.has(&"convoy"):
 		var crossing := "Под аркой, которую Максим узнал на снимке, снег едва доходит до щиколоток." if trip.notes.has(&"album") else "До полудня пришлось идти вдоль ограды. Только у самой насыпи нашёлся проход."
 		trip.notes[&"convoy"] = "Вышли за город. Целая колонна стоит на обочине. У первой машины горит фонарь."
 		_show_lines("За окружной", [crossing, "Дальше до самого поворота тянется цепочка занесённых машин. Ирина останавливается у первой.", "Ирина: Вот на таких у нас возили больных. У водителя всегда была папка под сиденьем."])
@@ -877,6 +916,15 @@ func _finish_travel() -> void:
 
 
 func _wake_up() -> void:
+	if trip.day == 5:
+		trip.day = 6
+		trip.notes[&"sixth"] = "На рассвете Семён собирался за дровами. За дверью кто-то просит о помощи."
+		maxim.place(Vector2(511,531) * trip.scale_factor(), Vector2.RIGHT)
+		iryna.place(Vector2(305,537) * trip.scale_factor(), Vector2.RIGHT)
+		_trail.assign([maxim.position])
+		_objective.text = trip.objective()
+		_track_camera()
+		return
 	if trip.day == 4:
 		trip.day = 5
 		trip.notes[&"fifth"] = "Пятая заря. Вернули ключ. Последнее утро в гостинице, за окном дорога к переправе."
@@ -925,7 +973,9 @@ func _morning_dialogue() -> void:
 	_passing = false
 	_pending = {}
 	_touch.visible = _touch_mode
-	if trip.day == 5:
+	if trip.day == 6:
+		_show_lines("День 6", ["Под утро стук повторяется. Из-за железной двери слышно, как женщина просит принести воды.", "Ирина: Слышишь, как она дышит? Подержи кружку. Я только зашнуруюсь.", "Максим: Пойдём вместе."])
+	elif trip.day == 5:
 		var book := "Дежурная: Про ваш вагон уже спрашивали. Я им показала, где вы написали. Плакали оба." if trip.notes.has(&"route_public") else "Дежурная: Ночью двое из города про больницу спрашивали. Я им сказала, что в книге только номер комнаты."
 		var mail := "В дверях брат дежурной стряхивает с чемодана снег. Уже под крышкой видны сухие уголки открыток." if trip.notes.has(&"mail") else "Дежурная вешает ключ на крючок и тянется за керосином."
 		_show_lines("Глава I   ·   Люк", [book, mail, "Ирина: Макс, я ночью записала наш адрес.", "Максим: Харьков?", "Ирина: Нет. Шестой номер. На одну ночь у нас опять был адрес."])
@@ -997,7 +1047,9 @@ func restore(data: Dictionary) -> void:
 # Prior saves record everything in the old world coordinates. Reproject
 # through the original painting, then route around the current obstacles.
 func _rescale_save(original: Dictionary) -> Dictionary:
-	var old: float = original.world_scale if original.has("world_scale") else WorldScale.LEGACY[trip.place]
+	var old: float = original.get("world_scale", trip.scale_factor())
+	if not original.has("world_scale") and trip.place < WorldScale.LEGACY.size():
+		old = WorldScale.LEGACY[trip.place]
 	var ratio := trip.scale_factor() / old
 	if is_equal_approx(ratio, 1.0):
 		return original

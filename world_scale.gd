@@ -23,6 +23,15 @@ const FLAT := 2.04 * VERTICAL / 264.0       # apartment door
 const CONVOY := 1.88 * VERTICAL / 208.0     # minibus entry
 const MOTEL := 0.96 * VERTICAL / 170.0      # counter, y=455..625
 
+# Chapter II. Dimensions use the visible front of each door, excluding the frame.
+const LANDING := 2.04 * VERTICAL / 194.0
+const SHELTER := 2.06 * VERTICAL / 339.0
+const CELLAR := 2.02 * VERTICAL / 327.0
+const GALLEY := 2.07 * VERTICAL / 401.0
+
+const JETTY := 2.04 * VERTICAL / 238.0  # boathouse
+const BANK := 2.12 * VERTICAL / 194.0   # open shelter
+
 # Save files through site v17 stored world positions without a scale field.
 # Indexed by Trip.Place. Never use these for new artwork.
 const LEGACY := [1.0, 1.32, 1.04, 1.25, 1.12, 0.90, 1.16, 0.92]

@@ -112,7 +112,7 @@ func _run() -> void:
 	game = app.game
 	await _wait(5)
 	_check(game.trip.notes.has_all([&"fifth", &"mail", &"route_public"]), "Keep both choices at chapter end")
-	_check(game._objective.text.contains("Конец главы I") and game._dialogue.visible, "End of chapter one")
+	_check(game._targets().has(&"river_door") and game._dialogue.visible, "End of chapter one")
 	await _lines()
 	_check(game.trip.interact(&"six").choices.is_empty(), "No repeated sleep")
 	game._toggle_journal()

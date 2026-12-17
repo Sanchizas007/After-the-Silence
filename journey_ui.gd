@@ -8,6 +8,7 @@ const PAPER := Color("#eee5d5")
 const AMBER := Color("#e4bb85")
 var journal: Panel
 var journal_button: Button
+var _journal_title: Label
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 var _choices: HBoxContainer
@@ -64,9 +65,9 @@ func setup(hud: CanvasLayer, dialogue: PanelContainer, touch_mode: bool) -> void
 	journal.size = Vector2(860,614)
 	journal.add_theme_stylebox_override("panel", Palette.plate(Color("#191b1efc"), Color("#aa8d65"), 7))
 	add_child(journal)
-	var title := _label("Тетрадь Ирины", 33, PAPER)
-	title.position = Vector2(32,22)
-	journal.add_child(title)
+	_journal_title = _label("Тетрадь Ирины", 33, PAPER)
+	_journal_title.position = Vector2(32,22)
+	journal.add_child(_journal_title)
 	var close := Button.new()
 	close.position = Vector2(675,17)
 	close.size = Vector2(158,60)
@@ -118,6 +119,15 @@ func _label(value: String, font_size: int, tint: Color) -> Label:
 	return label
 
 
+func set_companion(together: bool) -> void:
+	# After the separation, the player can revisit the story from memory.
+	_journal_title.text = "Тетрадь Ирины" if together else "Из памяти Максима"
+	if together:
+		journal_button.text = "Тетрадь" if _touch_mode else "J   Тетрадь"
+	else:
+		journal_button.text = "Память" if _touch_mode else "J   Память"
+
+
 func open_journal(notes: Dictionary, objective: String) -> void:
 	for item in _list.get_children():
 		_list.remove_child(item)
@@ -127,7 +137,14 @@ func open_journal(notes: Dictionary, objective: String) -> void:
 		day = 4
 	if notes.has(&"fifth"):
 		day = 5
-	_list.add_child(_label(tr("ХАРЬКОВ    /    ЗИМА 2030    /    ДЕНЬ %d") % day, 17, AMBER))
+	if notes.has(&"sixth"):
+		day = 6
+	if notes.has(&"bank"):
+		day = 7
+	if notes.has(&"landing"):
+		_list.add_child(_label(tr("ГЛАВА II    /    ПЕРЕПРАВА    /    ДЕНЬ %d") % day, 17, AMBER))
+	else:
+		_list.add_child(_label(tr("ХАРЬКОВ    /    ЗИМА 2030    /    ДЕНЬ %d") % day, 17, AMBER))
 	if notes.has(&"home"):
 		_list.add_child(_label("✓   Первая вылазка", 19, AMBER))
 	if notes.has(&"sheltered"):
@@ -236,7 +253,7 @@ func transition(caption: String, change: Callable, done: Callable, prepare := Ca
 func _sleep_scene(night: int) -> void:
 	var still := TextureRect.new()
 	still.size = Vector2(1280,720)
-	var scenes := ["", "night", "night_tracks", "third_night", "night_motel"]
+	var scenes := ["", "night", "night_tracks", "third_night", "night_motel", "night_shelter"]
 	still.texture = load("res://art/" + scenes[night] + ".png")
 	still.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	still.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -249,6 +266,8 @@ func _sleep_scene(night: int) -> void:
 		caption = "Перед сном Ирина попросила его вспомнить, какой звук раньше будил их по утрам."
 	elif night == 4:
 		caption = "Ирина впервые за год написала в тетради, где их самих можно найти."
+	elif night == 5:
+		caption = "Ирина задремала у него на плече. Внизу дважды стукнули по трубе."
 	var subtitle := _label(caption, 24, PAPER)
 	subtitle.position = Vector2(0,607)
 	subtitle.size = Vector2(1280,80)
@@ -263,7 +282,7 @@ func _sleep_scene(night: int) -> void:
 	var fade := create_tween()
 	fade.tween_property(still, "modulate:a", 1.0, 0.65)
 	fade.tween_interval(3.7)
-	var mornings := ["", "День 2   ·   Трамвайные пути", "День 3   ·   На рассвете", "День 4   ·   У окна", "Конец главы I   ·   Люк"]
+	var mornings := ["", "День 2   ·   Трамвайные пути", "День 3   ·   На рассвете", "День 4   ·   У окна", "Конец главы I   ·   Люк", "День 6   ·   До рассвета"]
 	fade.tween_callback(func(): _title.text = mornings[night])
 	fade.tween_property(still, "modulate:a", 0.0, 0.85)
 	await fade.finished

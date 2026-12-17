@@ -60,9 +60,14 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	var convoy := trip.place == Trip.Place.CONVOY
 	var motel := trip.place == Trip.Place.MOTEL
 	outside = trip.place != Trip.Place.SHOP and not flat and not motel
+	var crossing := trip.place >= Trip.Place.LANDING
+	var scene: Dictionary = Trip.Crossing.ROOMS[Trip.PACK_KEYS[trip.place]] if crossing else {}
+	if crossing:
+		outside = scene.outside
 	factor = trip.scale_factor()
 	var paintings := ["", "courtyard", "pharmacy", "tracks", "district", "flat", "convoy", "motel"]
-	_painting = load("res://art/" + paintings[trip.place] + ".png")
+	var name_key: String = Trip.PACK_KEYS[trip.place] if crossing else paintings[trip.place]
+	_painting = load("res://art/" + name_key + ".png")
 	extent = _painting.get_size() * factor
 	lamp = (Vector2(1050, 317) if outside else Vector2(910, 363)) * factor
 	if tracks:
@@ -73,7 +78,11 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	var bottom := 892 if outside else 821
 	var right := 1624 if outside else 1600
 	var solids: Array = (COURT_SOLIDS if outside else SHOP_SOLIDS).duplicate()
-	if convoy:
+	if crossing:
+		solids = scene.walls.duplicate()
+		lamp = scene.light * factor
+		bottom = 880
+	elif convoy:
 		solids = CONVOY_SOLIDS.duplicate()
 		lamp = Vector2(434,335) * factor
 	elif motel:
@@ -90,7 +99,10 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	solids.append_array([Rect2(0, 0, left, 941), Rect2(right, 0, 90, 941), Rect2(0, bottom, 1672, 125)])
 	for rect: Rect2 in solids:
 		add_wall.call(Rect2(rect.position * factor, rect.size * factor), room)
-	if convoy:
+	if crossing:
+		for layer in scene.layers:
+			_layer(room, layer[0], layer[1])
+	elif convoy:
 		_layer(room, 760, [[1159,697],[1269,662],[1318,692],[1321,727],[1211,761],[1158,732]])
 		_layer(room, 941, [[0,720],[330,781],[346,772],[388,781],[392,802],[733,859],[775,855],[787,906],[753,941],[0,941]])
 	elif motel:
@@ -138,7 +150,7 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	room.add_child(_wind_layer)
 	for i in 2:
 		var step := AudioStreamPlayer.new()
-		var step_name := "snow" if outside else ("parquet" if flat or motel else "step")
+		var step_name := "snow" if outside else ("parquet" if flat or motel or crossing else "step")
 		step.stream = load("res://sound/" + step_name + ".wav")
 		step.volume_db = (-14 if outside else -17) - i * 5
 		add_child(step)
@@ -185,7 +197,7 @@ func restore_weather(data: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
-	var squall := _trip.place == Trip.Place.TRACKS and _trip.blizzard()
+	var squall := _trip.blizzard() or (_trip.place == Trip.Place.JETTY and not _trip.notes.has(&"safe"))
 	_storm = move_toward(_storm, 1.0 if squall else 0.0, delta * 0.48)
 	_wind_layer.queue_redraw()
 	if outside and not _prints.is_empty():
@@ -199,6 +211,10 @@ func update_actor(actor: Person, index: int) -> void:
 	var chest := actor.position - Vector2(0, actor.standing_height() * 0.48)
 	if _trip.place == Trip.Place.MOTEL and chest.distance_to(STOVE * factor) < chest.distance_to(source):
 		source = STOVE * factor
+	if _trip.place >= Trip.Place.LANDING:
+		var second: Vector2 = Trip.Crossing.ROOMS[Trip.PACK_KEYS[_trip.place]].get("fire", Vector2.ZERO) * factor
+		if second != Vector2.ZERO and chest.distance_to(second) < chest.distance_to(source):
+			source = second
 	var light := 1.0 - smoothstep(45.0, 250.0, chest.distance_to(source))
 	var grade := Color("#a7b4c9") if outside else Color("#a3a4ad")
 	actor.illuminate(source, grade.lerp(Color("#edbe91"), light))
@@ -253,16 +269,47 @@ func _draw_weather() -> void:
 			_wind_layer.draw_line(point*factor, (point+Vector2(1,-2))*factor, Color(.83,.88,1,.43),1.3,true)
 		if _trip.day == 4:
 			_wind_layer.draw_texture_rect(_glow, Rect2(220,-390,1200,1280),false,Color(.64,.8,1,.125))
+	if _trip.place == Trip.Place.MOTEL and _trip.day == 5:
+		_exit_arrow(Vector2(218,196), t)
+	if _trip.place >= Trip.Place.LANDING:
+		_river_effects(t, flame)
 	if not outside:
 		return
 	if _trip.place == Trip.Place.TRACKS and _trip.day == 3:
-		# The left-hand exit is above the mobile stick on the last tram frame.
-		var exit := Vector2(74 + sin(t * 2.0) * 3, 476) * factor
-		var tint := Color("#e9c99b")
-		_wind_layer.draw_circle(exit, 26, Color("#0c1119ab"))
-		_wind_layer.draw_arc(exit,26,0,TAU,44,tint,1.6,true)
-		_wind_layer.draw_line(exit + Vector2(12,0),exit - Vector2(12,0),tint,2.5,true)
-		_wind_layer.draw_polyline(PackedVector2Array([exit+Vector2(-2,-10),exit+Vector2(-12,0),exit+Vector2(-2,10)]),tint,2.5,true)
+		_exit_arrow(Vector2(74,476), t)
+	_snow(t)
+
+
+func _exit_arrow(anchor: Vector2, t: float) -> void:
+	var exit := (anchor + Vector2(sin(t * 2.0) * 3,0)) * factor
+	var tint := Color("#e9c99b")
+	_wind_layer.draw_circle(exit, 26, Color("#0c1119ab"))
+	_wind_layer.draw_arc(exit,26,0,TAU,44,tint,1.6,true)
+	_wind_layer.draw_line(exit + Vector2(12,0),exit - Vector2(12,0),tint,2.5,true)
+	_wind_layer.draw_polyline(PackedVector2Array([exit+Vector2(-2,-10),exit+Vector2(-12,0),exit+Vector2(-2,10)]),tint,2.5,true)
+
+
+func _river_effects(t: float, flame: float) -> void:
+	var scene: Dictionary = Trip.Crossing.ROOMS[Trip.PACK_KEYS[_trip.place]]
+	if scene.has("fire"):
+		var center: Vector2 = scene.fire * factor
+		_wind_layer.draw_texture_rect(_glow, Rect2(center - Vector2(152,134), Vector2(304,268)), false, Color(1,.4,.08,flame*1.8))
+	if scene.has("steam"):
+		# Condensation rises in separate translucent wisps over the hot metal.
+		for i in 9:
+			var a := fposmod(t*0.38+i/9.0, 1.0)
+			var size := Vector2(23,32) * (1.0+a)
+			var pos: Vector2 = (scene.steam + Vector2(sin(i*4+t*2)*13*a, -a*109)) * factor
+			_wind_layer.draw_texture_rect(_glow,Rect2(pos-size/2,size),false,Color(.91,.89,.86,.19*sin(a*PI)))
+	if _trip.place == Trip.Place.SHELTER and _trip.day == 6:
+		_wind_layer.draw_rect(Rect2(Vector2.ZERO,extent), Color(.06,.12,.23,.16))
+	if _trip.place == Trip.Place.JETTY:
+		for i in 18:
+			var pos := Vector2(1236+sin(t*1.4+i)*i*0.65,78+i*3)
+			_wind_layer.draw_line(pos*factor,(pos+Vector2(2+i*.42,0))*factor,Color(1,.66,.28,.25+.13*sin(t*3+i)),1.6,true)
+
+
+func _snow(t: float) -> void:
 	var gust := 0.5 + 0.5 * sin(0.56*t)
 	if _storm > 0:
 		_wind_layer.draw_rect(Rect2(Vector2.ZERO,extent), Color(.72,.8,.88, _storm * (.18 + .12 * gust)))

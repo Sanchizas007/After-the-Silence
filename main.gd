@@ -211,12 +211,27 @@ func _home() -> void:
 		_button("В главное меню", _leave)
 	else:
 		var last := saves.latest()
-		_heading("home","", "Глава I    /    Люк" if last.is_empty() else tr("День %d    /    %s") % [last.day,tr(Saves.PLACES[last.place])])
+		_heading("home","", "Главы I и II    /    Люк и Переправа" if last.is_empty() else tr("День %d    /    %s") % [last.day,tr(Saves.PLACES[last.place])])
 		if not last.is_empty():
+			# Leave the day and location below the fifth menu row.
+			_rows.position.y = 31
 			_button("Продолжить", _start.bind(last), false, true)
 		_button("Новая игра", _new_game, false, last.is_empty())
+		_button("Глава II   ·   Переправа", _select_crossing)
 		_button("Загрузить игру", _slots.bind(false), last.is_empty())
 		_button("Настройки", _settings)
+
+
+func _select_crossing() -> void:
+	_heading("confirm","Сразу к переправе?")
+	_text("День 5. Максим и Ирина ищут троих из больницы.",23,PAPER)
+	if not saves.latest().is_empty():
+		_text("Решения из главы I переносятся через «Продолжить».",23,PAPER)
+		_text("В начале новой истории обновится автосохранение.",23,DIM)
+		_text("Три ручных слота останутся на месте.",23,DIM)
+	_space(12)
+	_button("Начать главу II", _start.bind({}, true), false, true)
+	_button("Назад", _home)
 
 
 func _new_game() -> void:
@@ -247,7 +262,7 @@ func _dispose() -> void:
 	_loaded = {}
 
 
-func _start(state: Dictionary) -> void:
+func _start(state: Dictionary, crossing := false) -> void:
 	_dispose()
 	game = GAME.instantiate()
 	game.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -255,7 +270,12 @@ func _start(state: Dictionary) -> void:
 	game.autosave.connect(_auto)
 	_apply_text_size()
 	_play()
-	if state.is_empty():
+	if crossing:
+		game.trip.day = 5
+		game.trip.finished = true
+		game.trip.notes[&"fifth"] = "День 5. Мы ушли из гостиницы. С нами тетрадь и номер рейса 3072."
+		game._travel(Session.Trip.Place.LANDING, &"to_bridge")
+	elif state.is_empty():
 		_auto()
 	else:
 		_loaded = state

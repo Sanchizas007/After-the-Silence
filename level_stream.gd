@@ -11,6 +11,12 @@ const PACKS := {
 	"flat": ["art/flat.png", "art/third_night.png", "sound/radiator.wav"],
 	"convoy": ["art/convoy.png", "art/manifest.png"],
 	"motel": ["art/motel.png", "art/keeper.png", "art/innkeeper.png", "art/night_motel.png"],
+	"landing": ["art/landing.png"],
+	"shelter": ["art/shelter.png", "art/night_shelter.png"],
+	"cellar": ["art/cellar.png", "art/handover.png", "sound/signal.wav"],
+	"galley": ["art/galley.png", "art/scarf.png", "sound/latch.wav"],
+	"jetty": ["art/jetty.png", "art/ferry.png", "art/boathouse.png", "sound/winch.wav"],
+	"bank": ["art/bank.png", "sound/bell.wav"],
 }
 var _mounted := {}
 

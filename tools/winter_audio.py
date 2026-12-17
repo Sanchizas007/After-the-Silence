@@ -1,4 +1,4 @@
-"""Synthesize the gust loop and short foley used in chapter one (NumPy, SciPy)."""
+"""Synthesize the gust loop and short foley used in After the Silence (NumPy, SciPy)."""
 from pathlib import Path
 import wave
 
@@ -64,6 +64,38 @@ def third_day():
     save('radiator',taps)
 
 
+def crossing():
+    """Different surfaces for the pipe signal, keys, cable pawl and forest bell."""
+    global rng
+    rng = np.random.default_rng(2036)
+
+    def strike(times, modes, length, grit):
+        t = np.arange(int(length * RATE)) / RATE
+        result = np.zeros_like(t)
+        for start, weight in times:
+            u = np.maximum(0, t - start)
+            ring = sum(np.sin(2*np.pi*freq*u) * np.exp(-u*decay) * level
+                       for freq, decay, level in modes)
+            attack = noise(t, 380, 5300) * grit * np.exp(-u*84)
+            result += weight * (ring + attack) * (1 - np.exp(-u*920))
+        return result
+
+    save('signal', strike([(0, 1), (.10, .15), (.46, .86), (.56, .12)],
+                          [(211, 4, .7), (395, 6, .65), (914, 7, .25)], 2.2, .88))
+    save('latch', strike([(0, .43), (.09, .76), (.125, .55), (.26, .3)],
+                         [(2327, 13, .5), (3612, 16, .52), (1711, 25, .4)], .74, .6))
+    save('bell', strike([(0, .93), (.21, .09), (1.04, .36)],
+                        [(536, 1.8, .9), (1086, 2.6, .39), (1351, 3, .27),
+                         (2012, 3.7, .35), (2700, 6, .19)], 4.4, .14))
+    rattle = strike([(0, .42), (.37, .6), (.65, .7), (.87, .89), (1.05, 1), (1.2, .69)],
+                    [(138, 10, .77), (354, 12, .4), (728, 9, .3)], 2.1, .92)
+    t = np.arange(len(rattle))/RATE
+    rub = noise(t, 95, 460) * np.sin(np.pi*np.minimum(1, t/1.34))**2
+    save('winch', rattle + .24*rub)
+
+
+
 if __name__ == '__main__':
     make_sounds()
     third_day()
+    crossing()
