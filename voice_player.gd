@@ -6,9 +6,15 @@ extends Node
 # The recording of a line is found by the SHA-1 of its Russian source (see
 # tools/voice_catalog.py), so the file never depends on the English text. Lines
 # with no recording stay silent.
+#
+# Do not add audio buses at run time. In the Web export a bus created by script
+# is wired into the browser's audio graph in a loop (Master -> new bus -> Master)
+# and the whole game goes silent. Speech lowers the ambience through `duck_db`
+# instead, which the scene adds to the volume of its bed.
+
+signal duck_changed
 
 const Index = preload("res://voice_index.gd")
-const AMBIENCE := &"Ambience"
 const LEVEL_DB := -2.0
 # While somebody speaks the ambience steps back, then returns on its own.
 const DUCK_DB := -9.0
@@ -17,20 +23,14 @@ const DUCK_DB := -9.0
 # tests/voice_smoke.gd covers the recordings themselves.
 static var enabled := true
 
+# How far the ambience is lowered right now, in dB (0 when nobody speaks).
+var duck_db := 0.0:
+	set(value):
+		duck_db = value
+		duck_changed.emit()
+
 var _player := AudioStreamPlayer.new()
 var _duck: Tween
-
-
-# Beds (wind, stove, drips) play on their own bus so speech can lower them
-# without fighting the volume the scenes set for each place.
-static func ensure_ambience_bus() -> int:
-	var bus := AudioServer.get_bus_index(AMBIENCE)
-	if bus == -1:
-		AudioServer.add_bus()
-		bus = AudioServer.bus_count - 1
-		AudioServer.set_bus_name(bus, AMBIENCE)
-		AudioServer.set_bus_send(bus, &"Master")
-	return bus
 
 
 static func key_of(source: String) -> String:
@@ -38,8 +38,7 @@ static func key_of(source: String) -> String:
 
 
 func _ready() -> void:
-	AudioServer.set_bus_volume_db(ensure_ambience_bus(), 0.0)
-	_player.finished.connect(func(): _lower_ambience(0.0))
+	_player.finished.connect(_lower_ambience.bind(0.0))
 	add_child(_player)
 
 
@@ -62,14 +61,6 @@ func say(source: String) -> float:
 	return stream.get_length()
 
 
-# Leaving the game (back to the menu) in the middle of a line must not leave the
-# beds of the next game lowered.
-func _exit_tree() -> void:
-	if _duck:
-		_duck.kill()
-	AudioServer.set_bus_volume_db(ensure_ambience_bus(), 0.0)
-
-
 func speaking() -> bool:
 	return _player.playing
 
@@ -80,8 +71,10 @@ func stop() -> void:
 
 
 func _lower_ambience(db: float) -> void:
-	var bus := ensure_ambience_bus()
 	if _duck:
 		_duck.kill()
+	if not is_inside_tree():
+		duck_db = 0.0
+		return
 	_duck = create_tween()
-	_duck.tween_method(func(value: float): AudioServer.set_bus_volume_db(bus, value), AudioServer.get_bus_volume_db(bus), db, 0.3)
+	_duck.tween_property(self, "duck_db", db, 0.3)

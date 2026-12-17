@@ -63,6 +63,7 @@ var _knock := AudioStreamPlayer.new()
 var _foley := AudioStreamPlayer.new()
 var _voice := VoicePlayer.new()
 var _bed := ""
+var _bed_level := -80.0
 var _hatch_body: StaticBody2D
 var _touch: TouchControls
 var _touch_mode := false
@@ -113,7 +114,7 @@ func _ready() -> void:
 	_knock.volume_db = -10
 	add_child(_voice)
 	_journey.voice = _voice
-	_wind.bus = VoicePlayer.AMBIENCE
+	_voice.duck_changed.connect(_apply_bed)
 	add_child(_wind)
 	add_child(_knock)
 	add_child(_foley)
@@ -725,7 +726,14 @@ func _set_ambience(key: String, volume_db: float) -> void:
 
 
 func _set_wind(volume_db: float) -> void:
-	_wind.volume_db = volume_db + BED_TRIM.get(_bed, 0.0)
+	_bed_level = volume_db + BED_TRIM.get(_bed, 0.0)
+	_apply_bed()
+
+
+# The bed steps back while somebody speaks. This lowers the player itself: a bus
+# made for it at run time breaks the audio graph of the Web export.
+func _apply_bed() -> void:
+	_wind.volume_db = _bed_level + _voice.duck_db
 
 
 func _bed_for(place: Trip.Place) -> String:
@@ -1041,7 +1049,7 @@ func snapshot() -> Dictionary:
 		"journal": _journey.journal.visible, "scroll": _journey._scroll.scroll_vertical,
 		"portrait": _journey._portrait.visible, "speaker": _scene_title, "line": _line_index,
 		"lines": _lines.duplicate() if _dialogue.visible else [], "options": _options.duplicate(),
-		"selected": _journey._selected, "wind": _wind.volume_db - BED_TRIM.get(_bed, 0.0), "pending": _pending.duplicate(),
+		"selected": _journey._selected, "wind": _bed_level - BED_TRIM.get(_bed, 0.0), "pending": _pending.duplicate(),
 		"route": _route.duplicate(), "target": _destination,
 		"weather": _trip_art.weather() if trip.place != Trip.Place.BUNKER else {}
 	}

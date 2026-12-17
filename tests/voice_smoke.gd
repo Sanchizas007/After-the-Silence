@@ -72,8 +72,21 @@ func _initialize() -> void:
 			return _fail("The line did not stop in " + language)
 	if voice.say("Реплика без записи") != 0.0 or voice.speaking():
 		return _fail("A line without a recording must stay silent")
-	if AudioServer.get_bus_index(VoicePlayer.AMBIENCE) == -1:
-		return _fail("The ambience bus was not created")
+	# A bus added by script wires the Web audio graph into a loop and silences the game.
+	if AudioServer.bus_count != 1:
+		return _fail("Do not add audio buses at run time")
+	var ducked := [false]
+	voice.duck_changed.connect(func(): ducked[0] = true)
+	voice.say(sample.source)
+	for i in 30:
+		await process_frame
+	if not ducked[0] or voice.duck_db >= 0.0:
+		return _fail("Speech must lower the ambience")
+	voice.stop()
+	for i in 40:
+		await process_frame
+	if not is_equal_approx(voice.duck_db, 0.0):
+		return _fail("The ambience must come back after speech")
 	print("Voice smoke passed: %d lines in two languages" % catalog.size())
 	quit()
 
