@@ -78,7 +78,7 @@ python3 -m http.server 3000 -d build/web
 
 Откройте `http://localhost:3000`. Выходной каталог можно разместить на статическом хостинге. Для запуска нужны WebGL 2 и WebAssembly. Сжатый `engine.bin` позволяет размещать движок на хостингах с ограничением на размер файла. В полной сборке есть и обычный `index.wasm` для окружений без `DecompressionStream`.
 
-Публикуйте каталог `build/web` целиком. Меню, бункер, общие звуки и ходьба находятся в `index.pck`. Когда игрок переходит в другую локацию, `level_stream.gd` запрашивает только нужный пакет. Во двор ведёт `court.pck`, в аптеку — `shop.pck`, к сцене сна — `night.pck`, на остановку — `tracks.pck`, в жилой квартал — `district.pck`, в квартиру — `flat.pck`, к колонне — `convoy.pck`, в гостиницу — `motel.pck`. Шесть пакетов второй главы по порядку — `landing.pck`, `shelter.pck`, `cellar.pck`, `galley.pck`, `jetty.pck` и `bank.pck`. Браузер повторно использует файлы с подходящей контрольной суммой SHA-256. При сбое можно повторить загрузку на том же переходе. Для нового уровня добавьте его ресурсы в `PACKS` и исключите из начального экспорта в `export_presets.cfg`. Для таких ресурсов используйте `load` после подключения пакета. Сборка сама запускает проверку очередности в `tests/packs_smoke.gd`.
+Публикуйте каталог `build/web` целиком. Меню, бункер, общие звуки, ветер и шаги находятся в `index.pck`. Когда игрок переходит в другую локацию, `level_stream.gd` запрашивает только нужный пакет. Во двор ведёт `court.pck`, в аптеку — `shop.pck`, к сцене сна — `night.pck`, на остановку — `tracks.pck`, в жилой квартал — `district.pck`, в квартиру — `flat.pck`, к колонне — `convoy.pck`, в гостиницу — `motel.pck`. Шесть пакетов второй главы по порядку — `landing.pck`, `shelter.pck`, `cellar.pck`, `galley.pck`, `jetty.pck` и `bank.pck`. Браузер повторно использует файлы с подходящей контрольной суммой SHA-256. При сбое можно повторить загрузку на том же переходе. Фон места (`sound/amb_<место>.wav`) и озвучка сцен этой локации едут в её же пакете: `LevelStream.files(ключ)` добавляет к `PACKS` записи `voice/ru|en/*.mp3` из `voice_index.gd`. Для нового уровня добавьте его ресурсы в `PACKS` и исключите из начального экспорта в `export_presets.cfg`. Для таких ресурсов используйте `load` после подключения пакета. Сборка сама запускает проверку очередности в `tests/packs_smoke.gd`.
 
 Для работы над сценой откройте `project.godot` в Godot и запустите её клавишей F5. Сенсорную раскладку в редакторе можно включить параметром `godot --path . -- --touch-ui`.
 
@@ -95,7 +95,18 @@ godot --headless --path . --script tools/pack_walk.gd -- /tmp/after-the-silence-
 
 ## Материалы вылазки
 
-Главное меню находится в `main.gd`, слоты в `checkpoint.gd`, поиск пути в `walk_map.gd`. Для заголовков используется [Liberation Serif](art/LiberationSerif-LICENSE.txt). Сценарий, цели и записи тетради находятся в `expedition.gd`, `day_three.gd`, `day_four.gd` и `crossing.gd`. Фон, перекрытия, освещение, следы и снег описаны в `expedition_art.gd`. В `journey_ui.gd` находятся тетрадь, варианты ответа, иллюстрация разговора и переходы между сценами. Исходные рисунки лежат в `art/`, звуки в `sound/`. Для повторного синтеза звуков используйте `python3 tools/winter_audio.py` с NumPy и SciPy.
+Главное меню находится в `main.gd`, слоты в `checkpoint.gd`, поиск пути в `walk_map.gd`. Для заголовков используется [Liberation Serif](art/LiberationSerif-LICENSE.txt). Сценарий, цели и записи тетради находятся в `expedition.gd`, `day_three.gd`, `day_four.gd` и `crossing.gd`. Фон, перекрытия, освещение, следы и снег описаны в `expedition_art.gd`. В `journey_ui.gd` находятся тетрадь, варианты ответа, иллюстрация разговора и переходы между сценами. Исходные рисунки лежат в `art/`, звуки в `sound/`. Короткие синтезированные звуки (стук, петли, сигнал, колокол) собирает `python3 tools/winter_audio.py` с NumPy и SciPy. Ветер, фоны мест и шаги записаны в ElevenLabs, а `python3 tools/audio_build.py` приводит их к игровому виду: стыкует петлю, выравнивает громкость, режет шаги (нужны macOS и NumPy).
+
+## Звук и озвучка
+
+Озвучка есть только в катсценах: на иллюстрированных диалогах и под подписями ночных кадров. Во время игры остаётся текст. Голоса русской версии: Алексей (мужской) и Полина (женский). Голоса английской: Richard и Veda Sky. Максим и рассказчик говорят мужским голосом, Ирина и женские персонажи — женским. Запись находится по SHA-1 русской строки (первые 12 символов), поэтому имя файла не зависит от английского текста: `voice/ru/<ключ>.mp3` и `voice/en/<ключ>.mp3`. Строка, которой нет в каталоге, звучит без голоса.
+
+- `python3 -I tools/voice_catalog.py` собирает каталог реплик `tools/voice/catalog.json`, `--check` сообщает о строках без записи. После правки русской реплики её запись нужно сделать заново.
+- `python3 tools/audio_build.py voice` пересчитывает `voice_index.gd`: громкость каждой записи и список записей по пакетам.
+- `voice_player.gd` играет реплику на языке игры, перезапускает её при смене языка и приглушает шину `Ambience` на 9 дБ. Звук выключается кнопкой «Звук» в меню (шина Master).
+- Фоны мест играют через `_set_ambience` в `bunker.gd`. `BED_TRIM` выравнивает уровни, которые сцены задавали для старого ветра.
+- Шаги: по четыре записи на покрытие (снег, дерево, бетон, доски причала), записи чередуются в `expedition_art.gd`.
+- Происхождение записей и идентификаторы генераций: `tools/voice/manifest.json` и `tools/voice/audio_manifest.json`.
 
 ## Добавление текста
 
@@ -107,6 +118,7 @@ godot --headless --path . --script tools/pack_walk.gd -- /tmp/after-the-silence-
 
 ```sh
 python3 tools/check_localization.py
+godot --headless --path . --fixed-fps 60 --script tests/voice_smoke.gd
 godot --headless --path . --fixed-fps 60 --script tests/scale_smoke.gd
 godot --headless --path . --fixed-fps 60 --script tests/scale_smoke.gd -- --touch-ui
 godot --headless --path . --fixed-fps 60 --script tests/localization_smoke.gd

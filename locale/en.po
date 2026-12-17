@@ -1187,7 +1187,7 @@ msgstr "The next page is torn out."
 
 #: expedition.gd
 msgid "Через час за окном снова проступили рельсы. Ирина перенесла дорогу к переправе в тетрадь."
-msgstr "An hour later, the rails come back into view. Iryna copies the route to the crossing into her notebook."
+msgstr "An hour later the rails showed through the window again. Iryna copied the route to the crossing into her notebook."
 
 #: expedition.gd
 msgid "Люк закрыт. Снег уже забил ручку. Пойдём, Макс."
@@ -1743,7 +1743,7 @@ msgstr "A window opens overhead. Then another. People rush out of the building. 
 
 #: day_three.gd
 msgid "Женщина из окна: Сюда, в восьмой! На третьем направо, там открыто. Я к ним вниз."
-msgstr "Woman at the window: Over here, number eight! Third floor, on the right. It’s open. I’m going down there."
+msgstr "Woman at the window: Over here, Entrance Eight! Third floor, on the right. It’s open. I’m going down there."
 
 #: day_three.gd
 msgid "Ира, держи сухари. У меня руки ходуном ходят."
@@ -1787,7 +1787,7 @@ msgstr "The younger man snatches the bag from the older one. As they tug it back
 
 #: day_three.gd
 msgid "Бежим в восьмой. Я видела, там лестница открыта."
-msgstr "Run for number eight. I saw an open stairwell."
+msgstr "Run for Entrance Eight. I saw that the stairwell is open."
 
 #: day_three.gd
 msgid "Шкафы пустые. На полке оставил только баночки с перцем."
@@ -1927,7 +1927,7 @@ msgstr "I counted seven apartments. Eight with ours."
 
 #: day_three.gd
 msgid "Не ответили на стук. Долго слушали, как по стояку перекликаются другие квартиры."
-msgstr "We didn’t answer. For a long time we listened to the other apartments calling to each other through the pipes."
+msgstr "No one answered our knock. For a long time we listened to the other apartments calling to each other through the pipes."
 
 #: day_three.gd
 msgid "Ложку так и оставили на подоконнике."
@@ -2211,7 +2211,7 @@ msgstr "There’s a whole book of names like these at the pharmacy. Someone’s 
 
 #: day_four.gd
 msgid "«18:40. Трое из больницы. Две кровати, одна раскладушка. Номер 6». В графе выезда стоит дата следующего утра. С тех пор прошёл год."
-msgstr "“18:40. Three from the hospital. Two beds, one folding cot. Room 6.” They checked out the next morning. A year ago."
+msgstr "“18:40. Three from the hospital. Two beds, one folding cot. Room 6.” The check-out column holds the next morning’s date. A year has passed since."
 
 #: day_four.gd
 msgid "С утра за ними пришли с переправы. Их имён я не знаю. Вот тут место есть, если хотите что-то передать."
@@ -2219,7 +2219,7 @@ msgstr "People from the crossing came for them in the morning. I never got their
 
 #: day_four.gd
 msgid "Можно записать номер вагона и время. Только тогда любой узнает, куда увели больных."
-msgstr "We could put down the tram number and the time. Then anyone could find out where they took those patients."
+msgstr "We could write down the tram number and the time. But then anyone could find out where the sick were taken."
 
 #: day_four.gd
 msgid "Вписать рейс"
@@ -2263,7 +2263,7 @@ msgstr "Iryna closes the book. The innkeeper slips the pencil into her breast po
 
 #: day_four.gd
 msgid "Правильно. Ко мне вчера двое заходили. Тоже всё спрашивали, кто да куда. Возьмите шестой ключ со стены."
-msgstr "Probably wise. Two men came by yesterday. Kept asking who went where. Take the key to six off the wall."
+msgstr "That’s right. Two people came by yesterday. Kept asking who went where. Take the key to six off the wall."
 
 #: day_four.gd
 msgid "Ключи"
@@ -2682,7 +2682,7 @@ msgid "День 5. У реки пахнет дымом. На том берегу
 msgstr "Day 5. Woodsmoke by the river. A bell in the woods on the far bank."
 
 msgid "К полудню дорога обрывается. За рекой звонит колокол. Ветер доносит только первый удар и половину второго."
-msgstr "By noon the road ends in midair. A bell rings across the river. The wind lets one peal through and half of the next."
+msgstr "By noon the road breaks off. A bell rings across the river. The wind carries only the first toll and half of the second."
 
 msgid "Помнишь, ты боялась здесь ехать? Всё время считала стыки."
 msgstr "Remember how you hated driving over this bridge? You used to count the joints."
@@ -2865,7 +2865,7 @@ msgid "Оглядеться"
 msgstr "Look around"
 
 msgid "Максим узнаёт ржавую застёжку третьей куртки. На ступеньках их уже двое."
-msgstr "Maxim recognises the rusty clasp on coat three. Two men are already on the steps."
+msgstr "Maxim recognizes the rusty clasp on coat three. Two men are already on the steps."
 
 msgid "На повороте из темноты выходят двое в рабочих куртках."
 msgstr "At the turn two men in work coats step out of the dark."
@@ -3036,7 +3036,7 @@ msgid "Она на последней тоже моргнула."
 msgstr "She blinked in the last one too."
 
 msgid "Меня отсюда через сток тянут. Дальше по реке есть вторая лодка. Спроси Льва за железной дверью, он видел, куда её повели."
-msgstr "They’re pulling me out through the drain. There’s another boat downstream. Ask Lev behind the steel door. He saw where she went."
+msgstr "They’re pulling me out through the drain. Farther along the river there’s a second boat. Ask Lev behind the steel door. He saw where she went."
 
 msgid "Под матрасом обрывок объявления. Два удара вызывают смену к верхнему котлу."
 msgstr "A scrap under the mattress. Two knocks call the shift upstairs to the boiler."
@@ -3102,7 +3102,7 @@ msgid "Дальше тихо. Их шаги уже наверху."
 msgstr "Quiet now. Their footsteps are upstairs."
 
 msgid "Пальцы сами вспоминают, как ответили соседям в восьмом подъезде."
-msgstr "His fingers remember answering the neighbours at Entrance Eight."
+msgstr "His fingers remember answering the neighbors at Entrance Eight."
 
 msgid "У края матраса торчит клочок бумаги."
 msgstr "A scrap of paper sticks out from the edge of the mattress."
@@ -3228,19 +3228,19 @@ msgid "За этой дверью ещё одна. В глазок видна ц
 msgstr "Another door beyond this one. A three through the peephole. The book lies open by the scales."
 
 msgid "Иру убили в шесть десять. Я узнал её. Часть мяса уже съели те двое со смены."
-msgstr "They killed Ira at six ten. I recognised her. The two men on shift had already eaten some of the meat."
+msgstr "They killed Ira at six ten. I recognized her. The two men on shift had already eaten some of the meat."
 
 msgid "Шесть десять"
 msgstr "Six ten"
 
 msgid "В глазок видно, как сквозняк приподнимает край простыни на каталке. Максим узнаёт лицо Ирины."
-msgstr "Through the peephole he sees a draught lift the edge of a sheet on a trolley. Maxim recognises Iryna’s face."
+msgstr "Through the peephole he sees a draft lift the edge of a sheet on a gurney. Maxim recognizes Iryna’s face."
 
 msgid "Из-за перегородки доносится голос. «Третью сами зарезали, сами и съели. А тем наверху что я дам?»"
 msgstr "A voice behind the partition. “You killed number three and ate her yourselves. What am I supposed to give the people upstairs?”"
 
 msgid "Второй отвечает с полным ртом. «Кашу вари. Семён туда всё равно не ходит»."
-msgstr "The other answers with his mouth full. “Make porridge. Semyon never comes down here anyway.”"
+msgstr "The other answers with his mouth full. “Make porridge. Semyon never goes up there anyway.”"
 
 msgid "Максим садится. Прижимает шапку к лицу. В шерсти ещё остался запах яблок."
 msgstr "Maxim sits down. Presses the hat to his face. The wool still smells of apples."
@@ -3321,7 +3321,7 @@ msgid "Укрыть в сарае"
 msgstr "Hide them here"
 
 msgid "На лестнице я её на себе тащил. По льду не донесу, упаду. Где-то тут носилки были, у красного круга."
-msgstr "I carried her up the ladder. I’ll slip on the ice. There was a stretcher somewhere by the red life ring."
+msgstr "I hauled her down the stairs on my back. I can’t carry her across the ice, I’ll fall. There was a stretcher somewhere around here, by the red life ring."
 
 msgid "Поищу носилки"
 msgstr "I’ll look for it"

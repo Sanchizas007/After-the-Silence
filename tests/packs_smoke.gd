@@ -14,12 +14,12 @@ func _initialize() -> void:
 	var mounted := []
 	for key: String in packs:
 		for name: String in packs:
-			for source: String in packs[name]:
+			for source: String in stream.files(name):
 				if ResourceLoader.exists("res://" + source) != mounted.has(name):
 					return _fail("Unexpected availability before " + key + ": " + source)
 		if not ProjectSettings.load_resource_pack(dir.path_join(key + ".pck"), false):
 			return _fail("Mount failed: " + key)
-		for source: String in packs[key]:
+		for source: String in stream.files(key):
 			if load("res://" + source) == null:
 				return _fail("Cannot decode " + source)
 		mounted.append(key)

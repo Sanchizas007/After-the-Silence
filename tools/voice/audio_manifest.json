@@ -1,0 +1,105 @@
+{
+ "provider": "ElevenLabs (creative MCP), flow yZUhAXo9wbo0dTJujvM2 'After the Silence — audio test'",
+ "model": "eleven_text_to_sound_v3",
+ "note": "Raw downloads are not kept in the repo. tools/audio_build.py turns them into sound/*.wav. wind.wav and the first two takes of snow, wood and concrete (trial_*) come from the earlier trial in the same flow; their generation ids are in the flow history.",
+ "ambience": {
+  "amb_bunker": {
+   "session": "yRfSivJMzsiGFD1k2Mnq",
+   "generation_id": "mWDXNGXE4w8nNOCBBOMh"
+  },
+  "amb_court": {
+   "session": "nf8OZ01JjBg1dUdO4kCG",
+   "generation_id": "Rv4MrYLKDSMhxyKYY6fL"
+  },
+  "amb_shop": {
+   "session": "XpAGAAEHcIe7sIZfluh2",
+   "generation_id": "8Gdogz5MK57gpqRsaHY3"
+  },
+  "amb_tracks": {
+   "session": "6zP20IaS8AE5GCgb8ea2",
+   "generation_id": "SWIlU3T2K0ktcT4Ue3Fr"
+  },
+  "amb_district": {
+   "session": "DAK23L4afjgi5POjETpO",
+   "generation_id": "3E7h3rkWOwNebRGbVYe7"
+  },
+  "amb_flat": {
+   "session": "bwQWqekjtxjn1wpTz9Pu",
+   "generation_id": "NawTyViypIjoGyisiFH7"
+  },
+  "amb_convoy": {
+   "session": "b5tsUvckqxkt82Axm826",
+   "generation_id": "p3FSUBpV4DsyrUcUe7jg"
+  },
+  "amb_motel": {
+   "session": "KddI1fJMfPHEUufg4kGE",
+   "generation_id": "3yiuievlgS0n74iePMBX"
+  },
+  "amb_landing": {
+   "session": "aUUmSFgiM5pmyWMw5yTM",
+   "generation_id": "SgU6Q6GGQmtR0oAPDQnr"
+  },
+  "amb_shelter": {
+   "session": "bgm2RNrhRfeda9OTkQeO",
+   "generation_id": "KS93gNHnWlsEHDvIgXOS"
+  },
+  "amb_cellar": {
+   "session": "0tHpM0mT2nN8naRm9h5n",
+   "generation_id": "wyyY81uL8DhdCZGssW6a"
+  },
+  "amb_galley": {
+   "session": "60A7PjgXOwIIZeRBC7fM",
+   "generation_id": "Re0SygfUzAMv5QD0RX6a"
+  },
+  "amb_jetty": {
+   "session": "yuwaGAiYxhirSrYGBAOW",
+   "generation_id": "q2DHiArwJqIuMhMclmgw"
+  },
+  "amb_bank": {
+   "session": "5tISBgeP2G25GVsL2ogu",
+   "generation_id": "67tlehi1CqQ0UZLtVfd6"
+  }
+ },
+ "footsteps": {
+  "step_snow3": {
+   "session": "DCWqlwJqVd6diqBLPv11",
+   "generation_id": "0digikQ3fFmU4UD7p8OS"
+  },
+  "step_snow4": {
+   "session": "j8EMukRbesiQcbw5H6rM",
+   "generation_id": "zTgTYEYU7EEfZkrNnOSc"
+  },
+  "step_wood3": {
+   "session": "uAjiyLLCxA2nB5f6ZYFQ",
+   "generation_id": "1lKQTRcENNbv330kdhSx"
+  },
+  "step_wood4": {
+   "session": "xvPiwZgugrgpLZPyrqLM",
+   "generation_id": "WOCSXjpEKcgWlClSzcZ4"
+  },
+  "step_concrete3": {
+   "session": "dT2jnw0foi7xLkMXwtNw",
+   "generation_id": "OUszDQd9FSl5H0MBfXmz"
+  },
+  "step_concrete4": {
+   "session": "GXOG5L0xIXFdx9BtnYiv",
+   "generation_id": "sZRDi0xW5Y1Wza6Uoikp"
+  },
+  "step_planks1": {
+   "session": "FskYChXO1xUmj7DxCN99",
+   "generation_id": "bnaTeSI223uRQ87k5siL"
+  },
+  "step_planks2": {
+   "session": "2qaxpa0JTvJbkDDhsIE1",
+   "generation_id": "82AMPAJLmznqjTkkqBMd"
+  },
+  "step_planks3": {
+   "session": "Vlk9obDvuSERRQ5Aw76j",
+   "generation_id": "Fh9RVh75SJFidK2bRHqR"
+  },
+  "step_planks4": {
+   "session": "FCnISvz3MMhG4WpnDIve",
+   "generation_id": "YTaH6Xoqw9kAI02BGyVl"
+  }
+ }
+}

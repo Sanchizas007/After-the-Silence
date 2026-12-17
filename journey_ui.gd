@@ -13,6 +13,8 @@ var _list: VBoxContainer
 var _scroll: ScrollContainer
 var _choices: HBoxContainer
 var _portrait: TextureRect
+# Reads the night captions aloud; set by the scene that owns this UI.
+var voice: Node
 var _fade: ColorRect
 var _title: Label
 var _progress: Label
@@ -281,7 +283,9 @@ func _sleep_scene(night: int) -> void:
 	still.add_child(subtitle)
 	var fade := create_tween()
 	fade.tween_property(still, "modulate:a", 1.0, 0.65)
-	fade.tween_interval(3.7)
+	# The still stays up until the spoken caption ends, plus a breath.
+	var spoken: float = voice.say(caption) if voice else 0.0
+	fade.tween_interval(maxf(3.7, spoken + 0.15))
 	var mornings := ["", "День 2   ·   Трамвайные пути", "День 3   ·   На рассвете", "День 4   ·   У окна", "Конец главы I   ·   Люк", "День 6   ·   До рассвета"]
 	fade.tween_callback(func(): _title.text = mornings[night])
 	fade.tween_property(still, "modulate:a", 0.0, 0.85)

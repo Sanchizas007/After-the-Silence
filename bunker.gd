@@ -11,6 +11,14 @@ const JourneyUI = preload("res://journey_ui.gd")
 const Art = preload("res://bunker_art.gd")
 const Person = preload("res://person.gd")
 const TouchControls = preload("res://touch_controls.gd")
+const VoicePlayer = preload("res://voice_player.gd")
+# Each ambience bed is levelled to the same loudness. The numbers the scenes set
+# were written for a wind loop about 4 dB louder; indoor beds (stove, boiler,
+# drips) are raised further, because the old values meant wind heard through walls.
+const BED_TRIM := {
+	"bunker": 8.0, "wind": 4.4, "court": 4.4, "shop": 10.0, "tracks": 4.4, "district": 4.4, "flat": 12.0, "convoy": 4.4,
+	"motel": 18.0, "landing": 4.4, "shelter": 18.0, "cellar": 16.0, "galley": 17.0, "jetty": 4.4, "bank": 4.4,
+}
 const TARGET_DISTANCE := 112.0
 const WALK_SPEED := 1.46
 const IRYNA_WALK_SPEED := 1.32
@@ -53,6 +61,8 @@ var _trail: Array[Vector2] = []
 var _wind := AudioStreamPlayer.new()
 var _knock := AudioStreamPlayer.new()
 var _foley := AudioStreamPlayer.new()
+var _voice := VoicePlayer.new()
+var _bed := ""
 var _hatch_body: StaticBody2D
 var _touch: TouchControls
 var _touch_mode := false
@@ -100,11 +110,14 @@ func _ready() -> void:
 	_journey.choice_selected.connect(_choose)
 	_camera.position = Vector2(640, 360)
 	add_child(_camera)
-	_wind.stream = preload("res://sound/wind.wav")
 	_knock.volume_db = -10
+	add_child(_voice)
+	_journey.voice = _voice
+	_wind.bus = VoicePlayer.AMBIENCE
 	add_child(_wind)
 	add_child(_knock)
 	add_child(_foley)
+	_set_ambience("bunker", -26)
 	_update_prompt()
 
 
@@ -459,8 +472,7 @@ func _interact() -> void:
 func _open_hatch() -> void:
 	hatch_open = true
 	art.hatch_open = true
-	_wind.volume_db = -26
-	_wind.play()
+	_set_ambience("wind", -26)
 	_hatch_body.queue_free()
 	_objective.text = "Поднимитесь на поверхность"
 	if trip.day == 2:
@@ -504,6 +516,11 @@ func _refresh_dialogue() -> void:
 			_line.text = _line.text.trim_prefix(name_tag + ": ")
 			break
 	_speaker.visible = not _speaker.text.is_empty()
+	# Voice-over only in the illustrated scenes; walking and talking stay text.
+	if _journey._portrait.visible:
+		_voice.say(_lines[_line_index])
+	else:
+		_voice.stop()
 	_continue.text = "Закрыть" if _line_index == _lines.size() - 1 else "Далее"
 	_journey.set_choices(_options if _line_index == _lines.size() - 1 else {})
 	_continue.visible = not _journey.choosing()
@@ -537,7 +554,7 @@ func _sleep() -> void:
 	_passing = true
 	_touch.hide()
 	_prompt_panel.hide()
-	_wind.volume_db = -37
+	_set_wind(-37)
 	var titles := ["", "Бункер   ·   Ночь", "Диспетчерская   ·   Ночь", "Восьмой подъезд   ·   Ночь", "Номер шесть   ·   Ночь", "У реки   ·   Ночь"]
 	var packs := ["", "night", "tracks", "flat", "motel", "shelter"]
 	_journey.transition(titles[trip.day], _wake_up, _morning_dialogue, _levels.ensure.bind(packs[trip.day], _journey), trip.day)
@@ -545,11 +562,12 @@ func _sleep() -> void:
 
 func _close_dialogue() -> void:
 	if trip.place == Trip.Place.TRACKS:
-		_wind.volume_db = -8 if trip.blizzard() else -15
+		_set_wind(-8 if trip.blizzard() else -15)
 	_dialogue.hide()
 	_touch.visible = _touch_mode
 	_journey.set_choices({})
 	_journey.set_portrait(false)
+	_voice.stop()
 	_journey.journal_button.disabled = false
 
 
@@ -676,9 +694,9 @@ func _trip_action(id: StringName) -> void:
 		if id == &"reply" or id == &"silent" or (trip.notes.has(&"pantry") and not trip.notes.has(&"answer")):
 			_play_sound("radiator", -8 if id == &"reply" else -15)
 	if trip.place == Trip.Place.TRACKS:
-		_wind.volume_db = -8 if trip.blizzard() else -15
+		_set_wind(-8 if trip.blizzard() else -15)
 		if id == &"booth":
-			_wind.volume_db = -28
+			_set_wind(-28)
 	if result.has("sound"):
 		_play_sound(result.sound, -10)
 	if result.has("travel"):
@@ -692,6 +710,28 @@ func _trip_action(id: StringName) -> void:
 			autosave.emit()
 			break
 	_update_prompt()
+
+
+# The bed playing now: wind through the open hatch, the bunker's hum, or the
+# ambience of the place. Volumes passed in use the old wind scale; see BED_TRIM.
+func _set_ambience(key: String, volume_db: float) -> void:
+	if key != _bed:
+		_bed = key
+		var path := "res://sound/%s.wav" % ("wind" if key == "wind" else "amb_" + key)
+		_wind.stream = load(path) if ResourceLoader.exists(path) else null
+	_set_wind(volume_db)
+	if _wind.stream and not _wind.playing:
+		_wind.play()
+
+
+func _set_wind(volume_db: float) -> void:
+	_wind.volume_db = volume_db + BED_TRIM.get(_bed, 0.0)
+
+
+func _bed_for(place: Trip.Place) -> String:
+	if place == Trip.Place.BUNKER:
+		return "wind" if hatch_open else "bunker"
+	return Trip.PACK_KEYS[place]
 
 
 func _play_sound(sound: String, volume: float) -> void:
@@ -803,7 +843,7 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 		maxim.place(Vector2(638,317), Vector2.DOWN)
 		iryna.place(Vector2(788,347), Vector2.LEFT)
 		_grade_characters()
-		_wind.volume_db = -26
+		_set_ambience(_bed_for(destination), -26)
 	else:
 		_street = Node2D.new()
 		_street.y_sort_enabled = true
@@ -816,7 +856,7 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 		if destination >= Trip.Place.LANDING:
 			var room: Dictionary = Trip.Crossing.ROOMS[Trip.PACK_KEYS[destination]]
 			framing = room.zoom
-			_wind.volume_db = room.wind
+			_set_ambience(Trip.PACK_KEYS[destination], room.wind)
 			start = room.start
 			face = room.face
 			if destination == Trip.Place.CELLAR and via == &"back_down":
@@ -824,27 +864,27 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 				face = Vector2.LEFT
 		elif destination == Trip.Place.CONVOY:
 			framing = 0.951
-			_wind.volume_db = -14
+			_set_ambience(Trip.PACK_KEYS[destination], -14)
 			start = Vector2(253,601)
 			face = Vector2.RIGHT
 		elif destination == Trip.Place.MOTEL:
 			framing = 0.834
-			_wind.volume_db = -28
+			_set_ambience(Trip.PACK_KEYS[destination], -28)
 			start = Vector2(449,719)
 		elif destination == Trip.Place.DISTRICT:
 			framing = 0.93
-			_wind.volume_db = -15
+			_set_ambience(Trip.PACK_KEYS[destination], -15)
 			start = Vector2(309,611)
 			if not restoring:
 				_play_sound("hinge", -18)
 		elif destination == Trip.Place.FLAT:
 			framing = 0.882
-			_wind.volume_db = -28
+			_set_ambience(Trip.PACK_KEYS[destination], -28)
 			start = Vector2(1384,425)
 			face = Vector2.LEFT
 		elif destination == Trip.Place.COURT:
 			framing = 1.03
-			_wind.volume_db = -13
+			_set_ambience(Trip.PACK_KEYS[destination], -13)
 			if via == &"return":
 				start = Vector2(1540, 475)
 				face = Vector2.DOWN
@@ -857,12 +897,12 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 				trip.notes[&"first"] = "Первый раз на улице за год. На крыльце аптеки горит фонарь. Вернуться надо до сумерек."
 		elif destination == Trip.Place.TRACKS:
 			framing = 1.013
-			_wind.volume_db = -15
+			_set_ambience(Trip.PACK_KEYS[destination], -15)
 			start = Vector2(300,709)
 			face = Vector2.LEFT
 		else:
 			framing = 0.947
-			_wind.volume_db = -22
+			_set_ambience(Trip.PACK_KEYS[destination], -22)
 			start = Vector2(1410 if via == &"side" else 808, 698)
 		_camera.zoom = Vector2.ONE * (framing / trip.scale_factor())
 		var origin := start * trip.scale_factor()
@@ -928,7 +968,7 @@ func _wake_up() -> void:
 	if trip.day == 4:
 		trip.day = 5
 		trip.notes[&"fifth"] = "Пятая заря. Вернули ключ. Последнее утро в гостинице, за окном дорога к переправе."
-		_wind.volume_db = -26
+		_set_wind(-26)
 		maxim.place(Vector2(840,588) * trip.scale_factor(), Vector2.LEFT)
 		iryna.place(Vector2(969,579) * trip.scale_factor(), Vector2.LEFT)
 		_trail.assign([maxim.position])
@@ -938,7 +978,7 @@ func _wake_up() -> void:
 	if trip.day == 3:
 		trip.day = 4
 		trip.notes[&"fourth"] = "День 4. В первый раз за год мы спали в обычной квартире. Дальше пойдём к окружной."
-		_wind.volume_db = -25
+		_set_wind(-25)
 		maxim.place(Vector2(1238,705) * trip.scale_factor(), Vector2.LEFT)
 		iryna.place(Vector2(1110,699) * trip.scale_factor(), Vector2.LEFT)
 		_trail.assign([maxim.position])
@@ -948,7 +988,7 @@ func _wake_up() -> void:
 	if trip.day == 2:
 		trip.day = 3
 		trip.notes[&"dawn"] = "День 3. Первая ночь вне бункера. За поворотом путей видны жилые дома. Нужно искать еду."
-		_wind.volume_db = -15
+		_set_wind(-15)
 		_objective.text = trip.objective()
 		return
 	trip.day = 2
@@ -962,7 +1002,7 @@ func _position_morning() -> void:
 	if not is_instance_valid(_hatch_body):
 		_hatch_body = _add_wall(Art.HATCH, _shelter)
 	_iryna_waypoint = 0
-	_wind.stop()
+	_set_ambience("bunker", -26)
 	maxim.place(Vector2(1010,503), Vector2.LEFT)
 	iryna.place(IRYNA_START, Vector2.LEFT)
 	_grade_characters()
@@ -1001,7 +1041,7 @@ func snapshot() -> Dictionary:
 		"journal": _journey.journal.visible, "scroll": _journey._scroll.scroll_vertical,
 		"portrait": _journey._portrait.visible, "speaker": _scene_title, "line": _line_index,
 		"lines": _lines.duplicate() if _dialogue.visible else [], "options": _options.duplicate(),
-		"selected": _journey._selected, "wind": _wind.volume_db, "pending": _pending.duplicate(),
+		"selected": _journey._selected, "wind": _wind.volume_db - BED_TRIM.get(_bed, 0.0), "pending": _pending.duplicate(),
 		"route": _route.duplicate(), "target": _destination,
 		"weather": _trip_art.weather() if trip.place != Trip.Place.BUNKER else {}
 	}
@@ -1081,11 +1121,10 @@ func _resume(data: Dictionary) -> void:
 	reached_surface = data.surface
 	# Recompute the way out for saves at the v15 tram and the v16 apartment.
 	_objective.text = trip.objective() if trip.day >= 3 else data.objective
-	_wind.volume_db = data.wind
+	_set_ambience(_bed_for(data.place), data.wind)
 	if trip.place == Trip.Place.BUNKER:
 		_grade_characters()
 	else:
-		_wind.play()
 		_trip_art.update_actor(maxim,0)
 		_trip_art.update_actor(iryna,1)
 		_track_camera()

@@ -50,6 +50,8 @@ var _last_half := [-1, -1]
 var _wind_layer: Node2D
 var _glow := GradientTexture2D.new()
 var _steps: Array[AudioStreamPlayer] = []
+var _takes: Array[AudioStream] = []
+var _strikes := 0
 
 
 func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
@@ -148,10 +150,19 @@ func build(room: Node2D, trip: Trip, add_wall: Callable) -> void:
 	_wind_layer.z_index = 4
 	_wind_layer.draw.connect(_draw_weather)
 	room.add_child(_wind_layer)
+	# Every surface has a few recorded footfalls that take turns, so the steps
+	# do not repeat one sample.
+	var surface := "snow" if outside else ("wood" if flat or motel or trip.place == Trip.Place.SHELTER else "concrete")
+	if trip.place == Trip.Place.JETTY:
+		surface = "planks"
+	for number in range(1, 9):
+		var path := "res://sound/%s_%d.wav" % [surface, number]
+		if not ResourceLoader.exists(path):
+			break
+		_takes.append(load(path))
 	for i in 2:
 		var step := AudioStreamPlayer.new()
-		var step_name := "snow" if outside else ("parquet" if flat or motel or crossing else "step")
-		step.stream = load("res://sound/" + step_name + ".wav")
+		step.stream = _takes[0]
 		step.volume_db = (-14 if outside else -17) - i * 5
 		add_child(step)
 		_steps.append(step)
@@ -228,6 +239,8 @@ func update_actor(actor: Person, index: int) -> void:
 		return
 	_last_half[index] = side
 	_steps[index].pitch_scale = 0.95 + 0.08 * side + index * 0.11
+	_steps[index].stream = _takes[_strikes % _takes.size()]
+	_strikes += 1
 	_steps[index].play()
 	if outside:
 		var contact: Vector3 = Person.BootContacts.SOLES[2 * (actor.walk_frame + index * 65) + side]

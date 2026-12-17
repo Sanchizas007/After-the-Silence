@@ -8,6 +8,7 @@ var prefix := "user://locale-test-%s-" % Time.get_ticks_usec()
 
 
 func _initialize() -> void:
+	preload("res://voice_player.gd").enabled = false
 	_run.call_deferred()
 
 
@@ -79,7 +80,7 @@ func _run() -> void:
 		game = app.game
 		await _frames()
 		_check(game._journey._selected == 1 and game._speaker.tr(game._speaker.text) == "Maxim", "Resume in English")
-		_check(game._line.tr(game._line.text).begins_with("We could put down"), "Restored Russian dialogue")
+		_check(game._line.tr(game._line.text).begins_with("We could write down"), "Restored Russian dialogue")
 		game._journey.confirm()
 		_check(game.trip.notes.has(&"register") and not game.trip.notes.has(&"route_public"), "Answer still maps to its original ID")
 		game._close_dialogue()

@@ -11,6 +11,7 @@ var app: Main
 
 
 func _initialize() -> void:
+	preload("res://voice_player.gd").enabled = false
 	_run.call_deferred()
 
 

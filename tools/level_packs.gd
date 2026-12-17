@@ -11,7 +11,7 @@ func _initialize() -> void:
 		var pack := PCKPacker.new()
 		if pack.pck_start(output) != OK:
 			return _fail(output)
-		for resource: String in Levels.PACKS[key]:
+		for resource: String in Levels.files(key):
 			var config := ConfigFile.new()
 			var path := "res://" + resource + ".import"
 			if config.load(path) != OK:

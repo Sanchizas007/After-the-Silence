@@ -1,24 +1,38 @@
 extends Node
 
+const Voices = preload("res://voice_index.gd")
+
 # Every location can be the first one mounted after a cold start from a save.
-# The shared snow and parquet footsteps ship with the player.
+# The footsteps, the wind and the bunker's own hum ship with the player; the
+# ambience bed of each place travels with its pack, and so does the voice-over
+# of the scenes that happen there (see files()).
 const PACKS := {
-	"court": ["art/courtyard.png"],
-	"shop": ["art/pharmacy.png", "art/nina.png", "sound/step.wav", "sound/knock.wav"],
+	"court": ["art/courtyard.png", "sound/amb_court.wav"],
+	"shop": ["art/pharmacy.png", "art/nina.png", "sound/knock.wav", "sound/amb_shop.wav"],
 	"night": ["art/night.png"],
-	"tracks": ["art/tracks.png", "art/booth.png", "art/night_tracks.png"],
-	"district": ["art/district.png", "art/strangers.png", "sound/hinge.wav"],
-	"flat": ["art/flat.png", "art/third_night.png", "sound/radiator.wav"],
-	"convoy": ["art/convoy.png", "art/manifest.png"],
-	"motel": ["art/motel.png", "art/keeper.png", "art/innkeeper.png", "art/night_motel.png"],
-	"landing": ["art/landing.png"],
-	"shelter": ["art/shelter.png", "art/night_shelter.png"],
-	"cellar": ["art/cellar.png", "art/handover.png", "sound/signal.wav"],
-	"galley": ["art/galley.png", "art/scarf.png", "sound/latch.wav"],
-	"jetty": ["art/jetty.png", "art/ferry.png", "art/boathouse.png", "sound/winch.wav"],
-	"bank": ["art/bank.png", "sound/bell.wav"],
+	"tracks": ["art/tracks.png", "art/booth.png", "art/night_tracks.png", "sound/amb_tracks.wav"],
+	"district": ["art/district.png", "art/strangers.png", "sound/hinge.wav", "sound/amb_district.wav"],
+	"flat": ["art/flat.png", "art/third_night.png", "sound/radiator.wav", "sound/amb_flat.wav"],
+	"convoy": ["art/convoy.png", "art/manifest.png", "sound/amb_convoy.wav"],
+	"motel": ["art/motel.png", "art/keeper.png", "art/innkeeper.png", "art/night_motel.png", "sound/amb_motel.wav"],
+	"landing": ["art/landing.png", "sound/amb_landing.wav"],
+	"shelter": ["art/shelter.png", "art/night_shelter.png", "sound/amb_shelter.wav"],
+	"cellar": ["art/cellar.png", "art/handover.png", "sound/signal.wav", "sound/amb_cellar.wav"],
+	"galley": ["art/galley.png", "art/scarf.png", "sound/latch.wav", "sound/amb_galley.wav"],
+	"jetty": ["art/jetty.png", "art/ferry.png", "art/boathouse.png", "sound/winch.wav", "sound/amb_jetty.wav"],
+	"bank": ["art/bank.png", "sound/bell.wav", "sound/amb_bank.wav"],
 }
 var _mounted := {}
+
+
+# Everything a pack carries: its art and sounds, then the Russian and English
+# recording of each line voiced there.
+static func files(key: String) -> Array:
+	var list: Array = PACKS[key].duplicate()
+	for line: String in Voices.BY_PACK.get(key, []):
+		for language in ["ru", "en"]:
+			list.append("voice/%s/%s.mp3" % [language, line])
+	return list
 
 
 func ensure(key: String, overlay: CanvasLayer) -> void:
