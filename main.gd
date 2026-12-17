@@ -3,6 +3,7 @@ extends Node
 const Session = preload("res://bunker.gd")
 const GAME = preload("res://bunker.tscn")
 const Saves = preload("res://checkpoint.gd")
+const Intro = preload("res://intro.gd")
 const Palette = preload("res://ui_theme.gd")
 const SERIF := preload("res://art/LiberationSerif-Regular.ttf")
 const TITLE := preload("res://art/title.png")
@@ -25,6 +26,8 @@ var _snow := Node2D.new()
 var _large := false
 var preferences_path := "user://reading.cfg"
 var _loaded := {}
+# The film that opens a new game, while it is on screen.
+var _intro: Node
 
 
 func _ready() -> void:
@@ -105,6 +108,8 @@ func _draw_snow() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _intro:
+		return
 	if _panel.visible and (event.is_action_pressed("ui_down") or event.is_action_pressed("ui_up")):
 		if not get_viewport().gui_get_focus_owner():
 			for node in _rows.get_children():
@@ -236,14 +241,28 @@ func _select_crossing() -> void:
 
 func _new_game() -> void:
 	if saves.latest().is_empty():
-		_start({})
+		_begin()
 		return
 	_heading("confirm","Начать заново?")
 	_text("В начале новой истории обновится автосохранение.",23,PAPER)
 	_text("Три ручных слота останутся на месте.",23,DIM)
 	_space(12)
-	_button("Начать новую игру", _start.bind({}), false, true)
+	_button("Начать новую игру", _begin, false, true)
 	_button("Назад", _home)
+
+
+# A new story opens with the film about the war, which the player may skip.
+func _begin() -> void:
+	_panel.hide()
+	_menu.hide()
+	_intro = Intro.new()
+	_intro.finished.connect(_after_intro, CONNECT_ONE_SHOT)
+	add_child(_intro)
+
+
+func _after_intro() -> void:
+	_intro = null
+	_start({})
 
 
 func _leave() -> void:

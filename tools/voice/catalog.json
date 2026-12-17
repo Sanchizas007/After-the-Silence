@@ -911,5 +911,104 @@
   "ru": "Ирина задремала у него на плече. Внизу дважды стукнули по трубе.",
   "en": "Iryna dozed on his shoulder. Two knocks sounded on the pipe downstairs.",
   "en_shown": "Iryna dozed on his shoulder. Two knocks sounded on the pipe downstairs."
+ },
+ {
+  "key": "02625160ce54",
+  "pack": "intro",
+  "scene": "intro.gd:intro_hospital",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Харьков, осень 2029-го. Ирина работала диспетчером в больнице, а Максим каждый вечер ждал её у входа.",
+  "ru": "Харьков, осень 2029-го. Ирина работала диспетчером в больнице, а Максим каждый вечер ждал её у входа.",
+  "en": "Kharkiv, autumn 2029. Iryna worked as a hospital dispatcher, and every evening Maxim waited for her at the entrance.",
+  "en_shown": "Kharkiv, autumn 2029. Iryna worked as a hospital dispatcher, and every evening Maxim waited for her at the entrance."
+ },
+ {
+  "key": "047294a6e147",
+  "pack": "intro",
+  "scene": "intro.gd:intro_kitchen",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Война шла уже не первый год. Россия держала левый берег Днепра, взяла Беларусь под военный контроль и вошла в Прибалтику. НАТО остановило её на новой линии.",
+  "ru": "Война шла уже не первый год. Россия держала левый берег Днепра, взяла Беларусь под военный контроль и вошла в Прибалтику. НАТО остановило её на новой линии.",
+  "en": "The war had been going on for years. Russia held the left bank of the Dnipro, had taken Belarus under military control and had entered the Baltic states. NATO stopped it on a new line.",
+  "en_shown": "The war had been going on for years. Russia held the left bank of the Dnipro, had taken Belarus under military control and had entered the Baltic states. NATO stopped it on a new line."
+ },
+ {
+  "key": "e775dc730d58",
+  "pack": "intro",
+  "scene": "intro.gd:intro_substation",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "В российском тылу действовало подполье. Его радикальное крыло решило ударить по энергетике, и целые регионы остались без электричества.",
+  "ru": "В российском тылу действовало подполье. Его радикальное крыло решило ударить по энергетике, и целые регионы остались без электричества.",
+  "en": "Behind Russian lines an underground movement was active. Its radical wing decided to strike the power grid, and whole regions were left without electricity.",
+  "en_shown": "Behind Russian lines an underground movement was active. Its radical wing decided to strike the power grid, and whole regions were left without electricity."
+ },
+ {
+  "key": "102c5f08eada",
+  "pack": "intro",
+  "scene": "intro.gd:intro_evacuation",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "На трёх атомных станциях начались аварии. Первую удалось остановить. На второй был выброс, и людей вывозили. На третьей авария стала тяжёлой, и зона эвакуации росла.",
+  "ru": "На трёх атомных станциях начались аварии. Первую удалось остановить. На второй был выброс, и людей вывозили. На третьей авария стала тяжёлой, и зона эвакуации росла.",
+  "en": "Accidents began at three nuclear plants. The first was brought under control. At the second there was a release, and people were evacuated. At the third the accident became severe, and the evacuation zone kept growing.",
+  "en_shown": "Accidents began at three nuclear plants. The first was brought under control. At the second there was a release, and people were evacuated. At the third the accident became severe, and the evacuation zone kept growing."
+ },
+ {
+  "key": "0191c396e6b7",
+  "pack": "intro",
+  "scene": "intro.gd:intro_bulletins",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "На четвёртое утро дежурный доложил о двух независимых подтверждениях возможного удара. Но оба сообщения восходили к одному предварительному наблюдению.",
+  "ru": "На четвёртое утро дежурный доложил о двух независимых подтверждениях возможного удара. Но оба сообщения восходили к одному предварительному наблюдению.",
+  "en": "On the fourth morning the duty officer reported two independent confirmations of a possible strike. But both reports traced back to a single preliminary observation.",
+  "en_shown": "On the fourth morning the duty officer reported two independent confirmations of a possible strike. But both reports traced back to a single preliminary observation."
+ },
+ {
+  "key": "e8096b682393",
+  "pack": "intro",
+  "scene": "intro.gd:intro_command",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Командование приняло очередной обрыв связи за начало атаки и отдало приказ. Ошибку нашли, когда ракеты уже были в воздухе.",
+  "ru": "Командование приняло очередной обрыв связи за начало атаки и отдало приказ. Ошибку нашли, когда ракеты уже были в воздухе.",
+  "en": "Command took one more loss of communication for the start of an attack and gave the order. The mistake was found when the missiles were already in the air.",
+  "en_shown": "Command took one more loss of communication for the start of an attack and gave the order. The mistake was found when the missiles were already in the air."
+ },
+ {
+  "key": "2bca8fd3c9b2",
+  "pack": "intro",
+  "scene": "intro.gd:intro_hatch",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Ответный удар остановить было нельзя. Максим давно подготовил убежище, и они с Ириной успели спуститься.",
+  "ru": "Ответный удар остановить было нельзя. Максим давно подготовил убежище, и они с Ириной успели спуститься.",
+  "en": "The retaliation could not be stopped. Maxim had prepared a shelter long before, and he and Iryna made it underground in time.",
+  "en_shown": "The retaliation could not be stopped. Maxim had prepared a shelter long before, and he and Iryna made it underground in time."
+ },
+ {
+  "key": "014f34a979b2",
+  "pack": "intro",
+  "scene": "intro.gd:intro_street",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Погасла электросеть, замолчала вся электроника. Остались дневной свет, огонь и бумага.",
+  "ru": "Погасла электросеть, замолчала вся электроника. Остались дневной свет, огонь и бумага.",
+  "en": "The power grid died and all electronics fell silent. What was left was daylight, fire and paper.",
+  "en_shown": "The power grid died and all electronics fell silent. What was left was daylight, fire and paper."
+ },
+ {
+  "key": "7d221d2e8b98",
+  "pack": "intro",
+  "scene": "intro.gd:intro_wall",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Они прожили под землёй около года. Отметки на стене стали календарём. К зиме 2030-го запасы почти кончились. Пора было выходить.",
+  "ru": "Они прожили под землёй около года. Отметки на стене стали календарём. К зиме 2030-го запасы почти кончились. Пора было выходить.",
+  "en": "They spent about a year underground. The marks on the wall became their calendar. By the winter of 2030 the supplies were nearly gone. It was time to go out.",
+  "en_shown": "They spent about a year underground. The marks on the wall became their calendar. By the winter of 2030 the supplies were nearly gone. It was time to go out."
  }
 ]

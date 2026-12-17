@@ -2,7 +2,8 @@
 """Build the list of cutscene lines that get a voice-over.
 
 Voice-over exists only in cutscenes: the full-screen illustrated dialogue
-scenes (`_say(..., true)`) and the captions of the five night stills.
+scenes (`_say(..., true)`), the captions of the five night stills and the
+narration of the opening film (intro.gd).
 Everything else stays text only.
 
 The game finds a recording by the SHA-1 of the Russian source line exactly as
@@ -199,6 +200,10 @@ def collect():
     captions = re.findall(r'caption (?::=|=) "((?:[^"\\]|\\.)*)"', sleep)
     for number, text in enumerate(captions, 1):
         items.append({"scene": f"journey_ui.gd:night:{number}", "pack": NIGHT_PACKS[number], "who": "", "full": text})
+    # The opening film: one narrated line per picture, in intro.gd's FRAMES.
+    film = (ROOT / "intro.gd").read_text(encoding="utf-8")
+    for number, (frame, text) in enumerate(re.findall(r'\["(intro_\w+)", "((?:[^"\\]|\\.)*)", \[', film), 1):
+        items.append({"scene": f"intro.gd:{frame}", "pack": "intro", "who": "", "full": text})
     return items
 
 

@@ -3547,3 +3547,36 @@ msgstr "Chapters I and II    /    The Hatch and The Crossing"
 
 msgid "Главы I и II · Люк и Переправа"
 msgstr "Chapters I and II · The Hatch and The Crossing"
+
+msgid "Харьков, осень 2029-го. Ирина работала диспетчером в больнице, а Максим каждый вечер ждал её у входа."
+msgstr "Kharkiv, autumn 2029. Iryna worked as a hospital dispatcher, and every evening Maxim waited for her at the entrance."
+
+msgid "Война шла уже не первый год. Россия держала левый берег Днепра, взяла Беларусь под военный контроль и вошла в Прибалтику. НАТО остановило её на новой линии."
+msgstr "The war had been going on for years. Russia held the left bank of the Dnipro, had taken Belarus under military control and had entered the Baltic states. NATO stopped it on a new line."
+
+msgid "В российском тылу действовало подполье. Его радикальное крыло решило ударить по энергетике, и целые регионы остались без электричества."
+msgstr "Behind Russian lines an underground movement was active. Its radical wing decided to strike the power grid, and whole regions were left without electricity."
+
+msgid "На трёх атомных станциях начались аварии. Первую удалось остановить. На второй был выброс, и людей вывозили. На третьей авария стала тяжёлой, и зона эвакуации росла."
+msgstr "Accidents began at three nuclear plants. The first was brought under control. At the second there was a release, and people were evacuated. At the third the accident became severe, and the evacuation zone kept growing."
+
+msgid "На четвёртое утро дежурный доложил о двух независимых подтверждениях возможного удара. Но оба сообщения восходили к одному предварительному наблюдению."
+msgstr "On the fourth morning the duty officer reported two independent confirmations of a possible strike. But both reports traced back to a single preliminary observation."
+
+msgid "Командование приняло очередной обрыв связи за начало атаки и отдало приказ. Ошибку нашли, когда ракеты уже были в воздухе."
+msgstr "Command took one more loss of communication for the start of an attack and gave the order. The mistake was found when the missiles were already in the air."
+
+msgid "Ответный удар остановить было нельзя. Максим давно подготовил убежище, и они с Ириной успели спуститься."
+msgstr "The retaliation could not be stopped. Maxim had prepared a shelter long before, and he and Iryna made it underground in time."
+
+msgid "Погасла электросеть, замолчала вся электроника. Остались дневной свет, огонь и бумага."
+msgstr "The power grid died and all electronics fell silent. What was left was daylight, fire and paper."
+
+msgid "Они прожили под землёй около года. Отметки на стене стали календарём. К зиме 2030-го запасы почти кончились. Пора было выходить."
+msgstr "They spent about a year underground. The marks on the wall became their calendar. By the winter of 2030 the supplies were nearly gone. It was time to go out."
+
+msgid "Пропустить"
+msgstr "Skip"
+
+msgid "Не удалось загрузить вступление. Проверьте соединение."
+msgstr "Couldn’t load the intro. Check your connection."

@@ -5,10 +5,13 @@ macOS only (it decodes MP3 with `afconvert`); needs NumPy.
 
     python3 tools/audio_build.py ambience RAW_DIR   # sound/amb_*.wav and sound/wind.wav
     python3 tools/audio_build.py steps RAW_DIR      # sound/{snow,wood,concrete,planks}_N.wav
+    python3 tools/audio_build.py intro RAW_DIR      # sound/intro_*.wav for the opening film
     python3 tools/audio_build.py voice              # voice_index.gd from voice/ + catalog.json
 
 RAW_DIR holds the downloaded MP3s named amb_<place>.mp3, trial_wind.mp3 and
 <surface>_<n>.mp3 (see tools/voice/audio_manifest.json for where each came from).
+For `intro`, RAW_DIR holds intro_blast.mp3, intro_alarm.mp3, intro_flash.mp3 and
+intro_drone.mp3.
 Voice files go straight into voice/<lang>/<key>.mp3; this tool never touches
 them, it only measures their loudness so the game can level them at runtime.
 """
@@ -135,6 +138,25 @@ def steps(raw):
             print("%s_%d  from %s  starts %.3fs  peak %.2f  rms %.3f" % (surface, number, take, start / RATE, np.abs(clip).max(), rms(clip)))
 
 
+def intro(raw):
+    """One-shot effects of the opening film, and the drone bed it plays under the narration."""
+    for name in ["intro_blast", "intro_alarm", "intro_flash"]:
+        x = decode(raw / (name + ".mp3"))
+        x = x - x.mean()
+        y = soft_limit(x * 0.8 / np.abs(x).max(), 0.6, 0.92)
+        # A tail that stops dead would click in the middle of the film.
+        fade = int(0.25 * RATE)
+        y[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2
+        save(name, y)
+        print("%-12s %5.1fs  peak %.2f  rms %.3f" % (name, len(y) / RATE, np.abs(y).max(), rms(y)))
+    x = decode(raw / "intro_drone.mp3")
+    x = x - x.mean()
+    y = make_loop(x, 2.0)
+    y = soft_limit(y * 0.10 / rms(y))
+    save("intro_drone", y)
+    print("intro_drone  %5.1fs loop  rms %.3f  peak %.2f" % (len(y) / RATE, rms(y), np.abs(y).max()))
+
+
 def speech_level(x):
     """RMS over the frames that actually carry speech, ignoring pauses."""
     frame = int(0.05 * RATE)
@@ -180,6 +202,8 @@ if __name__ == "__main__":
         ambience(Path(sys.argv[2]))
     elif len(sys.argv) >= 3 and sys.argv[1] == "steps":
         steps(Path(sys.argv[2]))
+    elif len(sys.argv) >= 3 and sys.argv[1] == "intro":
+        intro(Path(sys.argv[2]))
     elif len(sys.argv) == 2 and sys.argv[1] == "voice":
         voice()
     else:

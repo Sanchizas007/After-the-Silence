@@ -78,7 +78,7 @@ python3 -m http.server 3000 -d build/web
 
 Откройте `http://localhost:3000`. Выходной каталог можно разместить на статическом хостинге. Для запуска нужны WebGL 2 и WebAssembly. Сжатый `engine.bin` позволяет размещать движок на хостингах с ограничением на размер файла. В полной сборке есть и обычный `index.wasm` для окружений без `DecompressionStream`.
 
-Публикуйте каталог `build/web` целиком. Меню, бункер, общие звуки, ветер и шаги находятся в `index.pck`. Когда игрок переходит в другую локацию, `level_stream.gd` запрашивает только нужный пакет. Во двор ведёт `court.pck`, в аптеку — `shop.pck`, к сцене сна — `night.pck`, на остановку — `tracks.pck`, в жилой квартал — `district.pck`, в квартиру — `flat.pck`, к колонне — `convoy.pck`, в гостиницу — `motel.pck`. Шесть пакетов второй главы по порядку — `landing.pck`, `shelter.pck`, `cellar.pck`, `galley.pck`, `jetty.pck` и `bank.pck`. Браузер повторно использует файлы с подходящей контрольной суммой SHA-256. При сбое можно повторить загрузку на том же переходе. Фон места (`sound/amb_<место>.wav`) и озвучка сцен этой локации едут в её же пакете: `LevelStream.files(ключ)` добавляет к `PACKS` записи `voice/ru|en/*.mp3` из `voice_index.gd`. Для нового уровня добавьте его ресурсы в `PACKS` и исключите из начального экспорта в `export_presets.cfg`. Для таких ресурсов используйте `load` после подключения пакета. Сборка сама запускает проверку очередности в `tests/packs_smoke.gd`.
+Публикуйте каталог `build/web` целиком. Меню, бункер, общие звуки, ветер и шаги находятся в `index.pck`. Когда игрок переходит в другую локацию, `level_stream.gd` запрашивает только нужный пакет. Во двор ведёт `court.pck`, в аптеку — `shop.pck`, к сцене сна — `night.pck`, на остановку — `tracks.pck`, в жилой квартал — `district.pck`, в квартиру — `flat.pck`, к колонне — `convoy.pck`, в гостиницу — `motel.pck`. Шесть пакетов второй главы по порядку — `landing.pck`, `shelter.pck`, `cellar.pck`, `galley.pck`, `jetty.pck` и `bank.pck`. Вступление к новой игре — `intro.pck`. Браузер повторно использует файлы с подходящей контрольной суммой SHA-256. При сбое можно повторить загрузку на том же переходе. Фон места (`sound/amb_<место>.wav`) и озвучка сцен этой локации едут в её же пакете: `LevelStream.files(ключ)` добавляет к `PACKS` записи `voice/ru|en/*.mp3` из `voice_index.gd`. Для нового уровня добавьте его ресурсы в `PACKS` и исключите из начального экспорта в `export_presets.cfg`. Для таких ресурсов используйте `load` после подключения пакета. Сборка сама запускает проверку очередности в `tests/packs_smoke.gd`.
 
 Для работы над сценой откройте `project.godot` в Godot и запустите её клавишей F5. Сенсорную раскладку в редакторе можно включить параметром `godot --path . -- --touch-ui`.
 
@@ -103,6 +103,7 @@ godot --headless --path . --script tools/pack_walk.gd -- /tmp/after-the-silence-
 
 - `python3 -I tools/voice_catalog.py` собирает каталог реплик `tools/voice/catalog.json`, `--check` сообщает о строках без записи. После правки русской реплики её запись нужно сделать заново.
 - Сцена может менять картинку по ходу реплик: `_say(кто, строки, варианты, true, звук, ["кадр1", "кадр2", ...])` берёт по одному рисунку `art/<имя>.png` на строку, последний остаётся на экране. Кадры входят в пакет локации, снимок сохранения хранит список (`stills`). Пример: похищение Ирины в `crossing.gd`.
+- Вступление к новой игре (`intro.gd`): девять кадров `art/intro_*.png`, по одной закадровой реплике на кадр (`FRAMES`), звуки `sound/intro_*.wav` и пакет `intro.pck`. Показывается из `main.gd` (`_begin`) при «Новая игра» (после подтверждения, если сохранение есть), при «Продолжить» и загрузке не показывается. «Пропустить», Esc и Start закрывают его сразу. Реплики вступления попадают в каталог озвучки так же, как остальные (`voice_catalog.py` читает `FRAMES`), а звуки собирает `python3 tools/audio_build.py intro RAW_DIR`.
 - `python3 tools/audio_build.py voice` пересчитывает `voice_index.gd`: громкость каждой записи и список записей по пакетам.
 - `voice_player.gd` играет реплику на языке игры, перезапускает её при смене языка и приглушает фон на 9 дБ (`duck_db`). Шины для этого нельзя создавать из кода: в Web-сборке такая шина замыкает звуковой граф браузера в петлю, и пропадает весь звук. Звук выключается кнопкой «Звук» в меню (шина Master).
 - Фоны мест играют через `_set_ambience` в `bunker.gd`. `BED_TRIM` выравнивает уровни, которые сцены задавали для старого ветра.
@@ -120,6 +121,7 @@ godot --headless --path . --script tools/pack_walk.gd -- /tmp/after-the-silence-
 ```sh
 python3 tools/check_localization.py
 godot --headless --path . --fixed-fps 60 --script tests/voice_smoke.gd
+godot --headless --path . --fixed-fps 60 --script tests/intro_smoke.gd
 godot --headless --path . --fixed-fps 60 --script tests/scale_smoke.gd
 godot --headless --path . --fixed-fps 60 --script tests/scale_smoke.gd -- --touch-ui
 godot --headless --path . --fixed-fps 60 --script tests/localization_smoke.gd
