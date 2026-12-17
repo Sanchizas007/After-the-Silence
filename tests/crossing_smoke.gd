@@ -94,9 +94,26 @@ func _run() -> void:
 	_check(game.trip.day == 6 and game.iryna.visible and game.trip.notes.has(&"sent"), "Overnight restore")
 	await _lines()
 	await _visit(&"corridor")
+	_check(_painting() == "stairwell.png", "Stepping out of the shelter is shown, not just told")
 	await _pick(&"downstairs")
-	await _lines()
+	await _wait(3)
+	# The abduction is a film strip: the picture changes with the line, and a save
+	# in the middle of it comes back to the same picture.
+	var strip := ["stairwell.png","stairwell.png","stairs_men.png","stairs_men.png","seized.png","seized.png","sleeve.png","mug.png","mug.png"]
+	var seen: Array[String] = []
+	for i in strip.size():
+		seen.append(_painting())
+		if i == 4:
+			await _resume(2)
+			_check(game._line_index == 4 and _painting() == "seized.png", "Restore the grab mid-scene")
+		if i < strip.size() - 1:
+			game._interact()
+			await _wait(3)
+	_check(seen == strip, "Abduction pictures %s" % [seen])
+	_check(game._journey.choosing(), "Only one way out of the stairwell")
 	await _pick(&"taken")
+	await _wait(100)
+	_check(_painting() == "waking.png", "Waking up in the pump room is shown")
 	await _travel(Trip.Place.CELLAR)
 	if failures:
 		await _finish()
@@ -245,6 +262,11 @@ func _resume(slot: int) -> void:
 	app._start(app.saves.read(slot))
 	game = app.game
 	await _wait(5)
+
+
+func _painting() -> String:
+	var portrait: TextureRect = game._journey._portrait
+	return portrait.texture.resource_path.get_file() if portrait.visible and portrait.texture else ""
 
 
 func _lines() -> void:

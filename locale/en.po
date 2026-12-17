@@ -2858,6 +2858,9 @@ msgstr "Behind the door"
 msgid "Дверь открывается на лестницу. Снизу доносится женский голос. «Пожалуйста. Ей только смочить губы»."
 msgstr "The door opens onto stairs. A woman calls up. “Please. Just enough to wet her lips.”"
 
+msgid "Ирина берёт с печки кружку. Кипяток ещё парит. Максим придерживает дверь, пока она выходит на площадку."
+msgstr "Iryna takes a mug from the stove. The water is still steaming. Maxim holds the door while she steps out onto the landing."
+
 msgid "Спуститься вместе"
 msgstr "Go down together"
 
@@ -2879,8 +2882,23 @@ msgstr "One gets between them. The other grabs Iryna by the elbows. Maxim catche
 msgid "Макс, отпусти! Руку сломаешь!"
 msgstr "Max, let go! You’ll break my arm!"
 
-msgid "Он разжимает пальцы. Удар сбоку. По ступеням, всё тише, катится кружка."
-msgstr "His fingers open. A blow from the side. The mug clatters down the steps, quieter and quieter."
+msgid "Он разжимает пальцы."
+msgstr "His fingers open."
+
+msgid "Удар сбоку. По ступеням, всё тише, катится кружка."
+msgstr "A blow from the side. The mug clatters down the steps, quieter and quieter."
+
+msgid "Лестница уходит вниз, как колодец. Ирина идёт первой, прижимая кружку к груди, чтобы не расплескать."
+msgstr "The stairs drop away like a well shaft. Iryna goes first, holding the mug against her chest so it won’t spill."
+
+msgid "Это мы, с водой. Слышите? Куда нести?"
+msgstr "It’s us, with the water. Can you hear us? Where do we bring it?"
+
+msgid "Они идут молча и не спеша, как на смене."
+msgstr "They come on in silence, unhurried, like men going on shift."
+
+msgid "Ирина ещё раз зовёт его по имени. Голос уходит всё дальше. Потом тишина."
+msgstr "Iryna calls his name once more. Her voice fades farther and farther. Then silence."
 
 msgid "Прийти в себя"
 msgstr "Come to"

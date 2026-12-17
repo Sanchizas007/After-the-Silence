@@ -13,6 +13,7 @@ var _list: VBoxContainer
 var _scroll: ScrollContainer
 var _choices: HBoxContainer
 var _portrait: TextureRect
+var _portrait_fade: Tween
 # Reads the night captions aloud; set by the scene that owns this UI.
 var voice: Node
 var _fade: ColorRect
@@ -169,8 +170,20 @@ func open_journal(notes: Dictionary, objective: String) -> void:
 
 
 func set_portrait(on: bool, painting := "") -> void:
-	_portrait.texture = load("res://art/" + painting + ".png") if on else null
+	var texture: Texture2D = load("res://art/" + painting + ".png") if on else null
+	if texture == _portrait.texture and _portrait.visible == on:
+		return
+	var changed := on and _portrait.visible
+	_portrait.texture = texture
 	_portrait.visible = on
+	if _portrait_fade:
+		_portrait_fade.kill()
+	_portrait.modulate = Color.WHITE
+	if on:
+		# A new picture comes up out of the dark, so a change reads as a cut in the film.
+		_portrait.modulate = Color(0.0, 0.0, 0.0) if changed else Color(0.35, 0.35, 0.35)
+		_portrait_fade = create_tween()
+		_portrait_fade.tween_property(_portrait, "modulate", Color.WHITE, 0.45)
 
 
 func set_choices(options: Dictionary) -> void:

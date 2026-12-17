@@ -38,6 +38,8 @@ PACK_BY_FUNCTION = {
     ("day_three.gd", "_encounter"): "district",
     ("day_four.gd", "interact"): "convoy",
     ("day_four.gd", "_motel"): "motel",
+    ("crossing.gd", "arrive"): "cellar",
+    ("crossing.gd", "_shelter"): "shelter",
     ("crossing.gd", "_cellar"): "cellar",
     ("crossing.gd", "_galley"): "galley",
     ("crossing.gd", "_jetty"): "jetty",

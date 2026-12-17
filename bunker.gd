@@ -76,6 +76,8 @@ var _line: Label
 var _continue: Button
 var _target: StringName = &""
 var _lines: Array[String] = []
+# One painting per line of the current scene; the last one stays up.
+var _stills: Array[String] = []
 var _line_index := 0
 var _iryna_waypoint := 0
 
@@ -480,12 +482,13 @@ func _open_hatch() -> void:
 		create_tween().tween_property(_shelter, "modulate", Color("#555e70"), 0.8)
 
 
-func _show_lines(speaker: String, lines: Array, options := {}, portrait := false) -> void:
+func _show_lines(speaker: String, lines: Array, options := {}, portrait := false, stills := []) -> void:
 	_lines.assign(lines)
 	_options = options
+	_stills.assign(stills)
 	var paintings := {Trip.Place.SHOP: "nina", Trip.Place.TRACKS: "booth", Trip.Place.DISTRICT: "strangers", Trip.Place.CONVOY: "manifest", Trip.Place.MOTEL: "keeper",
 		Trip.Place.CELLAR: "handover", Trip.Place.GALLEY: "scarf", Trip.Place.JETTY: "ferry" if trip.notes.has(&"sailed") else "boathouse"}
-	_journey.set_portrait(portrait, paintings.get(trip.place, ""))
+	_journey.set_portrait(portrait, _stills[0] if not _stills.is_empty() else paintings.get(trip.place, ""))
 	_journey.journal_button.disabled = true
 	_line_index = 0
 	_scene_title = speaker
@@ -519,6 +522,8 @@ func _refresh_dialogue() -> void:
 	_speaker.visible = not _speaker.text.is_empty()
 	# Voice-over only in the illustrated scenes; walking and talking stay text.
 	if _journey._portrait.visible:
+		if not _stills.is_empty():
+			_journey.set_portrait(true, _stills[mini(_line_index, _stills.size() - 1)])
 		_voice.say(_lines[_line_index])
 	else:
 		_voice.stop()
@@ -568,6 +573,7 @@ func _close_dialogue() -> void:
 	_touch.visible = _touch_mode
 	_journey.set_choices({})
 	_journey.set_portrait(false)
+	_stills.clear()
 	_voice.stop()
 	_journey.journal_button.disabled = false
 
@@ -705,7 +711,7 @@ func _trip_action(id: StringName) -> void:
 		return
 	_objective.text = trip.objective()
 	if result.has("lines"):
-		_show_lines(result.who, result.lines, result.choices, result.portrait)
+		_show_lines(result.who, result.lines, result.choices, result.portrait, result.get("stills", []))
 	for key in milestones:
 		if trip.notes.has(key) and not reached.has(key):
 			autosave.emit()
@@ -932,7 +938,7 @@ func _finish_travel() -> void:
 		var welcome := Trip.Crossing.arrive(Trip.PACK_KEYS[trip.place], trip.notes)
 		_objective.text = trip.objective()
 		if welcome.has("lines"):
-			_show_lines(welcome.who, welcome.lines, welcome.choices, welcome.portrait)
+			_show_lines(welcome.who, welcome.lines, welcome.choices, welcome.portrait, welcome.get("stills", []))
 		if welcome.has("sound"):
 			_play_sound(welcome.sound, -11)
 	elif trip.place == Trip.Place.CONVOY and not trip.notes.has(&"convoy"):
@@ -1048,7 +1054,7 @@ func snapshot() -> Dictionary:
 		"surface": reached_surface, "cans": art.cans_remaining, "objective": _objective.text,
 		"journal": _journey.journal.visible, "scroll": _journey._scroll.scroll_vertical,
 		"portrait": _journey._portrait.visible, "speaker": _scene_title, "line": _line_index,
-		"lines": _lines.duplicate() if _dialogue.visible else [], "options": _options.duplicate(),
+		"lines": _lines.duplicate() if _dialogue.visible else [], "options": _options.duplicate(), "stills": _stills.duplicate(),
 		"selected": _journey._selected, "wind": _bed_level - BED_TRIM.get(_bed, 0.0), "pending": _pending.duplicate(),
 		"route": _route.duplicate(), "target": _destination,
 		"weather": _trip_art.weather() if trip.place != Trip.Place.BUNKER else {}
@@ -1148,7 +1154,7 @@ func _resume(data: Dictionary) -> void:
 		_marker.position = _route.back()
 		_marker.show()
 	if not data.lines.is_empty():
-		_show_lines(data.speaker, data.lines, data.options, data.portrait)
+		_show_lines(data.speaker, data.lines, data.options, data.portrait, data.get("stills", []))
 		_line_index = data.line
 		_refresh_dialogue()
 		if _journey.choosing():

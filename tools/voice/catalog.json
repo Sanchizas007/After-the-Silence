@@ -517,9 +517,163 @@
   "en_shown": "That’s right. Two people came by yesterday. Kept asking who went where. Take the key to six off the wall."
  },
  {
+  "key": "2db57a2c4a55",
+  "pack": "cellar",
+  "scene": "crossing.gd:arrive:206",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Максим приходит в себя на сыром матрасе. Руки стянуты спереди. Кружки рядом нет.",
+  "ru": "Максим приходит в себя на сыром матрасе. Руки стянуты спереди. Кружки рядом нет.",
+  "en": "Maxim comes to on a damp mattress, wrists bound in front. The mug is gone.",
+  "en_shown": "Maxim comes to on a damp mattress, wrists bound in front. The mug is gone."
+ },
+ {
+  "key": "71b600e6194f",
+  "pack": "cellar",
+  "scene": "crossing.gd:arrive:206",
+  "speaker": "Вера",
+  "voice": "female",
+  "source": "Вера: Эй. Слева, под окном. Сунь руки к дыре, у меня ножницы.",
+  "ru": "Эй. Слева, под окном. Сунь руки к дыре, у меня ножницы.",
+  "en": "Hey. Left, under the window. Put your hands through the gap. I’ve got scissors.",
+  "en_shown": "Hey. Left, under the window. Put your hands through the gap. I’ve got scissors."
+ },
+ {
+  "key": "e683e0f8211a",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:269",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Дверь открывается на лестницу. Снизу доносится женский голос. «Пожалуйста. Ей только смочить губы».",
+  "ru": "Дверь открывается на лестницу. Снизу доносится женский голос. «Пожалуйста. Ей только смочить губы».",
+  "en": "The door opens onto stairs. A woman calls up. “Please. Just enough to wet her lips.”",
+  "en_shown": "The door opens onto stairs. A woman calls up. “Please. Just enough to wet her lips.”"
+ },
+ {
+  "key": "323c391fa072",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:269",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Ирина берёт с печки кружку. Кипяток ещё парит. Максим придерживает дверь, пока она выходит на площадку.",
+  "ru": "Ирина берёт с печки кружку. Кипяток ещё парит. Максим придерживает дверь, пока она выходит на площадку.",
+  "en": "Iryna takes a mug from the stove. The water is still steaming. Maxim holds the door while she steps out onto the landing.",
+  "en_shown": "Iryna takes a mug from the stove. The water is still steaming. Maxim holds the door while she steps out onto the landing."
+ },
+ {
+  "key": "98f1786b3f55",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:272",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Лестница уходит вниз, как колодец. Ирина идёт первой, прижимая кружку к груди, чтобы не расплескать.",
+  "ru": "Лестница уходит вниз, как колодец. Ирина идёт первой, прижимая кружку к груди, чтобы не расплескать.",
+  "en": "The stairs drop away like a well shaft. Iryna goes first, holding the mug against her chest so it won’t spill.",
+  "en_shown": "The stairs drop away like a well shaft. Iryna goes first, holding the mug against her chest so it won’t spill."
+ },
+ {
+  "key": "824115aa5c99",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:272",
+  "speaker": "Ирина",
+  "voice": "female",
+  "source": "Ирина: Это мы, с водой. Слышите? Куда нести?",
+  "ru": "Это мы, с водой. Слышите? Куда нести?",
+  "en": "It’s us, with the water. Can you hear us? Where do we bring it?",
+  "en_shown": "It’s us, with the water. Can you hear us? Where do we bring it?"
+ },
+ {
+  "key": "97e44b43b9ca",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:272",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Максим узнаёт ржавую застёжку третьей куртки. На ступеньках их уже двое.",
+  "ru": "Максим узнаёт ржавую застёжку третьей куртки. На ступеньках их уже двое.",
+  "en": "Maxim recognizes the rusty clasp on coat three. Two men are already on the steps.",
+  "en_shown": "Maxim recognizes the rusty clasp on coat three. Two men are already on the steps."
+ },
+ {
+  "key": "5e6dc9c46314",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:272",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "На повороте из темноты выходят двое в рабочих куртках.",
+  "ru": "На повороте из темноты выходят двое в рабочих куртках.",
+  "en": "At the turn two men in work coats step out of the dark.",
+  "en_shown": "At the turn two men in work coats step out of the dark."
+ },
+ {
+  "key": "167aaa86fa91",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:272",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Они идут молча и не спеша, как на смене.",
+  "ru": "Они идут молча и не спеша, как на смене.",
+  "en": "They come on in silence, unhurried, like men going on shift.",
+  "en_shown": "They come on in silence, unhurried, like men going on shift."
+ },
+ {
+  "key": "c1b55bf325e5",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:272",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Один встаёт между ними. Второй хватает Ирину под локти. Максим успевает ухватиться за её рукав.",
+  "ru": "Один встаёт между ними. Второй хватает Ирину под локти. Максим успевает ухватиться за её рукав.",
+  "en": "One gets between them. The other grabs Iryna by the elbows. Maxim catches her sleeve.",
+  "en_shown": "One gets between them. The other grabs Iryna by the elbows. Maxim catches her sleeve."
+ },
+ {
+  "key": "b66506a6a202",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:272",
+  "speaker": "Ирина",
+  "voice": "female",
+  "source": "Ирина: Макс, отпусти! Руку сломаешь!",
+  "ru": "Макс, отпусти! Руку сломаешь!",
+  "en": "Max, let go! You’ll break my arm!",
+  "en_shown": "Max, let go! You’ll break my arm!"
+ },
+ {
+  "key": "d846f1fd58d8",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:272",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Он разжимает пальцы.",
+  "ru": "Он разжимает пальцы.",
+  "en": "His fingers open.",
+  "en_shown": "His fingers open."
+ },
+ {
+  "key": "2448d4765eea",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:272",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Удар сбоку. По ступеням, всё тише, катится кружка.",
+  "ru": "Удар сбоку. По ступеням, всё тише, катится кружка.",
+  "en": "A blow from the side. The mug clatters down the steps, quieter and quieter.",
+  "en_shown": "A blow from the side. The mug clatters down the steps, quieter and quieter."
+ },
+ {
+  "key": "ad7e93cdeec8",
+  "pack": "shelter",
+  "scene": "crossing.gd:_shelter:272",
+  "speaker": "narrator",
+  "voice": "male",
+  "source": "Ирина ещё раз зовёт его по имени. Голос уходит всё дальше. Потом тишина.",
+  "ru": "Ирина ещё раз зовёт его по имени. Голос уходит всё дальше. Потом тишина.",
+  "en": "Iryna calls his name once more. Her voice fades farther and farther. Then silence.",
+  "en_shown": "Iryna calls his name once more. Her voice fades farther and farther. Then silence."
+ },
+ {
   "key": "76e22b324569",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:322",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Вера",
   "voice": "female",
   "source": "Вера: Руку ниже. Вот так. Я Вера. Это я звала, когда у Тамары жар начался. Прости.",
@@ -530,7 +684,7 @@
  {
   "key": "7ad33ecff61e",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:322",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Максим",
   "voice": "male",
   "source": "Максим: Где моя жена?",
@@ -541,7 +695,7 @@
  {
   "key": "5a3297cb4ca7",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:322",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Вера",
   "voice": "female",
   "source": "Вера: Её здесь держали, по твою сторону. Она мне тетрадку сунула. Велела донести до санатория.",
@@ -552,7 +706,7 @@
  {
   "key": "df88ef3668dd",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:322",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Вера",
   "voice": "female",
   "source": "Вера: Сказала, ты узнаешь по фотографиям внутри. Там у тебя на каждой глаза закрыты.",
@@ -563,7 +717,7 @@
  {
   "key": "f391406c2f7e",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:322",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Максим",
   "voice": "male",
   "source": "Максим: Она на последней тоже моргнула.",
@@ -574,7 +728,7 @@
  {
   "key": "2ab904715615",
   "pack": "cellar",
-  "scene": "crossing.gd:_cellar:322",
+  "scene": "crossing.gd:_cellar:326",
   "speaker": "Вера",
   "voice": "female",
   "source": "Вера: Меня отсюда через сток тянут. Дальше по реке есть вторая лодка. Спроси Льва за железной дверью, он видел, куда её повели.",
@@ -585,7 +739,7 @@
  {
   "key": "85beda93bf4b",
   "pack": "galley",
-  "scene": "crossing.gd:_galley:400",
+  "scene": "crossing.gd:_galley:404",
   "speaker": "narrator",
   "voice": "male",
   "source": "В глазок видно, как сквозняк приподнимает край простыни на каталке. Максим узнаёт лицо Ирины.",
@@ -596,7 +750,7 @@
  {
   "key": "c80431d53e18",
   "pack": "galley",
-  "scene": "crossing.gd:_galley:400",
+  "scene": "crossing.gd:_galley:404",
   "speaker": "narrator",
   "voice": "male",
   "source": "Из-за перегородки доносится голос. «Третью сами зарезали, сами и съели. А тем наверху что я дам?»",
@@ -607,7 +761,7 @@
  {
   "key": "6326e60fef81",
   "pack": "galley",
-  "scene": "crossing.gd:_galley:400",
+  "scene": "crossing.gd:_galley:404",
   "speaker": "narrator",
   "voice": "male",
   "source": "Второй отвечает с полным ртом. «Кашу вари. Семён туда всё равно не ходит».",
@@ -618,7 +772,7 @@
  {
   "key": "2ec5eb1ffe2b",
   "pack": "galley",
-  "scene": "crossing.gd:_galley:400",
+  "scene": "crossing.gd:_galley:404",
   "speaker": "narrator",
   "voice": "male",
   "source": "Максим садится. Прижимает шапку к лицу. В шерсти ещё остался запах яблок.",
@@ -629,7 +783,7 @@
  {
   "key": "1603c6be1d76",
   "pack": "galley",
-  "scene": "crossing.gd:_galley:400",
+  "scene": "crossing.gd:_galley:404",
   "speaker": "Максим",
   "voice": "male",
   "source": "Максим: С лимоном. Две ложки.",
@@ -640,7 +794,7 @@
  {
   "key": "6cfb427961e8",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:432",
+  "scene": "crossing.gd:_jetty:436",
   "speaker": "Лев",
   "voice": "male",
   "source": "Лев: Санки наши, а стропа новая. Ты, что ли, починил?",
@@ -651,7 +805,7 @@
  {
   "key": "ec53304b886b",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:432",
+  "scene": "crossing.gd:_jetty:436",
   "speaker": "Лев",
   "voice": "male",
   "source": "Лев: Носилки! Давай ты за ноги, я под плечи.",
@@ -662,7 +816,7 @@
  {
   "key": "eac543658149",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:432",
+  "scene": "crossing.gd:_jetty:436",
   "speaker": "narrator",
   "voice": "male",
   "source": "Тамара беззвучно шевелит губами. Лев наклоняется к ней. «Да, на всех хватит места».",
@@ -673,7 +827,7 @@
  {
   "key": "7b4bcf9f3b39",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:433",
+  "scene": "crossing.gd:_jetty:437",
   "speaker": "Лев",
   "voice": "male",
   "source": "Лев: На лестнице я её на себе тащил. По льду не донесу, упаду. Где-то тут носилки были, у красного круга.",
@@ -684,7 +838,7 @@
  {
   "key": "9f83724d443a",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:452",
+  "scene": "crossing.gd:_jetty:456",
   "speaker": "narrator",
   "voice": "male",
   "source": "На середине Максим по привычке поворачивается, чтобы заслонить Ирину от ветра.",
@@ -695,7 +849,7 @@
  {
   "key": "ad80924634c4",
   "pack": "jetty",
-  "scene": "crossing.gd:_jetty:452",
+  "scene": "crossing.gd:_jetty:456",
   "speaker": "narrator",
   "voice": "male",
   "source": "Рукоятка бьёт по запястью. Он ловит её обеими руками. До фонаря остаётся ещё полреки.",

@@ -119,10 +119,14 @@ static func targets(room: String, notes: Dictionary, companion: Vector2, togethe
 	return result
 
 
-static func _say(who: String, lines: Array, choices := {}, portrait := false, sound := "") -> Dictionary:
+# `stills` names one painting per line (the last one stays on screen), so a long
+# scene can change picture instead of leaving the heroes standing in the room.
+static func _say(who: String, lines: Array, choices := {}, portrait := false, sound := "", stills := []) -> Dictionary:
 	var event := {"who":who, "lines":lines, "choices":choices, "portrait":portrait}
 	if not sound.is_empty():
 		event.sound = sound
+	if not stills.is_empty():
+		event.stills = stills
 	return event
 
 static func objective(room: String, n: Dictionary) -> String:
@@ -199,7 +203,7 @@ static func arrive(room: String, n: Dictionary) -> Dictionary:
 			if n.has(&"parted"):
 				return _say("Снова внизу", ["Внизу тихо. Сквозь люк над лестницей на пол сыплется снег."])
 			n[&"parted"] = "Нас разделили у лестницы. Когда я очнулся, за стеной шептала женщина."
-			return _say("Насосная", ["Максим приходит в себя на сыром матрасе. Руки стянуты спереди. Кружки рядом нет.", "Вера: Эй. Слева, под окном. Сунь руки к дыре, у меня ножницы."])
+			return _say("Насосная", ["Максим приходит в себя на сыром матрасе. Руки стянуты спереди. Кружки рядом нет.", "Вера: Эй. Слева, под окном. Сунь руки к дыре, у меня ножницы."], {}, true, "", ["waking"])
 		"galley":
 			if not n.has(&"loss"):
 				return _say("Кухня", ["У дверной ручки оттаяло пятно от ладони. В комнате пахнет лавровым листом."])
@@ -262,10 +266,10 @@ static func _shelter(id: StringName, n: Dictionary) -> Dictionary:
 	if n.has(&"sixth"):
 		match id:
 			&"corridor":
-				return _say("За дверью",["Дверь открывается на лестницу. Снизу доносится женский голос. «Пожалуйста. Ей только смочить губы»."],{"Спуститься вместе":&"downstairs","Оглядеться":&"cancel"})
+				return _say("За дверью",["Дверь открывается на лестницу. Снизу доносится женский голос. «Пожалуйста. Ей только смочить губы».", "Ирина берёт с печки кружку. Кипяток ещё парит. Максим придерживает дверь, пока она выходит на площадку."],{"Спуститься вместе":&"downstairs","Оглядеться":&"cancel"},true,"",["stairwell"])
 			&"downstairs":
 				var warning := "Максим узнаёт ржавую застёжку третьей куртки. На ступеньках их уже двое." if n.has(&"coats") else "На повороте из темноты выходят двое в рабочих куртках."
-				return _say("Между этажами",[warning, "Один встаёт между ними. Второй хватает Ирину под локти. Максим успевает ухватиться за её рукав.", "Ирина: Макс, отпусти! Руку сломаешь!", "Он разжимает пальцы. Удар сбоку. По ступеням, всё тише, катится кружка."],{"Прийти в себя":&"taken"})
+				return _say("Между этажами",["Лестница уходит вниз, как колодец. Ирина идёт первой, прижимая кружку к груди, чтобы не расплескать.", "Ирина: Это мы, с водой. Слышите? Куда нести?", warning, "Они идут молча и не спеша, как на смене.", "Один встаёт между ними. Второй хватает Ирину под локти. Максим успевает ухватиться за её рукав.", "Ирина: Макс, отпусти! Руку сломаешь!", "Он разжимает пальцы.", "Удар сбоку. По ступеням, всё тише, катится кружка.", "Ирина ещё раз зовёт его по имени. Голос уходит всё дальше. Потом тишина."],{"Прийти в себя":&"taken"},true,"",["stairwell","stairwell","stairs_men","stairs_men","seized","seized","sleeve","mug","mug"])
 			&"taken":
 				return {"to":"cellar"}
 			&"keeper":
