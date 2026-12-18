@@ -48,6 +48,13 @@ PACK_BY_FUNCTION = {
     ("sanatorium.gd", "arrive"): "gate",
     ("sanatorium.gd", "_hall"): "hall",
     ("sanatorium.gd", "_yard"): "yard",
+    ("station.gd", "_walk"): "rails",
+    ("station.gd", "_camp"): "rails",
+    ("station.gd", "_camp_after"): "rails",
+    ("station.gd", "_collapse"): "village",
+    ("station.gd", "_ledger"): "duty",
+    ("station.gd", "_last_night"): "duty",
+    ("station.gd", "_dawn"): "duty",
 }
 NIGHT_PACKS = ["", "night", "tracks", "flat", "motel", "shelter", "hall"]
 
@@ -169,7 +176,7 @@ def spoken(text, lang):
 
 def collect():
     items = []
-    for name in ["expedition.gd", "day_three.gd", "day_four.gd", "crossing.gd", "sanatorium.gd"]:
+    for name in ["expedition.gd", "day_three.gd", "day_four.gd", "crossing.gd", "sanatorium.gd", "station.gd"]:
         src = (ROOT / name).read_text(encoding="utf-8")
         lines = src.split("\n")
         funcs = functions(lines)

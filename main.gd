@@ -216,16 +216,24 @@ func _home() -> void:
 		_button("В главное меню", _leave)
 	else:
 		var last := saves.latest()
-		_heading("home","", "Главы I–III    /    Люк, Переправа и Санаторий" if last.is_empty() else tr("День %d    /    %s") % [last.day,tr(Saves.PLACES[last.place])])
+		_heading("home","", "Главы I–IV    /    Люк, Переправа, Санаторий и Станция" if last.is_empty() else tr("День %d    /    %s") % [last.day,tr(Saves.PLACES[last.place])])
 		if not last.is_empty():
 			# Leave the day and location below the fifth menu row.
 			_rows.position.y = 31
 			_button("Продолжить", _start.bind(last), false, true)
 		_button("Новая игра", _new_game, false, last.is_empty())
-		_button("Глава II   ·   Переправа", _select_crossing)
-		_button("Глава III   ·   Санаторий", _select_sanatorium)
+		_button("Выбор главы", _chapters)
 		_button("Загрузить игру", _slots.bind(false), last.is_empty())
 		_button("Настройки", _settings)
+
+
+func _chapters() -> void:
+	_heading("confirm","Выбор главы")
+	_button("Глава II   ·   Переправа", _select_crossing)
+	_button("Глава III   ·   Санаторий", _select_sanatorium)
+	_button("Глава IV   ·   Последняя станция", _select_station)
+	_space(9)
+	_button("Назад", _home)
 
 
 func _select_crossing() -> void:
@@ -237,7 +245,7 @@ func _select_crossing() -> void:
 		_text("Три ручных слота останутся на месте.",23,DIM)
 	_space(12)
 	_button("Начать главу II", _start.bind({}, 2), false, true)
-	_button("Назад", _home)
+	_button("Назад", _chapters)
 
 
 func _select_sanatorium() -> void:
@@ -249,7 +257,19 @@ func _select_sanatorium() -> void:
 		_text("Три ручных слота останутся на месте.",23,DIM)
 	_space(12)
 	_button("Начать главу III", _start.bind({}, 3), false, true)
-	_button("Назад", _home)
+	_button("Назад", _chapters)
+
+
+func _select_station() -> void:
+	_heading("confirm","Сразу к станции?")
+	_text("День 9. Максим один ведёт людей по рельсам на запад.",23,PAPER)
+	if not saves.latest().is_empty():
+		_text("Решения из глав I–III переносятся через «Продолжить».",23,PAPER)
+		_text("В начале новой истории обновится автосохранение.",23,DIM)
+		_text("Три ручных слота останутся на месте.",23,DIM)
+	_space(12)
+	_button("Начать главу IV", _start.bind({}, 4), false, true)
+	_button("Назад", _chapters)
 
 
 func _new_game() -> void:
@@ -286,6 +306,18 @@ func _leave() -> void:
 	_home()
 
 
+# The last choice of the story. Nothing is saved here: the autosave from the
+# night at the desk stays, so "Продолжить" returns to the morning and the game
+# can be finished again with another page.
+func _the_end() -> void:
+	_dispose()
+	_heading("confirm","Конец")
+	_text("Максим дошёл до станции. Тетрадь Иры осталась на столе, раскрытая для тех, кто придёт следом.",23,PAPER)
+	_text("Спасибо, что прошли этот путь вместе с ним.",23,DIM)
+	_space(14)
+	_button("В главное меню", _home, false, true)
+
+
 func _dispose() -> void:
 	if game:
 		remove_child(game)
@@ -300,9 +332,25 @@ func _start(state: Dictionary, chapter := 0) -> void:
 	game.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(game)
 	game.autosave.connect(_auto)
+	game.story_ended.connect(_the_end)
 	_apply_text_size()
 	_play()
-	if chapter == 3:
+	if chapter == 4:
+		game.trip.day = 8
+		game.trip.finished = true
+		game.trip.notes[&"loss"] = "Иры больше нет. Шапку её я сохранил."
+		game.trip.notes[&"rescue"] = "Лев и Тамара ушли на лодке."
+		game.trip.notes[&"sailed"] = "Перешёл реку на последнем пароме."
+		game.trip.notes[&"west"] = "Шапку Иры сунул под лямку. Иду за её тетрадью к санаторию."
+		game.trip.notes[&"notebook"] = "Вера вернула мне тетрадь Иры."
+		game.trip.notes[&"oksana"] = "Оксана и Маричка уйдут со мной. Нужна тележка."
+		game.trip.notes[&"bogdan"] = "Богдан с Сашей уйдут со мной. Он помнит западную станцию и дежурного там."
+		game.trip.notes[&"axe"] = "Топор из колоды я взял."
+		game.trip.notes[&"cart"] = "Взял тележку из сарая. Колёса смазаны: Вера готовилась заранее."
+		game.trip.notes[&"no_dot"] = "Оставил в Книге пустое место у её имени. Дописать он сможет в любой день."
+		game.trip.notes[&"west3"] = "Ушли ночью через задний двор. Хлеб на три дня, станция на западе."
+		game._travel(Session.Trip.Place.RAILS, &"to_rails")
+	elif chapter == 3:
 		game.trip.day = 7
 		game.trip.finished = true
 		game.trip.notes[&"loss"] = "Иры больше нет. Шапку её я сохранил."

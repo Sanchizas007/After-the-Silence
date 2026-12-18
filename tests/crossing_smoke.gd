@@ -30,6 +30,7 @@ func _run() -> void:
 		app._home()
 		await _wait(4)
 		_check(app._rows.get_global_rect().end.y < app._hint.position.y, "Settings clear of save details")
+	await _menu("Выбор главы")
 	await _menu("Глава II   ·   Переправа")
 	await _menu("Начать главу II")
 	if not app.game:

@@ -1,6 +1,7 @@
 extends Node2D
 
 signal autosave
+signal story_ended
 
 const WorldScale = preload("res://world_scale.gd")
 const WalkMap = preload("res://walk_map.gd")
@@ -19,6 +20,7 @@ const BED_TRIM := {
 	"bunker": 8.0, "wind": 4.4, "court": 4.4, "shop": 10.0, "tracks": 4.4, "district": 4.4, "flat": 12.0, "convoy": 4.4,
 	"motel": 18.0, "landing": 4.4, "shelter": 18.0, "cellar": 16.0, "galley": 17.0, "jetty": 4.4, "bank": 4.4,
 	"gate": 4.4, "hall": 18.0, "sickroom": 18.0, "ward": 17.0, "yard": 4.4,
+	"rails": 4.4, "village": 4.4, "platform": 4.4, "duty": 18.0,
 }
 const TARGET_DISTANCE := 112.0
 const WALK_SPEED := 1.46
@@ -695,7 +697,9 @@ func _trip_action(id: StringName) -> void:
 		_play_knock()
 	var milestones := [&"sheltered", &"van", &"answer", &"transfer", &"register", &"mail",
 		&"runner", &"sent", &"keeper", &"parted", &"handover", &"quiet", &"loss", &"keys", &"rescue", &"safe", &"sailed", &"west",
-		&"notebook", &"order", &"key", &"rite", &"door_open", &"west3"]
+		&"notebook", &"order", &"key", &"rite", &"door_open", &"west3",
+		&"scheme", &"joints", &"crowbar", &"ration_even", &"ration_less", &"chalk", &"boards", &"night10",
+		&"station_in", &"st_stove", &"st_log", &"st_hall", &"page_shelters", &"page_river", &"page_names"]
 	var reached := milestones.filter(func(key): return trip.notes.has(key))
 	var result := trip.interact(id)
 	if trip.place == Trip.Place.DISTRICT and id in [&"baker", &"van"]:
@@ -709,6 +713,9 @@ func _trip_action(id: StringName) -> void:
 			_set_wind(-28)
 	if result.has("sound"):
 		_play_sound(result.sound, -10)
+	if result.has("end"):
+		story_ended.emit()
+		return
 	if result.has("travel"):
 		_travel(result.travel, result.via)
 		return
@@ -811,7 +818,7 @@ func _travel(destination: Trip.Place, via: StringName) -> void:
 	_prompt_panel.hide()
 	var caption := "Харьков   ·   Первый снег"
 	if destination >= Trip.Place.LANDING:
-		caption = Trip.Sanatorium.title(Trip.PACK_KEYS[destination], trip.day) if destination >= Trip.Place.GATE else Trip.room(Trip.PACK_KEYS[destination]).title
+		caption = Trip.title(Trip.PACK_KEYS[destination], trip.day)
 	elif destination == Trip.Place.CONVOY:
 		caption = "День 4   ·   За окружной"
 	elif destination == Trip.Place.MOTEL:
@@ -845,6 +852,12 @@ func _enter_area(destination: Trip.Place, via: StringName, restoring := false) -
 		trip.day = 7
 	elif destination == Trip.Place.GATE:
 		trip.day = maxi(trip.day, 7)
+	elif destination == Trip.Place.RAILS:
+		trip.day = maxi(trip.day, 9)
+	elif destination == Trip.Place.VILLAGE:
+		trip.day = maxi(trip.day, 10)
+	elif destination in [Trip.Place.PLATFORM, Trip.Place.DUTY]:
+		trip.day = maxi(trip.day, 11)
 	iryna.visible = not trip.separated()
 	iryna.collision_layer = 2 if iryna.visible else 0
 	_journey.set_companion(not trip.separated())

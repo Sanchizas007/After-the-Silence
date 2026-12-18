@@ -39,6 +39,12 @@ const SICKROOM := 1.9 * VERTICAL / 360.0   # glass cabinet
 const WARD := 2.05 * VERTICAL / 235.0      # chalk-name doors
 const YARD := 2.05 * VERTICAL / 227.0      # boiler-house door
 
+# Chapter IV. Measured on one fixed object in each painting.
+const RAILS := 0.6 * VERTICAL / 55.0       # handcar wheel
+const VILLAGE := 0.9 * VERTICAL / 84.0     # well-house frame
+const PLATFORM := 2.0 * VERTICAL / 193.0   # station door
+const DUTY := 0.88 * VERTICAL / 172.0      # stove body
+
 # Save files through site v17 stored world positions without a scale field.
 # Indexed by Trip.Place. Never use these for new artwork.
 const LEGACY := [1.0, 1.32, 1.04, 1.25, 1.12, 0.90, 1.16, 0.92]

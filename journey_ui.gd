@@ -146,7 +146,15 @@ func open_journal(notes: Dictionary, objective: String) -> void:
 		day = 7
 	if notes.has(&"eighth"):
 		day = 8
-	if notes.has(&"gate"):
+	if notes.has(&"rails"):
+		day = 9
+	if notes.has(&"village"):
+		day = 10
+	if notes.has(&"platform"):
+		day = 11
+	if notes.has(&"rails"):
+		_list.add_child(_label(tr("ГЛАВА IV    /    ПОСЛЕДНЯЯ СТАНЦИЯ    /    ДЕНЬ %d") % day, 17, AMBER))
+	elif notes.has(&"gate"):
 		_list.add_child(_label(tr("ГЛАВА III    /    САНАТОРИЙ    /    ДЕНЬ %d") % day, 17, AMBER))
 	elif notes.has(&"landing"):
 		_list.add_child(_label(tr("ГЛАВА II    /    ПЕРЕПРАВА    /    ДЕНЬ %d") % day, 17, AMBER))

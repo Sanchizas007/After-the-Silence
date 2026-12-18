@@ -4665,3 +4665,841 @@ msgstr "Ahead are only the rails going west, and a station where someone left a 
 
 msgid "ГЛАВА III    /    САНАТОРИЙ    /    ДЕНЬ %d"
 msgstr "CHAPTER III    /    THE SANATORIUM    /    DAY %d"
+
+#: checkpoint.gd
+msgid "Насыпь"
+msgstr "The Embankment"
+
+msgid "Посёлок"
+msgstr "The Village"
+
+msgid "Станция"
+msgstr "The Station"
+
+
+#: journey_ui.gd
+msgid "ГЛАВА IV    /    ПОСЛЕДНЯЯ СТАНЦИЯ    /    ДЕНЬ %d"
+msgstr "CHAPTER IV    /    THE LAST STATION    /    DAY %d"
+
+
+#: main.gd
+msgid "Главы I–IV    /    Люк, Переправа, Санаторий и Станция"
+msgstr "Chapters I–IV    /    The Hatch, the Crossing, the Sanatorium and the Station"
+
+msgid "Выбор главы"
+msgstr "Choose a chapter"
+
+msgid "Глава IV   ·   Последняя станция"
+msgstr "Chapter IV   ·   The Last Station"
+
+msgid "Сразу к станции?"
+msgstr "Straight to the station?"
+
+msgid "День 9. Максим один ведёт людей по рельсам на запад."
+msgstr "Day 9. Maxim leads the others west along the rails, alone."
+
+msgid "Решения из глав I–III переносятся через «Продолжить»."
+msgstr "Decisions from chapters I–III carry over through “Continue”."
+
+msgid "Начать главу IV"
+msgstr "Start Chapter IV"
+
+msgid "Конец"
+msgstr "The End"
+
+msgid "Максим дошёл до станции. Тетрадь Иры осталась на столе, раскрытая для тех, кто придёт следом."
+msgstr "Maxim reached the station. Ira’s notebook stayed on the desk, open for whoever comes next."
+
+msgid "Спасибо, что прошли этот путь вместе с ним."
+msgstr "Thank you for walking this road with him."
+
+msgid "Вера вернула мне тетрадь Иры."
+msgstr "Vera gave me Ira’s notebook back."
+
+msgid "Топор из колоды я взял."
+msgstr "I took the axe from the block."
+
+msgid "Ушли ночью через задний двор. Хлеб на три дня, станция на западе."
+msgstr "We left at night through the back yard. Bread for three days, the station in the west."
+
+
+#: station.gd
+msgid "День 9   ·   Насыпь"
+msgstr "Day 9   ·   The Embankment"
+
+msgid "День 10   ·   Посёлок"
+msgstr "Day 10   ·   The Village"
+
+msgid "День 11   ·   Станция"
+msgstr "Day 11   ·   The Station"
+
+msgid "Ночь 11   ·   Дежурная"
+msgstr "Night 11   ·   The Duty Room"
+
+msgid "Осмотреть семафор"
+msgstr "Examine the semaphore"
+
+msgid "Осмотреть тряпку"
+msgstr "Examine the rag"
+
+msgid "Осмотреть дрезину"
+msgstr "Examine the handcar"
+
+msgid "Сосчитать стыки"
+msgstr "Count the joints"
+
+msgid "Укрыться в трубе"
+msgstr "Take shelter in the culvert"
+
+msgid "Осмотреть стрелку на воротах"
+msgstr "Examine the arrow on the gate"
+
+msgid "Осмотреть колодец"
+msgstr "Examine the well"
+
+msgid "Осмотреть сарай"
+msgstr "Examine the barn"
+
+msgid "Войти в избу"
+msgstr "Enter the cabin"
+
+msgid "Осмотреть скамью"
+msgstr "Examine the bench"
+
+msgid "Осмотреть стрелку"
+msgstr "Examine the arrow"
+
+msgid "Осмотреть водокачку"
+msgstr "Examine the water crane"
+
+msgid "Сесть за стол"
+msgstr "Sit at the desk"
+
+msgid "Открыть журнал"
+msgstr "Open the log"
+
+msgid "Растопить печь"
+msgstr "Light the stove"
+
+msgid "Осмотреть часы"
+msgstr "Examine the clock"
+
+msgid "В зал ожидания"
+msgstr "To the waiting hall"
+
+msgid "Осмотреть семафор ещё раз"
+msgstr "Examine the semaphore again"
+
+msgid "Вспомнить счёт"
+msgstr "Recall the count"
+
+msgid "Осмотреть дрезину ещё раз"
+msgstr "Examine the handcar again"
+
+msgid "Осмотреть избу"
+msgstr "Examine the cabin"
+
+msgid "Выбить замок"
+msgstr "Break the lock"
+
+msgid "Осмотреть замок"
+msgstr "Examine the lock"
+
+msgid "Перечитать журнал"
+msgstr "Read the log again"
+
+msgid "Погреться у печи"
+msgstr "Warm up by the stove"
+
+msgid "Уложить спать"
+msgstr "Put them to bed"
+
+msgid "Сесть за стол и достать тетрадь"
+msgstr "Sit at the desk and take out the notebook"
+
+msgid "Осмотрите семафор слева"
+msgstr "Examine the semaphore on the left"
+
+msgid "Сосчитайте стыки на рельсах"
+msgstr "Count the joints on the rails"
+
+msgid "Осмотрите дрезину справа"
+msgstr "Examine the handcar on the right"
+
+msgid "Укройтесь в трубе под насыпью слева"
+msgstr "Take shelter in the culvert under the embankment on the left"
+
+msgid "Осмотрите стрелку на воротах слева"
+msgstr "Examine the arrow on the gate on the left"
+
+msgid "Принесите сухие доски из сарая справа"
+msgstr "Bring dry boards from the barn on the right"
+
+msgid "Войдите в избу с открытой дверью"
+msgstr "Go into the cabin with the open door"
+
+msgid "Осмотрите дверь станции"
+msgstr "Examine the station door"
+
+msgid "Выбейте замок, как велит записка"
+msgstr "Break the lock, as the note says"
+
+msgid "Растопите печь у стены"
+msgstr "Light the stove by the wall"
+
+msgid "Откройте журнал на столе слева"
+msgstr "Open the log on the desk on the left"
+
+msgid "Загляните к людям в зал ожидания"
+msgstr "Look in on the people in the waiting hall"
+
+msgid "Сядьте за стол"
+msgstr "Sit down at the desk"
+
+msgid "День 9. Идём по путям на запад. Красные тряпки на столбах стоят через каждую сотню шагов."
+msgstr "Day 9. We follow the rails west. A red rag is tied to a post every hundred steps."
+
+msgid "Тележка скрипит на каждой шпале. За ней идут Оксана с Маричкой за руку и Богдан с Сашей на плечах."
+msgstr "The cart creaks over every sleeper. Behind it walk Oksana, holding Marichka by the hand, and Bohdan with Sasha on his shoulders."
+
+msgid "Тележка скрипит на каждой шпале. За ней идёт Оксана и ведёт за руку Маричку."
+msgstr "The cart creaks over every sleeper. Behind it walks Oksana, leading Marichka by the hand."
+
+msgid "Тележка скрипит на каждой шпале. За ней идёт Богдан с Сашей на плечах."
+msgstr "The cart creaks over every sleeper. Behind it walks Bohdan with Sasha on his shoulders."
+
+msgid "Ушли ночью через задний двор. Метель закрыла калитку за последним, и к утру следов не останется."
+msgstr "They left at night through the back yard. The blizzard shut the gate behind the last of them, and by morning there will be no tracks."
+
+msgid "К рассвету буря стихла, но снег лежит по колено. Рельсы торчат из заноса тёмными полосами: идти по ним легче, чем рядом."
+msgstr "By dawn the storm has died, but the snow lies knee-deep. The rails show through the drift as dark stripes: it is easier to walk on them than beside them."
+
+msgid "На тележке под брезентом лежит Тамара. Она считает про себя шпалы, чтобы не слушать ветер."
+msgstr "Tamara lies on the cart under the tarp. She counts the sleepers to herself so as not to hear the wind."
+
+msgid "Лев тянет вторую оглоблю рядом с Максимом. Говорить им не о чем: слов у обоих давно не осталось."
+msgstr "Lev pulls the second shaft beside Maxim. They have nothing to say to each other: both ran out of words long ago."
+
+msgid "Красные тряпки привязаны к столбам на высоте плеча, чтобы их было видно из-под снега. Кто-то размечал дорогу для тех, кто пойдёт следом."
+msgstr "The red rags are tied to the posts at shoulder height so they show above the snow. Someone has marked the road for those who come after."
+
+msgid "День 10. К сумеркам дошли до посёлка. У первой калитки у меня подкосились ноги."
+msgstr "Day 10. We reached the village at dusk. My legs gave way at the first gate."
+
+msgid "День 11. К сумеркам вышли к станции. Окна заколочены, дверь на замке, на двери записка."
+msgstr "Day 11. We came out to the station at dusk. The windows are boarded up, the door is locked, and there is a note on the door."
+
+msgid "Последние версты Максим ехал на тележке поверх одеял. У платформы он сошёл сам: к двери хотелось подойти своими ногами."
+msgstr "For the last miles Maxim rode on the cart, on top of the blankets. At the platform he climbed down by himself: he wanted to walk up to that door on his own feet."
+
+msgid "К сумеркам лес расступается. Из метели выступает длинная низкая крыша, обросшая сосульками. Окна заколочены крест-накрест, ни света, ни дыма."
+msgstr "At dusk the forest parts. A long, low roof hung with icicles looms out of the blizzard. The windows are boarded up crosswise; no light, no smoke."
+
+msgid "На ручке двери красная тряпка. Такая же, как на столбах вдоль всей дороги."
+msgstr "A red rag is tied to the door handle, the same as on the posts all along the road."
+
+msgid "Ночь 11. Вошли в дежурную комнату. Печь холодная, но дрова сухие и сложены к растопке."
+msgstr "Night 11. We went into the duty room. The stove is cold, but the wood is dry and stacked ready for kindling."
+
+msgid "В зале ожидания пахнет старой золой и лампой. Вдоль стен скамьи, на стене расписание, где остались одни названия станций. Из зала вторая дверь ведёт в дежурную комнату."
+msgstr "The waiting hall smells of old ash and lamp oil. Benches line the walls; the timetable on the wall has only station names left. A second door leads from the hall into the duty room."
+
+msgid "Здесь тесно: стол с журналом, койка, чугунная печь, доска с мелом. Всё лежит так, как кладёт человек, который собирался вернуться."
+msgstr "It is cramped here: a desk with a log, a cot, a cast-iron stove, a chalk board. Everything lies the way someone leaves things who means to come back."
+
+msgid "Люди рассаживаются по скамьям, не раздеваясь. Максим опускается на пол у печи. Потом придётся встать и прочесть журнал."
+msgstr "The people settle on the benches without taking off their coats. Maxim sinks to the floor by the stove. Soon he will have to get up and read the log."
+
+msgid "Семафор"
+msgstr "The semaphore"
+
+msgid "Крыло опущено, красная тряпка на скобе завязана рабочим узлом. Схема Иры лежит у Максима в нагрудном кармане, вместе с тетрадью."
+msgstr "The arm is lowered, the red rag on the bracket tied with a working knot. Ira’s diagram is in Maxim’s breast pocket, together with the notebook."
+
+msgid "На внутренней стороне задней обложки тетради Иры схема пути. От семафора сорок два стыка до развилки, там налево. Красные тряпки на столбах показывают дорогу. Она переписала это со страницы журнала на переправе."
+msgstr "On the inside of the back cover of Ira’s notebook is a diagram of the route. Forty-two joints from the semaphore to the fork, then left. The red rags on the posts show the way. She copied it from a page of the ferry log."
+
+msgid "У семафора"
+msgstr "At the semaphore"
+
+msgid "Крыло семафора опущено. Под ним на ржавой скобе красная тряпка, завязанная простым рабочим узлом: так вяжут, когда знают, что кто-то придёт и будет развязывать."
+msgstr "The semaphore arm is lowered. Under it, on a rusty bracket, hangs a red rag tied in a plain working knot, the way you tie one when you know someone will come and untie it."
+
+msgid "Максим вспоминает Веру: «Стыков сорок два. Ты поймёшь». Он достаёт тетрадь Иры и листает её с конца."
+msgstr "Maxim remembers Vera: “Forty-two joints. You’ll understand.” He takes out Ira’s notebook and leafs through it from the back."
+
+msgid "На внутренней стороне задней обложки тонкий карандаш: две линии рельсов, развилка, цифра «42» и слово «налево»."
+msgstr "On the inside of the back cover, in thin pencil: two lines of rails, a fork, the number “42” and the word “left”."
+
+msgid "Рядом рукой Иры: «Из журнала на переправе, приписка Сони К. для идущих следом. От семафора 42 стыка до развилки, там налево. Красные тряпки на столбах — дорога. Станция, дежурка слева от кассы»."
+msgstr "Beside it, in Ira’s hand: “From the ferry log, a note by Sonya K. for those who follow. From the semaphore 42 joints to the fork, then left. Red rags on the posts are the road. Station: the duty room is left of the ticket office.”"
+
+msgid "Она переписала это в ту ночь у Семёна, пока он искал прошлый декабрь. Максим сидел рядом и не заметил."
+msgstr "She copied it that night at Semyon’s, while he was looking for last December. Maxim sat beside her and did not notice."
+
+msgid "Красные тряпки вдоль путей выцвели до розового, но узлы на них свежие: их подвязывали этой зимой."
+msgstr "The red rags along the tracks have faded to pink, but the knots are fresh: they were retied this winter."
+
+msgid "Красная тряпка"
+msgstr "The red rag"
+
+msgid "Тряпка на столбе выцвела до розового, но узел под ней свежий: его подвязывали этой зимой."
+msgstr "The rag on the post has faded to pink, but the knot under it is fresh: it was retied this winter."
+
+msgid "Значит, дорогу держат в порядке. Значит, те, кто её держал, ушли недавно."
+msgstr "So the road is being kept up. So whoever kept it left not long ago."
+
+msgid "Дрезина"
+msgstr "The handcar"
+
+msgid "Дрезина стоит, как стояла. Лом уже лежит в тележке, под одеялами."
+msgstr "The handcar stands where it stood. The crowbar is already in the cart, under the blankets."
+
+msgid "В ящике брошенной дрезины нашёл лом. Пригодится, если станция заперта."
+msgstr "Found a crowbar in the box of an abandoned handcar. It will come in handy if the station is locked."
+
+msgid "Дрезина вмёрзла в рельсы. Рычаг поднят, будто её бросили посреди движения. Крышка ящика откинута."
+msgstr "The handcar is frozen to the rails. The lever is raised, as if it was abandoned in mid-stroke. The lid of the box is thrown back."
+
+msgid "В ящике моток проволоки, ржавая масленка и лом с рукоятью, обмотанной тряпкой. Максим кладёт лом в тележку под одеяла."
+msgstr "In the box are a coil of wire, a rusty oil can and a crowbar with its handle wrapped in rag. Maxim puts the crowbar in the cart under the blankets."
+
+msgid "Вера говорила про какие-то стыки. Сначала осмотрю семафор: там должен быть знак."
+msgstr "Vera said something about joints. I’ll look at the semaphore first: there should be a sign there."
+
+msgid "Сорок два стыка позади. Развилка здесь, и налево идёт дорога с красными тряпками."
+msgstr "Forty-two joints behind us. This is the fork, and the road with the red rags goes left."
+
+msgid "Остановиться успеем. Сначала надо понять, куда идти. Осмотрю семафор слева."
+msgstr "We’ll have time to stop. First I need to know which way to go. I’ll check the semaphore on the left."
+
+msgid "До развилки ещё далеко. Надо идти и считать стыки, как велела Ира."
+msgstr "The fork is still far off. I have to keep walking and counting the joints, as Ira said."
+
+msgid "На путях дрезина, брошенная на ходу. Если станция заперта, нам понадобится лом. Загляну в её ящик."
+msgstr "There’s a handcar on the rails, abandoned in mid-stroke. If the station is locked, we’ll need a crowbar. I’ll look in its box."
+
+msgid "Труба"
+msgstr "The culvert"
+
+msgid "Все уже улеглись. Ночью идти нельзя: надо дождаться утра."
+msgstr "Everyone has already lain down. We can’t walk at night: we have to wait for morning."
+
+msgid "Развилка у сорок второго стыка. Заночевали в каменной трубе под насыпью, у костра из шпал."
+msgstr "The fork at the forty-second joint. We spent the night in a stone culvert under the embankment, by a fire of sleepers."
+
+msgid "Хлеб делил поровну, на всех, и себя не обидел."
+msgstr "I split the bread equally among everyone, and did not shortchange myself."
+
+msgid "Свою долю хлеба отдал ребёнку. Половину тайком убрали в мешок: на четвёртый день."
+msgstr "I gave my share of bread to the child. Half of it was quietly put away in the sack: for the fourth day."
+
+msgid "Сосчитал сорок два стыка. На развилке свернул налево, как велела Ира. Красные тряпки привели к трубе под насыпью."
+msgstr "I counted forty-two joints. At the fork I turned left, as Ira said. The red rags led to a culvert under the embankment."
+
+msgid "Сорок два стыка"
+msgstr "Forty-two joints"
+
+msgid "Рельсы лежат в заносе, как строчки на странице. Колёса тележки на стыках отзываются стуком: тук-тук, тук-тук. Максим начинает считать вслух."
+msgstr "The rails lie in the drift like lines on a page. At each joint the cart wheels answer with a knock: tuk-tuk, tuk-tuk. Maxim begins to count aloud."
+
+msgid "Раз. Два. Три."
+msgstr "One. Two. Three."
+
+msgid "Считать скучно, но счёт держит. На сороковом стыке ноги идут отдельно от головы."
+msgstr "Counting is dull, but the count holds you up. By the fortieth joint the legs are walking separately from the head."
+
+msgid "За спиной кто-то шепчет цифры вместе с ним, сбивается и начинает снова."
+msgstr "Behind him someone whispers the numbers along with him, loses count, and starts again."
+
+msgid "Сорок. Сорок один."
+msgstr "Forty. Forty-one."
+
+msgid "На сорок втором стыке рельсы расходятся. Правая ветка уходит в лес и пропадает в метели. Левая тянется вдоль насыпи, и на первом же столбе красная тряпка."
+msgstr "At the forty-second joint the rails part. The right branch goes into the forest and vanishes in the blizzard. The left runs along the embankment, and on the very first post hangs a red rag."
+
+msgid "Сорок два. Налево."
+msgstr "Forty-two. Left."
+
+msgid "Тетрадь Иры лежит в нагрудном кармане. Максим трогает её через куртку, как трогают чью-то руку: убедиться, что на месте."
+msgstr "Ira’s notebook is in his breast pocket. Maxim touches it through his jacket, the way you touch someone’s hand, to be sure it is still there."
+
+msgid "Маричка и Саша смотрят на хлеб, а не на огонь. Они не просят: давно знают, что просить бесполезно."
+msgstr "Marichka and Sasha look at the bread, not at the fire. They do not ask; they learned long ago that asking is no use."
+
+msgid "Маричка смотрит на хлеб, а не на огонь. Она не просит: давно знает, что просить бесполезно."
+msgstr "Marichka looks at the bread, not at the fire. She does not ask; she learned long ago that asking is no use."
+
+msgid "Саша смотрит на хлеб, а не на огонь. Он не просит: давно знает, что просить бесполезно."
+msgstr "Sasha looks at the bread, not at the fire. He does not ask; he learned long ago that asking is no use."
+
+msgid "Привал в трубе"
+msgstr "Camp in the culvert"
+
+msgid "К вечеру метель идёт стеной. За развилкой, под насыпью, каменная труба: сухая, с глубоким боковым карманом и старым кострищем. У входа привязана красная тряпка с тремя узлами."
+msgstr "By evening the blizzard is a solid wall. Beyond the fork, under the embankment, is a stone culvert: dry, with a deep side pocket and an old fire pit. A red rag with three knots is tied at the entrance."
+
+msgid "Из шпал колют щепу, из бурьяна вьют жгуты. Огонь занимается только с третьей спички."
+msgstr "They split kindling from old sleepers and twist ropes of dry weeds. The fire catches only on the third match."
+
+msgid "Вера оставила хлеба на три дня. Максим режет его ножом на ровные доли, по одной на каждого, и раскладывает на развязанном мешке."
+msgstr "Vera left bread for three days. Maxim cuts it with a knife into equal portions, one for each person, and lays them out on the opened sack."
+
+msgid "До станции ещё два перехода, а дальше лес. Хлеба у нас на три дня. Если станция пуста, на четвёртый его не хватит."
+msgstr "Two more days of walking to the station, and the forest beyond it. We have bread for three days. If the station is empty, there won’t be enough for the fourth."
+
+msgid "Все понимают, что скрывается за словом «если». Никто не берёт хлеб первым. Все смотрят на Максима."
+msgstr "Everyone understands what hides behind the word “if”. Nobody takes bread first. They all look at Maxim."
+
+msgid "Разделить поровну"
+msgstr "Split it equally"
+
+msgid "Отдать свою долю ребёнку"
+msgstr "Give my share to the child"
+
+msgid "Поровну. Мы идём вместе, значит, и едим вместе."
+msgstr "Equally. We walk together, so we eat together."
+
+msgid "Мне меньше. Мне много не надо."
+msgstr "Less for me. I don’t need much."
+
+msgid "Хлеб тёмный, с отрубями и кислинкой: так пекут, когда муки мало. Максим жуёт медленно и считает куски на языке."
+msgstr "The bread is dark, with bran and a sour edge, the way it is baked when flour is scarce. Maxim chews slowly and counts the crumbs on his tongue."
+
+msgid "Ребёнок получает два куска, один ломает пополам и протягивает половину ему. Максим качает головой, и половину тихо убирает в мешок кто-то из взрослых: на четвёртый день."
+msgstr "The child now has two pieces, breaks one in half and holds out half to him. Maxim shakes his head, and one of the adults quietly puts that half in the sack for the fourth day."
+
+msgid "Ночью ветер то стихает, то воет в трубе. Над головой изредка гудит рельс, будто по нему идёт поезд, которого нет."
+msgstr "In the night the wind drops, then howls in the culvert. Now and then the rail hums overhead, as if a train that does not exist were passing."
+
+msgid "К утру костёр прогорает, а метель кончается так же внезапно, как началась."
+msgstr "By morning the fire has burned down, and the blizzard ends as suddenly as it began."
+
+msgid "Утром идти дальше"
+msgstr "Move on in the morning"
+
+msgid "Столб калитки"
+msgstr "The gatepost"
+
+msgid "На столбе всё та же стрелка на запад. Мел размыт, но по краям подновлён: слой на слое."
+msgstr "The same arrow pointing west is on the post. The chalk is smeared, but its edges have been touched up: layer upon layer."
+
+msgid "На столбе калитки мелом стрелка на запад, под ней «1» и слово «станция». Станция в дне пути."
+msgstr "On the gatepost is a chalk arrow pointing west, with “1” beneath it and the word “station”. The station is a day’s walk away."
+
+msgid "На столбе калитки мелом нарисована стрелка на запад. Под ней цифра «1» и слово «станция». К перекладине привязана красная тряпка."
+msgstr "A chalk arrow pointing west is drawn on the gatepost. Beneath it are the numeral “1” and the word “station”. A red rag is tied to the crossbar."
+
+msgid "Мел давно размыт, но каждый год его кто-то подновлял: слой на слое. Здесь не бросали дорогу даже тогда, когда бросили дома."
+msgstr "The chalk washed out long ago, but every year someone has gone over it again, layer upon layer. They did not abandon the road even when they abandoned their homes."
+
+msgid "Колодец в посёлке промёрз до дна. Воду здесь давно берут из снега."
+msgstr "The village well is frozen to the bottom. People here have long taken their water from snow."
+
+msgid "Колодец"
+msgstr "The well"
+
+msgid "Ворот с цепью вмёрз в сруб. Лёд в колодце толстый, а на нём нетронутый снег: за водой сюда давно никто не приходил."
+msgstr "The windlass and its chain are frozen into the well-frame. The ice in the well is thick, with untouched snow on top: no one has come here for water in a long time."
+
+msgid "Посёлок опустел раньше, чем началась эта зима."
+msgstr "The village emptied before this winter began."
+
+msgid "Доски уже в избе. Остальное под завалом не достать."
+msgstr "The boards are already in the cabin. The rest can’t be reached under the rubble."
+
+msgid "Под обвалившейся крышей сарая нашёл сухие доски. На ночь хватит."
+msgstr "Found dry boards under the collapsed barn roof. Enough for the night."
+
+msgid "Крыша сарая лежит на земле, как опущенное одеяло. Но под ней сухо: в щель виден штабель досок, сложенных кем-то аккуратно."
+msgstr "The barn roof lies on the ground like a dropped blanket. But it is dry underneath: through a gap you can see a stack of boards that someone piled neatly."
+
+msgid "Максим вытаскивает две доски и садится на них: больше сил нет. Остальные берут, сколько могут унести, и без слов несут к избе."
+msgstr "Maxim drags out two boards and sits down on them: he has no strength left. The others take as many as they can carry and bring them to the cabin without a word."
+
+msgid "Прежде чем ложиться, надо знать, правильно ли мы идём. На калитке слева стрелка."
+msgstr "Before lying down we should be sure we are going the right way. There’s an arrow on the gate on the left."
+
+msgid "Без дров ночь в избе не пережить. Доски лежат в сарае справа."
+msgstr "We won’t get through a night in the cabin without firewood. The boards are in the barn on the right."
+
+msgid "Изба"
+msgstr "The cabin"
+
+msgid "Печь ещё тёплая. Люди собираются у двери: пора."
+msgstr "The stove is still warm. The people gather by the door: it is time."
+
+msgid "Идти дальше"
+msgstr "Move on"
+
+msgid "Дверь поддаётся не сразу: ледяная корка держит её у косяка. Внутри пусто, но не разорено: стол, лавка, печь с железной дверцей, на полу тряпичный коврик."
+msgstr "The door does not give at once: an ice crust holds it to the frame. Inside it is empty but not ransacked: a table, a bench, a stove with an iron door, a rag rug on the floor."
+
+msgid "Свет, который Максим видел с улицы, оказался закатом. Он пробивается через дыру в задней стене и ложится на пол золотой полосой."
+msgstr "The light Maxim saw from the street turns out to be the sunset. It comes through a hole in the back wall and lies on the floor in a golden strip."
+
+msgid "Доски занимаются быстро. Первое тепло за три дня обходит комнату, как кошка. Люди рассаживаются у стен и молчат, подставив печке ладони."
+msgstr "The boards catch quickly. The first warmth in three days circles the room like a cat. The people sit along the walls in silence, holding their palms out to the stove."
+
+msgid "Ночь 10. Переночевали в избе. Утром меня положили на тележку."
+msgstr "Night 10. We spent the night in the cabin. In the morning they laid me on the cart."
+
+msgid "Ночью Максим просыпается от собственного кашля. Оксана не спит: она сидит рядом и считает его дыхание, как днём считали стыки."
+msgstr "In the night Maxim wakes from his own coughing. Oksana is awake: she sits beside him and counts his breaths, as they counted joints by day."
+
+msgid "Ночью Максим просыпается от собственного кашля. Богдан не спит: он сидит рядом и считает его дыхание, как днём считали стыки."
+msgstr "In the night Maxim wakes from his own coughing. Bohdan is awake: he sits beside him and counts his breaths, as they counted joints by day."
+
+msgid "Не догонишь. Положим тебя на тележку."
+msgstr "You won’t catch up. We’ll put you on the cart."
+
+msgid "Ночь в избе"
+msgstr "Night in the cabin"
+
+msgid "Утром идите без меня. Я догоню."
+msgstr "Go on without me in the morning. I’ll catch up."
+
+msgid "К утру ветер стихает. Максима укладывают поверх одеял. Он пробует спорить, но голос не слушается. Впервые за девять дней тележку тянет не он."
+msgstr "By morning the wind has dropped. They lay Maxim on top of the blankets. He tries to argue, but his voice will not obey. For the first time in nine days he is not the one pulling the cart."
+
+msgid "Оксана подхватывает его под локоть раньше, чем он падает до конца. В другой руке у неё фонарь."
+msgstr "Oksana catches him by the elbow before he has fallen all the way. In her other hand is a lantern."
+
+msgid "Богдан успевает опустить Сашу в снег и подхватывает Максима под локоть."
+msgstr "Bohdan manages to lower Sasha into the snow and catches Maxim by the elbow."
+
+msgid "Тише. Посиди. Без тебя мы дальше не пойдём."
+msgstr "Easy. Sit down. We won’t go on without you."
+
+msgid "К сумеркам тележка начинает цепляться за каждую кочку. Максим думает, что это снег. Потом понимает, что это он сам."
+msgstr "Toward dusk the cart starts catching on every bump. Maxim thinks it is the snow. Then he understands that it is himself."
+
+msgid "Посёлок пуст. Крыши провалились, ставни держатся на одной петле. В щели одной двери теплится свет: то ли закат, то ли чья-то лампа."
+msgstr "The village is empty. The roofs have fallen in; the shutters hang by one hinge. Through a crack in one door a light glimmers: the sunset, or someone’s lamp."
+
+msgid "На втором шаге от калитки ноги отказываются идти. Максим опускается на колено и держится за колесо тележки, чтобы не лечь. Мир уходит вбок."
+msgstr "Two steps past the gate his legs refuse to carry him. Maxim goes down on one knee and holds on to the cart wheel so as not to lie down. The world slides sideways."
+
+msgid "Минуту. Мне нужна одна минута."
+msgstr "A minute. I just need a minute."
+
+msgid "Он смотрит на дверь, за которой свет. До неё тридцать шагов. Сегодня это дальше, чем сорок два стыка."
+msgstr "He looks at the door with the light behind it. It is thirty steps away. Today that is farther than forty-two joints."
+
+msgid "Дверь станции"
+msgstr "The station door"
+
+msgid "Замок залит льдом, как и прежде. На доске всё та же записка: «Бейте и входите»."
+msgstr "The lock is still encased in ice. The same note on the board: “Break it and come in.”"
+
+msgid "На двери станции записка красной краской: замок не держит, надо бить и входить. Внутри печь и дрова."
+msgstr "A note in red paint on the station door: the lock doesn’t hold, break it and go in. There is a stove and wood inside."
+
+msgid "Дверь из широких досок. На засове тяжёлый замок, залитый наледью до дужки. Над притолокой вывеска, название стёрто до последней буквы."
+msgstr "The door is made of wide planks. A heavy padlock hangs on the bolt, glazed with ice up to the shackle. Above the lintel is a sign with the name worn away to the last letter."
+
+msgid "Ниже к доске прибита дощечка с запиской красной краской: «Замок не держит. Бейте и входите. Печь и дрова внутри. Т.»"
+msgstr "Lower down a small board is nailed to the planks with a note in red paint: “The lock won’t hold. Break it and come in. Stove and wood inside. T.”"
+
+msgid "Нас ждали. Не нас, а тех, кто придёт."
+msgstr "We were expected. Not us, but whoever would come."
+
+msgid "Выбил замок по записке дежурного. Внутри холодно, но сухо."
+msgstr "Broke the lock as the duty officer’s note said. It’s cold inside, but dry."
+
+msgid "Максим берёт топор. Лёд слетает с замка вместе с ржавчиной."
+msgstr "Maxim takes the axe. The ice flies off the lock together with the rust."
+
+msgid "Максим подводит лом под дужку. Лёд хрустит, как сухарь."
+msgstr "Maxim works the crowbar under the shackle. The ice crunches like a rusk."
+
+msgid "Замок"
+msgstr "The lock"
+
+msgid "Замок падает в снег. Дверь открывается внутрь с долгим стоном, и из тёмного зала тянет остывшей золой."
+msgstr "The lock drops into the snow. The door opens inward with a long groan, and cold ash drifts from the dark hall."
+
+msgid "Люди входят молча, один за другим, вытирая ноги о порог, как в чужом доме."
+msgstr "The people go in silently, one after another, wiping their feet on the threshold as in somebody else’s home."
+
+msgid "На скамье станции вырезано ножом: «Ждали эвакуацию, дождались друг друга»."
+msgstr "Carved with a knife on the station bench: “We waited for evacuation and found each other instead.”"
+
+msgid "Скамья"
+msgstr "The bench"
+
+msgid "Спинка скамьи изрезана ножом: имена, даты, стрелки, разные почерки. Одна надпись крупнее остальных: «Ждали эвакуацию, дождались друг друга»."
+msgstr "The back of the bench is cut all over with knives: names, dates, arrows, different hands. One inscription is bigger than the rest: “We waited for evacuation and found each other instead.”"
+
+msgid "На торце станции мелом стрелка и слово «лесхоз». Под ним «1 д.»: день пути на запад."
+msgstr "On the end wall of the station: a chalk arrow and the word “forestry depot”, with “1 d.” under it: a day’s walk west."
+
+msgid "Стрелка"
+msgstr "The arrow"
+
+msgid "На торце здания мелом нарисована стрелка в сторону леса и слово «лесхоз». Под ним «1 д.»: день пути."
+msgstr "On the end wall of the building a chalk arrow points toward the forest, with the word “forestry depot”. Below it, “1 d.”: a day’s walk."
+
+msgid "Мел свежее, чем на калитке в посёлке. Те, кто здесь жил, ушли недавно и точно знали, куда."
+msgstr "The chalk is fresher than on the gatepost in the village. Those who lived here left recently and knew exactly where they were going."
+
+msgid "У водокачки перевёрнутое ведро: чтобы не набрался снег. Здесь всё оставили для следующих."
+msgstr "A bucket is turned upside down by the water crane so snow does not fill it. Everything here has been left for the next ones."
+
+msgid "Водокачка"
+msgstr "The water crane"
+
+msgid "Хобот водокачки задран кверху, под ним ледяная борода. Бак пуст. На кране висит чьё-то ведро, перевёрнутое вверх дном, чтобы в него не набился снег."
+msgstr "The spout of the water crane is raised, with an icy beard beneath it. The tank is empty. Someone’s bucket hangs on the tap, upside down so snow won’t pack into it."
+
+msgid "Люди, которые уходили отсюда, закрывали за собой так, будто кто-нибудь да вернётся."
+msgstr "The people who left here locked up behind them as if someone were bound to return."
+
+msgid "У печи"
+msgstr "By the stove"
+
+msgid "Печь гудит ровно. Максим подставляет ладони и держит их, пока не перестают ныть. Потом заставляет себя отойти."
+msgstr "The stove hums steadily. Maxim holds out his palms and keeps them there until they stop aching. Then he forces himself to step away."
+
+msgid "Растопил печь в дежурной комнате: дрова и спички лежали наготове."
+msgstr "Lit the stove in the duty room: wood and matches were laid out ready."
+
+msgid "Печь"
+msgstr "The stove"
+
+msgid "Дрова сложены у стены так, как складывают для следующего: щепа сверху, спички в консервной банке. Максим складывает шалаш и чиркает спичкой."
+msgstr "The wood is stacked by the wall the way you stack it for the next person: kindling on top, matches in a tin can. Maxim builds a little teepee and strikes a match."
+
+msgid "Хватает одной. Пламя прыгает по щепе, и в окне над столом сквозь иней проступает рыжее пятно."
+msgstr "One is enough. The flame leaps along the kindling, and a ruddy patch shows through the frost on the window above the desk."
+
+msgid "На доске мел и чёрточки: сколько людей в день прошло через станцию. Последний столбик короче всех."
+msgstr "Chalk tally marks on the board: how many people passed through the station each day. The last column is the shortest."
+
+msgid "Доска"
+msgstr "The board"
+
+msgid "Доска расчерчена мелом на клетки. В одной колонке «пришли», в другой «ушли», рядом даты. Чёрточки сбиты в пятёрки, как у тех, кто считал каждого."
+msgstr "The board is ruled into squares with chalk. One column says “arrived”, the other “left”, with dates beside them. The tally marks are grouped in fives, the way people do who counted everyone."
+
+msgid "Последние дни: ушло больше, чем пришло, и разница растёт."
+msgstr "The last days: more have left than arrived, and the gap keeps growing."
+
+msgid "Часы в дежурке стоят: дежурный остановил их, уходя."
+msgstr "The clock in the duty room has stopped: the duty officer stopped it when he left."
+
+msgid "Часы"
+msgstr "The clock"
+
+msgid "Стрелки застыли без двадцати пяти пять. Если присмотреться, видно, что маятник придержан сложенной бумажкой."
+msgstr "The hands are frozen at twenty-five to five. Look closely and you can see the pendulum is held still by a folded scrap of paper."
+
+msgid "Дежурный остановил их сам. Он не любил, когда часы идут без людей."
+msgstr "The duty officer stopped it himself. He did not like a clock running with nobody there."
+
+msgid "Койка"
+msgstr "The cot"
+
+msgid "На койке спят. Максим поправляет одеяло и отходит."
+msgstr "Someone is asleep on the cot. Maxim straightens the blanket and steps away."
+
+msgid "Уложил на койку дежурного тех, кому сон нужнее."
+msgstr "Put those who need sleep most on the duty officer’s cot."
+
+msgid "Максим укладывает на койку Тамару. Она пробует спорить, но засыпает раньше, чем договаривает."
+msgstr "Maxim lays Tamara on the cot. She tries to argue, but falls asleep before she finishes."
+
+msgid "Максим укладывает на койку Маричку и Сашу, валетом, под два одеяла. Они засыпают раньше, чем он успевает отойти."
+msgstr "Maxim lays Marichka and Sasha on the cot head to toe under two blankets. They are asleep before he can step away."
+
+msgid "Максим укладывает на койку Маричку под два одеяла. Она засыпает раньше, чем он успевает отойти."
+msgstr "Maxim lays Marichka on the cot under two blankets. She is asleep before he can step away."
+
+msgid "Максим укладывает на койку Сашу под два одеяла. Он засыпает раньше, чем Максим успевает отойти."
+msgstr "Maxim lays Sasha on the cot under two blankets. He is asleep before Maxim can step away."
+
+msgid "Койка заправлена по-солдатски. На подушке бумажка: «Кто придёт, ложитесь. Дверь прикройте»."
+msgstr "The cot is made up like a soldier’s. On the pillow is a slip of paper: “Whoever comes, lie down. Close the door.”"
+
+msgid "Заглянул к людям в зал ожидания. Спят. Утром идём в лесхоз все вместе, и меня тоже зовут."
+msgstr "Looked in on the people in the waiting hall. They are asleep. In the morning we all go to the forestry depot together, and they want me with them."
+
+msgid "Зал ожидания"
+msgstr "The waiting hall"
+
+msgid "В зале ожидания тесно и тепло: люди легли вплотную, дыхание у всех ровное. Оксана не спит. Она сидит на краю скамьи с Маричкой на коленях."
+msgstr "The waiting hall is crowded and warm: people lie close together, everyone’s breathing even. Oksana is awake. She sits on the edge of a bench with Marichka on her lap."
+
+msgid "Ты не ложишься. А тебе надо."
+msgstr "You’re not lying down. And you need to."
+
+msgid "Кто-то должен смотреть за печью. Я посижу."
+msgstr "Someone has to watch the stove. I’ll sit up."
+
+msgid "Утром мы идём в лесхоз. Все вместе. Ты тоже."
+msgstr "In the morning we go to the forestry depot. All together. You too."
+
+msgid "Конечно."
+msgstr "Of course."
+
+msgid "Оксана долго смотрит на него и ничего не отвечает. Потом поправляет Маричке платок и закрывает глаза."
+msgstr "Oksana looks at him for a long time and says nothing. Then she straightens Marichka’s kerchief and closes her eyes."
+
+msgid "В зале ожидания тесно и тепло: люди легли вплотную, дыхание у всех ровное. Богдан не спит. Он сидит на краю скамьи, придерживая спящего Сашу."
+msgstr "The waiting hall is crowded and warm: people lie close together, everyone’s breathing even. Bohdan is awake. He sits on the edge of a bench, steadying the sleeping Sasha."
+
+msgid "Богдан долго смотрит на него и ничего не отвечает. Потом поправляет на Саше одеяло и закрывает глаза."
+msgstr "Bohdan looks at him for a long time and says nothing. Then he straightens Sasha’s blanket and closes his eyes."
+
+msgid "Журнал раскрыт на последней записи. Максим перечитывает: «Уходим в лесхоз. Кто придёт, впишитесь»."
+msgstr "The log lies open at the last entry. Maxim reads it again: “We are going to the forestry depot. Whoever comes, sign in.”"
+
+msgid "Сначала прочту, что оставил дежурный. Журнал на столе слева."
+msgstr "First I’ll read what the duty officer left. The log is on the desk on the left."
+
+msgid "Сначала загляну к людям. Дверь в зал справа."
+msgstr "First I’ll look in on the people. The hall door is on the right."
+
+msgid "Оставил раскрытой страницу об укрытиях на дороге: труба, изба, станция, лесхоз."
+msgstr "Left open the page about shelters along the road: the culvert, the cabin, the station, the forestry depot."
+
+msgid "Оставил раскрытым предупреждение Иры о нижней смене."
+msgstr "Left open Ira’s warning about the lower shift."
+
+msgid "Оставил раскрытой страницу с именами тех, кого вёл и кого не смог унести."
+msgstr "Left open the page with the names of those I led and those I could not carry out."
+
+msgid "Прочёл журнал станции. Дежурный увёл людей в лесхоз. Соня Коваль жива и работает там при больных."
+msgstr "Read the station log. The duty officer led the people to the forestry depot. Sonya Koval is alive and works there with the sick."
+
+msgid "Его рука. Я же говорил: он не из тех, кто бросает."
+msgstr "That’s his hand. I told you: he’s not the kind to abandon people."
+
+msgid "Тот, кто писал эти строки, думал о тех, кто придёт следом. Он оставил им и печь, и дорогу."
+msgstr "Whoever wrote these lines was thinking of those who would come after. He left them both a stove and a road."
+
+msgid "Максим считает хлеб в мешке: на дне лежит половина ломтя, убранная ещё в трубе. На четвёртый день хватит."
+msgstr "Maxim looks into the sack: at the bottom lies half a slice, put away back in the culvert. It will be enough for the fourth day."
+
+msgid "Максим заглядывает в мешок: на дне только крошки. До лесхоза придётся идти голодными."
+msgstr "Maxim looks into the sack: only crumbs at the bottom. They will have to walk to the forestry depot hungry."
+
+msgid "Журнал станции"
+msgstr "The station log"
+
+msgid "На столе под лампой толстый журнал. Две колонки: «Пришли» и «Ушли». Всё написано одной рукой, ровно, карандашом и чернилами, до самой последней страницы."
+msgstr "On the desk under the lamp lies a thick log. Two columns: “Arrived” and “Left”. It is all in one hand, neat, in pencil and ink, up to the very last page."
+
+msgid "Максим листает назад. Даты, имена, откуда и куда. Против многих пометка: «накормлен», «послан в лесхоз», «остался». Против большинства только слово «прошёл»."
+msgstr "Maxim pages backward. Dates, names, where from and where to. Beside many a note: “fed”, “sent to the forestry depot”, “stayed”. Beside most, only the word “passed”."
+
+msgid "Он не ищет эту страницу. Палец сам останавливается на записи прошлой зимы: «Коваль С., с ней девочка Зоя. Пришли с востока, обе слабы. Остались на двое суток. Ушли в лесхоз. Дежурный проводил до просеки»."
+msgstr "He is not looking for that page. His finger stops by itself at last winter’s entry: “Koval S., with her a girl, Zoya. Came from the east, both weak. Stayed two days. Left for the forestry depot. Duty officer walked them to the clearing.”"
+
+msgid "Рядом приписка другим карандашом, весенняя: «С. К. возвращалась за лекарствами к реке и обратно. Работает в лесхозе при больных. Просила передать, если спросят: жива»."
+msgstr "Beside it, a note in a different pencil, from spring: “S. K. went back to the river for medicine and returned. Works at the forestry depot with the sick. Asked us to pass on, if anyone asks: alive.”"
+
+msgid "Максим вспоминает фонарь на крыльце аптеки, который Нина Коваль выносит по вечерам, чтобы дочь узнала дорогу домой. Дойдёт ли это слово до неё, не знает никто. Но оно записано, а значит, это не просто звук."
+msgstr "Maxim remembers the lantern on the porch of the pharmacy that Nina Koval puts out every evening so her daughter will find her way home. Whether this word will ever reach her, no one knows. But it is written down, which means it is not just a sound."
+
+msgid "Последняя запись свежая, твёрдым почерком: «Уходим в лесхоз, в котельную. Тридцать шесть человек. День пути по красным тряпкам, потом просека. Еды не оставляем: нет её. Дрова в зале, лампа на столе, печь не гасите. Кто придёт, впишитесь в журнал. Дежурный Т.»"
+msgstr "The last entry is fresh, in a firm hand: “Leaving for the forestry depot, to the boiler house. Thirty-six people. A day’s walk by the red rags, then a cutting. We are leaving no food: there is none. Wood in the hall, lamp on the desk, don’t let the stove go out. Whoever comes, sign the log. Duty officer T.”"
+
+msgid "Максим берёт карандаш и вписывает в колонку «Пришли» всех, кто спит в зале, по именам. Последним своё. В конце каждой строки ставит точку, как делала Ира."
+msgstr "Maxim takes a pencil and writes into the “Arrived” column everyone who sleeps in the hall, by name. His own last. At the end of each line he puts a dot, as Ira used to."
+
+msgid "У ворот он поставил точку у её имени, чтобы идти дальше. Теперь он ставит точку и в её тетради, после последнего слова «Макс». Она ждала. Он дошёл."
+msgstr "At the gate he put a dot beside her name so that he could go on. Now he puts a dot in her notebook as well, after the last word, “Max”. She waited. He made it."
+
+msgid "У ворот он оставил пустое место у её имени и не пожалел об этом. Теперь он не ставит точки и в её тетради, после последнего слова «Макс». Пока строка открыта, кто-то ещё ждёт."
+msgstr "At the gate he left a blank space beside her name and did not regret it. Now he does not put a dot in her notebook either, after the last word, “Max”. As long as the line stays open, someone is still waiting."
+
+msgid "Последняя ночь"
+msgstr "The last night"
+
+msgid "Огонь в печи низкий и ровный. За стеной в зале дышат люди, и дыхание каждого легко отличить: быстрое, медленное, с присвистом."
+msgstr "The fire in the stove burns low and steady. Beyond the wall the people in the hall are breathing, and each breath is easy to tell apart: quick, slow, with a whistle."
+
+msgid "Максим садится за стол. Лампа даёт кружок света на столешнице. Он кладёт перед собой тетрадь Иры и жёлтую шапку."
+msgstr "Maxim sits down at the desk. The lamp casts a circle of light on the tabletop. He lays Ira’s notebook and the yellow cap in front of him."
+
+msgid "Ему не нужен врач, чтобы понимать, что будет дальше. Руки лежат на тетради и почти не дрожат. Это плохой знак: так бывает перед тем, как перестаёшь что-либо чувствовать."
+msgstr "He does not need a doctor to know what comes next. His hands lie on the notebook and hardly shake. That is a bad sign: it happens just before you stop feeling anything."
+
+msgid "Ира. Я дошёл. Стыки сосчитал, налево свернул. Тетрадь у меня. Хотел отдать тебе."
+msgstr "Ira. I made it. I counted the joints, turned left. I have the notebook. I wanted to give it to you."
+
+msgid "Он перелистывает страницы. Имена, даты, места. Теперь он понимает, зачем она записывала. Не для себя. Для тех, кто придёт следом."
+msgstr "He turns the pages. Names, dates, places. Now he understands why she wrote them down. Not for herself. For those who would come after."
+
+msgid "Три страницы он знает почти наизусть. Укрытия на дороге, найденные за эти дни. Предупреждение Иры о нижней смене: она успела записать то, что заметила, раньше, чем её увели. И имена людей, которые прошли через его жизнь за эти недели."
+msgstr "He knows three pages almost by heart. The shelters along the road, found over these days. Ira’s warning about the lower shift: she managed to write down what she had noticed before they took her. And the names of the people who passed through his life these weeks."
+
+msgid "Нести дальше он не сможет. Раскрытой можно оставить одну: ту, которую первой увидит человек, открывший дверь."
+msgstr "He will not be able to carry it any farther. He can leave only one page open: the one the person who opens the door will see first."
+
+msgid "Укрытия на дороге"
+msgstr "Shelters along the road"
+
+msgid "Предупреждение о нижней смене"
+msgstr "Warning about the lower shift"
+
+msgid "Имена людей"
+msgstr "The names"
+
+msgid "Максим переписывает страницу крупно, чтобы читалось без привычки к почерку Иры: труба под насыпью, изба с досками, станция, лесхоз и красные тряпки между ними."
+msgstr "Maxim copies the page out in large letters so it can be read without knowing Ira’s handwriting: the culvert under the embankment, the cabin with the boards, the station, the forestry depot, and the red rags between them."
+
+msgid "Максим переписывает страницу Иры крупно, чтобы читалось без привычки к её почерку: нижняя смена, лестница, кухня, Семёну верить."
+msgstr "Maxim copies Ira’s page out in large letters so it can be read without getting used to her handwriting: the lower shift, the stairs, the kitchen, trust Semyon."
+
+msgid "Максим вписывает в тетрадь последние имена: тех, кого он вёл, и тех, кого унести не смог. После каждого точка."
+msgstr "Maxim writes the last names into the notebook: those he led, and those he could not carry out. A dot after each."
+
+msgid "Оксана приоткрывает дверь дежурной: хотела позвать на завтрак. Она долго стоит на пороге, не входя."
+msgstr "Oksana opens the door of the duty room a crack, meaning to call him to breakfast. She stands on the threshold for a long time without going in."
+
+msgid "Богдан толкает дверь плечом: он нёс Максиму кипяток. Кружка в его руке так и остаётся полной."
+msgstr "Bohdan pushes the door with his shoulder: he was bringing Maxim boiling water. The mug in his hand stays full."
+
+msgid "Перед ним тетрадь, раскрытая на странице об укрытиях. Красные тряпки между станциями обведены карандашом."
+msgstr "The notebook before him lies open at the page about the shelters. The red rags between the stations are circled in pencil."
+
+msgid "Перед ним тетрадь, раскрытая на предупреждении Иры. «Нижняя смена. Двое, ходят молча, как на смене. Одному по лестнице не спускаться. Не есть то, что дают с кухни. Семёну верить»."
+msgstr "The notebook before him lies open at Ira’s warning. “The lower shift. Two of them, they walk in silence, like a shift going on duty. Don’t go down the stairs alone. Don’t eat what they give you from the kitchen. Trust Semyon.”"
+
+msgid "Перед ним тетрадь, раскрытая на списке имён. После каждого точка."
+msgstr "The notebook before him lies open at the list of names. A dot after each."
+
+msgid "Они выходят после полудня. Страницу о дороге переписывают мелом на стену станции, рядом с красной тряпкой, чтобы следующему не пришлось считать стыки."
+msgstr "They leave after noon. The page about the road is copied in chalk onto the station wall, beside a red rag, so the next person won’t have to count joints."
+
+msgid "К полудню предупреждение переписано мелом на стену станции, над журналом. Кто пойдёт отсюда на восток, за лекарствами или за родными, прочтёт его раньше, чем доберётся до переправы."
+msgstr "By noon the warning has been copied in chalk onto the station wall above the log. Whoever goes east from here, for medicine or for family, will read it before reaching the crossing."
+
+msgid "Имена вносят в журнал станции, в колонку «Пришли», каждое с точкой. Через неделю их прочтёт женщина из лесхоза, которая иногда заходит сюда и всегда листает журнал. Имя без записи это просто звук. Эти записаны."
+msgstr "The names go into the station log, in the “Arrived” column, each with a dot. Within a week they will be read by a woman from the forestry depot who looks in now and then and always leafs through the log. A name without a record is only a sound. These are recorded."
+
+msgid "Половина ломтя, которую в трубе тайком убрали в мешок, доходит до лесхоза нетронутой. На четвёртый день её делят на всех: каждому по крошке, которой могло не быть."
+msgstr "Half a slice, quietly tucked into the sack in the culvert, reaches the forestry depot untouched. On the fourth day it is shared among everyone: a crumb each, a crumb that might not have been."
+
+msgid "Хлеба на четвёртый день не остаётся. В лесхоз идут голодными, но идут."
+msgstr "There is no bread left for the fourth day. They go to the forestry depot hungry, but they go."
+
+msgid "Утро"
+msgstr "Morning"
+
+msgid "Лампа выгорает до дна и гаснет без звука. Максим не замечает: он смотрит на тонкий свет под дверью, за которой кто-то ровно дышит."
+msgstr "The lamp burns down to the bottom and goes out without a sound. Maxim does not notice: he is looking at the thin strip of light under the door, behind which someone is breathing evenly."
+
+msgid "Утро приходит без стука. В щели под дверью светлеет, и в зале кто-то первым встаёт к печи."
+msgstr "Morning comes without knocking. The crack under the door grows lighter, and in the hall someone is the first to get up to the stove."
+
+msgid "Максим сидит за столом, чуть склонившись, с шапкой Иры в руках. Лицо спокойное, как у человека, которому наконец не надо считать."
+msgstr "Maxim sits at the desk, bent slightly forward, Ira’s cap in his hands. His face is calm, like a man who finally does not have to count."
+
+msgid "Тетрадь берут двумя руками, как берут чужую. Читают вслух, шёпотом, чтобы слышал и он."
+msgstr "They take the notebook in both hands, the way you take someone else’s. They read aloud in a whisper, so that he can hear too."
+
+msgid "Ветер за стенами поёт то же, что пел всю зиму. Но по красным тряпкам к лесхозу идёт цепочка людей, и кто-то впереди считает вслух: сорок один, сорок два. Налево."
+msgstr "Outside, the wind sings what it has sung all winter. But along the red rags a line of people walks toward the forestry depot, and someone ahead is counting aloud: forty-one, forty-two. Left."

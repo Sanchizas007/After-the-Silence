@@ -24,6 +24,7 @@ func _run() -> void:
 	root.add_child(app)
 	app._set_language("en" if english else "ru")
 	await _wait(5)
+	await _menu("Выбор главы")
 	await _menu("Глава III   ·   Санаторий")
 	await _menu("Начать главу III")
 	if not app.game:
@@ -173,11 +174,11 @@ func _run() -> void:
 	await _visit(&"gate_west")
 	_check(game._journey.choosing() and _painting() == "departure.png", "Departure still")
 	await _pick(&"leave_yard")
-	await _lines()
-	_check(game.trip.notes.has(&"west3"), "Chapter III ends with the walk west")
+	await _travel(Trip.Place.RAILS)
+	_check(game.trip.notes.has(&"west3") and game.trip.day == 9, "Chapter III ends with the walk west onto the rails")
 	game._toggle_journal()
 	await _resume(1)
-	_check(game._journey.journal.visible and game._journey._list.get_child(0).text.ends_with("8"), "Day eight memories")
+	_check(game._journey.journal.visible and game._journey._list.get_child(0).text.ends_with("9"), "Day nine memories")
 	_check(game.trip.notes.has_all([&"notebook", &"order", &"key", &"oksana", &"rite", &"door_open", &"cart"]), "Full run %s" % [game.trip.notes.keys()])
 	_branches()
 	await _finish()
@@ -219,6 +220,7 @@ func _branches() -> void:
 		var group := " ".join(Sanatorium.interact("yard", &"gate_west", party).lines)
 		_check(group.contains("девочку") == (flag == &"oksana") and group.contains("мальчика") == (flag == &"bogdan"), "Group size shows in the yard: " + str(flag))
 	_check(Sanatorium.interact("yard", &"leave_yard", {}).is_empty(), "The yard exit needs the cart")
+	_check(Sanatorium.interact("yard", &"leave_yard", {&"cart": ""}).get("to", "") == "rails", "The yard exit leads onto the rails")
 	for room in Sanatorium.ROOMS:
 		var data: Dictionary = Sanatorium.ROOMS[room]
 		var scale: float = data.scale

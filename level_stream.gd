@@ -26,6 +26,10 @@ const PACKS := {
 	"sickroom": ["art/sickroom.png", "sound/amb_sickroom.wav"],
 	"ward": ["art/ward.png", "sound/chain.wav", "sound/amb_ward.wav"],
 	"yard": ["art/yard.png", "art/departure.png", "sound/amb_yard.wav"],
+	"rails": ["art/rails.png", "art/st_walk.png", "art/st_camp.png", "sound/amb_rails.wav"],
+	"village": ["art/village.png", "art/st_collapse.png", "sound/amb_village.wav"],
+	"platform": ["art/platform.png", "sound/ice_lock.wav", "sound/amb_platform.wav"],
+	"duty": ["art/duty.png", "art/st_log.png", "art/st_lastnight.png", "art/st_dawn.png", "art/st_empty.png", "sound/amb_duty.wav"],
 	"intro": ["art/intro_hospital.png", "art/intro_kitchen.png", "art/intro_substation.png", "art/intro_evacuation.png", "art/intro_bulletins.png", "art/intro_command.png", "art/intro_hatch.png", "art/intro_street.png", "art/intro_wall.png", "sound/intro_blast.wav", "sound/intro_alarm.wav", "sound/intro_flash.wav", "sound/intro_drone.wav"],
 }
 var _mounted := {}
